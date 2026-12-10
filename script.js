@@ -1,5 +1,7 @@
 // Change this one line to your real inbox before going live.
 const CONTACT_EMAIL = "geowinsg@gmail.com";
+// FormSubmit form ID (private alias for CONTACT_EMAIL, issued after activation).
+const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
 
 (function () {
   const $ = (sel) => document.querySelector(sel);
@@ -214,7 +216,7 @@ const CONTACT_EMAIL = "geowinsg@gmail.com";
         details: lines.slice(5).join("\n") || "None"
       };
 
-      fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+      fetch("https://formsubmit.co/ajax/" + FORM_ID, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
