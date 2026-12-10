@@ -23,10 +23,10 @@
 - No fake reviews or undisclosed paid posts.
 - Clients approve everything published under their name.
 
-## Founders
+## Team
 
-- Hugh Chow, Co-founder. Leads engineering teams that design complex systems and ship them. Studies mechatronics (SIT and DigiPen) and law (University of London).
-- Hugo Chow, Co-founder. Founded two businesses, including ProcessFlowX (AI automation for back-office work). Studies computer science at NTU.
+- Hugh Chow, Founder. Engineering systems, proven leadership, law and governance. DigiPen Institute of Technology; University of London.
+- Hugo Chow, Business Lead. Fintech and computer science. Nanyang Technological University (NTU).
 
 ## Guides
 
