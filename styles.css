@@ -424,12 +424,13 @@ html:lang(zh-Hant) h1, html:lang(zh-Hant) h2 { letter-spacing: 0; line-height: 1
 .site-footer .fine { position: relative; padding-left: 52px; }
 .site-footer .lion { position: absolute; left: 0; top: 0.1em; float: none; width: 40px; height: 40px; margin: 0; }
 .site-footer .fine + .fine { clear: none; margin-top: 0.6rem; }
-/* desktop: fine print as a right-aligned column beside the logo */
+/* desktop: legal block as a right-aligned column, centred against the left column */
+.site-footer .fine + .fine { text-wrap: balance; }
 @media (min-width: 1000px) {
-  .site-footer .footer-row { grid-template-columns: auto 1fr; column-gap: 3rem; align-items: start; }
+  .site-footer .footer-row { grid-template-columns: auto 1fr; column-gap: 3rem; }
   .site-footer .footer-row > * { grid-column: 1; }
-  .site-footer .footer-row > .fine { grid-column: 2; text-align: right; padding-left: 0; padding-right: 52px; margin: 0; }
-  .site-footer .footer-row > .fine:not(.fine + .fine) { grid-row: 1; align-self: center; }
-  .site-footer .footer-row > .fine + .fine { grid-row: 2 / span 3; margin-top: 0; }
-  .site-footer .footer-row > .fine .lion { left: auto; right: 0; }
+  .site-footer .footer-row > .footer-legal { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: end; max-width: 560px; text-align: right; }
+  .site-footer .footer-legal .fine { padding-left: 0; padding-right: 52px; margin: 0; }
+  .site-footer .footer-legal .fine + .fine { margin-top: 0.9rem; }
+  .site-footer .footer-legal .lion { left: auto; right: 0; }
 }
