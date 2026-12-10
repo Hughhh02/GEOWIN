@@ -256,6 +256,10 @@ mark.you {
 .founder-edu dd { margin: 0 0 0.35rem; font-size: 0.95rem; color: var(--slate); }
 .founder-link { margin-top: 1rem; font-weight: 600; }
 
+.founder-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.1rem; }
+.founder-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--marker); flex: none; }
+.founder-head .founder-role { margin: 0.2rem 0 0; }
+
 /* Markets */
 .markets { background: var(--marker); padding: clamp(2.5rem, 5vw, 4rem) 0; }
 .markets-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
