@@ -11,7 +11,7 @@ META = {
  "og_description": "Tự kiểm tra: nhận những câu hỏi khách hàng thật sự đặt ra, kèm liên kết một chạm tới ChatGPT, Perplexity và Google AI Mode.",
  "lang_aria": "Ngôn ngữ: Tiếng Việt",
 }
-REPLY_NOTE = "Hiện tại chúng tôi phản hồi bằng tiếng Anh."
+REPLY_NOTE = "Chúng tôi có thể phản hồi bằng tiếng Anh hoặc tiếng Trung."
 T = r"""{
   askChatGPT: "Hỏi ChatGPT",
   askPerplexity: "Hỏi Perplexity",

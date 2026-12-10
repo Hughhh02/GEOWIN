@@ -11,7 +11,7 @@ META = {
  "og_description": "自己測一次：取得客戶真正會問的問題，一鍵送到 ChatGPT、Perplexity 和 Google AI 模式。",
  "lang_aria": "語言：繁體中文",
 }
-REPLY_NOTE = "我們目前以英文回覆。"
+REPLY_NOTE = "我們可以用中文或英文回覆。"
 T = r"""{
   askChatGPT: "問 ChatGPT",
   askPerplexity: "問 Perplexity",
