@@ -6,6 +6,7 @@ Notable changes to the GeoWin Consultancy website are recorded here. Use dated e
 
 ### Added
 - Established this changelog to track website and documentation changes.
+- Added AGENTS.md with OpenCode task handoff, review and testing conventions; runtime integration still requires installation.
 - Singapore lion head symbol beside the copyright line in the footer on all pages.
 
 ### Changed
