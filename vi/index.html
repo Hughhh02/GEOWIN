@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" class="en-home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,8 +90,21 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="/vi" aria-label="GeoWin Consultancy home"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
-      <nav aria-label="Menu chính">
+      <div class="header-top">
+        <a class="logo" href="/vi" aria-label="Trang chủ GeoWin Consultancy"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
+        <details class="lang-menu">
+          <summary aria-label="Ngôn ngữ: Tiếng Việt">VI</summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
+            <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="/vi" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li>
+          </ul>
+        </details>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+      <nav id="main-nav" aria-label="Menu chính">
         <ul class="nav">
           <li><a href="#test">Tự kiểm tra</a></li>
           <li><a href="/geo-guide" hreflang="en">Hướng dẫn GEO</a></li>
@@ -101,30 +114,80 @@
           <li><a href="#faq">Hỏi đáp</a></li>
         </ul>
       </nav>
-      <details class="lang-menu">
-        <summary aria-label="Ngôn ngữ: Tiếng Việt">VI</summary>
-        <ul>
-          <li><a href="/" hreflang="en" lang="en">English</a></li>
-          <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
-          <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
-          <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
-          <li><a href="/vi" hreflang="vi" lang="vi" aria-current="true">Tiếng Việt</a></li>
-        </ul>
-      </details>
-      <a class="btn btn-small btn-marker" href="#contact">Ảnh chụp miễn phí</a>
+      <a class="btn btn-small btn-marker header-cta" href="#contact">Nhận ảnh chụp AI miễn phí</a>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero" id="test" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Khách hàng đang hỏi AI nên thuê ai. AI có nhắc đến bạn không?</h1>
-          <p class="lede">Nhập bạn bán gì và bán ở đâu. Chúng tôi sẽ viết ra những câu hỏi khách hàng của bạn đặt ra, kèm liên kết một chạm để bạn tự hỏi ChatGPT, Perplexity và Google AI Mode.</p>
-          <p class="hero-note">Chỉ mất hai phút. Không cần đăng ký, không lưu dữ liệu.</p>
+          <p class="eyebrow">TƯ VẤN AI SEARCH &amp; SEO</p>
+          <h1 id="hero-title">Khi khách hàng hỏi AI nên thuê ai, AI có nhắc tên bạn không?</h1>
+          <p class="lede">Tìm hiểu doanh nghiệp của bạn xuất hiện ở đâu trong câu trả lời của AI, nguồn nào định hình các câu trả lời đó và bạn có thể cải thiện điều gì.</p>
+          <p class="hero-actions">
+            <a class="btn btn-marker" href="#contact">Nhận ảnh chụp AI miễn phí của tôi</a>
+            <a class="btn btn-hero-secondary" href="#snapshot-preview">Xem bên trong có gì</a>
+          </p>
+          <p class="hero-note">Ảnh chụp miễn phí &bull; Năm câu hỏi &bull; Hai nền tảng AI</p>
         </div>
 
+        <aside class="hero-panel" aria-label="Ví dụ minh họa về câu trả lời của AI">
+          <p class="hero-panel-label">KHOẢNG TRỐNG CÂU TRẢ LỜI / MINH HỌA</p>
+          <p class="hero-panel-q">Tôi nên thuê doanh nghiệp nào?</p>
+          <p class="hero-panel-structure">Cấu trúc câu trả lời mẫu</p>
+          <ol class="hero-panel-rows">
+            <li><span class="hero-panel-rec"><strong>01</strong>Đề xuất mẫu</span><span class="hero-panel-source">Nguồn tham chiếu &middot; bằng chứng hỗ trợ</span></li>
+            <li><span class="hero-panel-rec"><strong>02</strong>Đề xuất mẫu</span><span class="hero-panel-source">Nguồn tham chiếu &middot; bằng chứng hỗ trợ</span></li>
+            <li><span class="hero-panel-rec"><strong>03</strong>Đề xuất mẫu</span><span class="hero-panel-source">Nguồn tham chiếu &middot; bằng chứng hỗ trợ</span></li>
+          </ol>
+          <p class="hero-panel-cta">Doanh nghiệp của bạn có xuất hiện ở đây không?</p>
+          <p class="hero-panel-note">Ví dụ minh họa &mdash; không phải kết quả AI thực tế.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="Tóm tắt ảnh chụp miễn phí">
+      <div class="wrap">
+        <ul class="hero-facts">
+          <li><strong>05</strong><span>Câu hỏi của khách hàng</span></li>
+          <li><strong>02</strong><span>Nền tảng AI</span></li>
+          <li><strong>01</strong><span>Bản tóm tắt ảnh chụp màn hình một trang</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <p class="section-kicker">01 / Sự thay đổi trong cách tìm kiếm</p>
+          <h2 id="why-title">Tìm kiếm đã thay đổi. Độ hiển thị của bạn thì sao?</h2>
+          <p class="section-lead">Công cụ tìm kiếm hiện mười liên kết và để người mua tự chọn. Công cụ AI đọc web thay họ rồi đưa ra một danh sách ngắn. Nếu doanh nghiệp của bạn không có mặt trên những trang mà các công cụ này tin cậy, bạn sẽ không có trong danh sách, dù trang web của bạn tốt đến đâu.</p>
+          <p>GEO đưa bạn vào danh sách đó. SEO giúp bạn vẫn hiện ra với những người tìm kiếm theo cách truyền thống. Chúng tôi làm cả hai. <a href="/geo-vs-seo" hreflang="en">GEO và SEO khác nhau thế nào (tiếng Anh)</a>.</p>
+        </div>
+        <div class="compare">
+          <div class="compare-col">
+            <p class="compare-label">Tìm kiếm truyền thống</p>
+            <h3>Một danh sách kết quả</h3>
+            <p class="compare-q">Khách hàng có tìm thấy trang của bạn không?</p>
+          </div>
+          <div class="compare-col">
+            <p class="compare-label">Câu trả lời của AI</p>
+            <h3>Một đề xuất kèm nguồn</h3>
+            <p class="compare-q">Câu trả lời có nhắc tên doanh nghiệp của bạn không?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">Kiểm tra độ hiển thị trên AI trong hai phút</h2>
+          <p>Nhập bạn bán gì và ở đâu. Chúng tôi sẽ viết các câu hỏi mà khách hàng của bạn hay hỏi, kèm liên kết một cú nhấp để bạn tự hỏi ChatGPT, Perplexity và Google AI Mode.</p>
+          <p class="tester-note">Chỉ mất hai phút. Không cần đăng ký, không lưu dữ liệu.</p>
+        </div>
         <div class="tester" aria-live="polite">
           <form class="tester-form" id="tester-form" novalidate>
             <div class="field">
@@ -168,35 +231,6 @@
       </div>
     </section>
 
-    <section class="why" aria-labelledby="why-title">
-      <div class="wrap why-grid">
-        <div class="why-copy">
-          <h2 id="why-title">Trên trang kết quả tìm kiếm, vị trí thứ bảy vẫn có người thấy. Trong câu trả lời của AI, không có vị trí thứ bảy.</h2>
-          <p>Công cụ tìm kiếm hiện mười liên kết và để người mua tự chọn. Công cụ AI đọc web thay họ rồi đưa ra một danh sách ngắn. Nếu doanh nghiệp của bạn không có mặt trên những trang mà các công cụ này tin cậy, bạn sẽ không có trong danh sách, dù trang web của bạn tốt đến đâu.</p>
-          <p>GEO đưa bạn vào danh sách đó. SEO giúp bạn vẫn hiện ra với những người tìm kiếm theo cách truyền thống. Chúng tôi làm cả hai. <a href="/geo-vs-seo" hreflang="en">GEO và SEO khác nhau thế nào (tiếng Anh)</a>.</p>
-        </div>
-        <div class="compare" aria-hidden="true">
-          <div class="compare-col">
-            <p class="compare-label">Kết quả tìm kiếm</p>
-            <ul class="serp">
-              <li></li><li></li><li></li><li></li><li></li><li></li>
-              <li class="is-you"><span>Bạn</span></li>
-              <li></li><li></li><li></li>
-            </ul>
-          </div>
-          <div class="compare-col">
-            <p class="compare-label">Câu trả lời AI</p>
-            <div class="ai-answer">
-              <p class="ai-line"><span class="ai-name">Đối thủ A</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">Đối thủ B</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">Đối thủ C</span><span class="ai-bar short"></span></p>
-              <p class="ai-missing">Bạn: không được nhắc</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
         <div class="check-side">
@@ -217,34 +251,6 @@
           <li><label><input type="checkbox"><span><strong>Trang web trả lời những câu hỏi khách hàng hay đặt ra</strong> bằng lời lẽ đơn giản, mỗi mục một câu hỏi.</span></label></li>
           <li><label><input type="checkbox"><span><strong>Tên, địa chỉ và số điện thoại của bạn thống nhất</strong> ở mọi nơi trên mạng.</span></label></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="how" class="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">Cách chúng tôi đưa bạn vào câu trả lời</h2>
-        <ol class="steps">
-          <li>
-            <p class="step-when">Miễn phí, trong 2 ngày làm việc</p>
-            <h3>Ảnh chụp</h3>
-            <p>Năm câu hỏi của khách hàng trên các công cụ AI chính, kèm ảnh chụp màn hình ai được nhắc đến.</p>
-          </li>
-          <li>
-            <p class="step-when">S$1.500, trong một tuần</p>
-            <h3>Đánh giá</h3>
-            <p>30 đến 50 câu hỏi, bốn nền tảng AI, mỗi câu hỏi ba lần, ba đối thủ, cùng kiểm tra trình thu thập dữ liệu và SEO. Bạn nhận danh sách việc cần sửa trong 90 ngày và buổi giải thích chi tiết.</p>
-          </li>
-          <li>
-            <p class="step-when">Hằng tháng</p>
-            <h3>Khắc phục</h3>
-            <p>Trang trả lời thẳng vào câu hỏi, các trang so sánh, bảng giá và hỏi đáp mà công cụ AI hay trích dẫn, sự hiện diện trên những trang chúng trích dẫn, và SEO kỹ thuật.</p>
-          </li>
-          <li>
-            <p class="step-when">Mỗi tháng</p>
-            <h3>Theo dõi</h3>
-            <p>Chạy lại cùng bộ câu hỏi, báo cáo tỷ lệ bạn xuất hiện trong câu trả lời, lượt trích dẫn, thứ hạng và lượt truy cập từ công cụ AI.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -276,30 +282,157 @@
       </div>
     </section>
 
+    <section id="snapshot-preview" class="snapshot-preview" aria-labelledby="snapshot-preview-title">
+      <div class="wrap">
+        <p class="section-kicker">02 / Bằng chứng trước tiên</p>
+        <h2 id="snapshot-preview-title">Biết rõ vị trí của bạn trước khi đầu tư.</h2>
+        <p class="section-lead">Ảnh chụp miễn phí giúp bạn biết thương hiệu của mình có được nhắc tên khi khách hàng hỏi các công cụ AI nên thuê ai hay không, và những nguồn nào xuất hiện trong các câu trả lời đó.</p>
+        <div class="snapshot-preview-grid">
+        <div class="snapshot-preview-card">
+          <p class="snapshot-preview-label">Báo cáo minh họa / không phải kết quả của khách hàng</p>
+          <p class="snapshot-preview-card-title">Bản tóm tắt ảnh chụp một trang</p>
+          <dl class="snapshot-preview-fields">
+            <div class="snapshot-preview-field">
+              <dt>Câu hỏi của khách hàng</dt>
+              <dd>Câu hỏi 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Nền tảng AI</dt>
+              <dd>Nền tảng 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Có nhắc tên thương hiệu?</dt>
+              <dd>Có / Không</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Các nguồn xuất hiện</dt>
+              <dd>Danh sách nguồn từ câu trả lời</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Nền tảng AI</dt>
+              <dd>Nền tảng 2</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Có nhắc tên thương hiệu?</dt>
+              <dd>Có / Không</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Các nguồn xuất hiện</dt>
+              <dd>Danh sách nguồn từ câu trả lời</dd>
+            </div>
+          </dl>
+          <p class="snapshot-preview-note">Chỉ là bố cục các trường. Ảnh chụp của bạn sẽ dùng doanh nghiệp của bạn, câu hỏi của khách hàng bạn và các nguồn trong câu trả lời thực tế.</p>
+        </div>
+        <div id="how" class="how-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">Cách chúng tôi đưa bạn vào câu trả lời</h2>
+          <ol class="steps">
+            <li>
+              <p class="step-when">Miễn phí, trong 2 ngày làm việc</p>
+              <h3>Ảnh chụp</h3>
+              <p>Năm câu hỏi của khách hàng trên các công cụ AI chính, kèm ảnh chụp màn hình ai được nhắc đến.</p>
+            </li>
+            <li>
+              <p class="step-when">S$1.500, trong một tuần</p>
+              <h3>Đánh giá</h3>
+              <p>30 đến 50 câu hỏi, bốn nền tảng AI, mỗi câu hỏi ba lần, ba đối thủ, cùng kiểm tra trình thu thập dữ liệu và SEO. Bạn nhận danh sách việc cần sửa trong 90 ngày và buổi giải thích chi tiết.</p>
+            </li>
+            <li>
+              <p class="step-when">Hằng tháng</p>
+              <h3>Khắc phục</h3>
+              <p>Trang trả lời thẳng vào câu hỏi, các trang so sánh, bảng giá và hỏi đáp mà công cụ AI hay trích dẫn, sự hiện diện trên những trang chúng trích dẫn, và SEO kỹ thuật.</p>
+            </li>
+            <li>
+              <p class="step-when">Mỗi tháng</p>
+              <h3>Theo dõi</h3>
+              <p>Chạy lại cùng bộ câu hỏi, báo cáo tỷ lệ bạn xuất hiện trong câu trả lời, lượt trích dẫn, thứ hạng và lượt truy cập từ công cụ AI.</p>
+            </li>
+          </ol>
+        </div>
+        </div>
+        <p class="snapshot-preview-cta"><a class="btn btn-marker" href="#contact">Nhận ảnh chụp miễn phí</a></p>
+      </div>
+    </section>
+
+    <section id="use-cases" class="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <p class="section-kicker">03 / GEO trong thực tế — Ví dụ theo ngành</p>
+        <h2 id="industry-title">Doanh nghiệp khác nhau. Cùng một thách thức để được tìm thấy.</h2>
+        <p class="section-intro">Khám phá cách GEO có thể giúp những doanh nghiệp như bạn dễ được tìm thấy hơn.</p>
+        <div class="industry-grid">
+          <article class="industry-card">
+            <p class="industry-eyebrow">01 / Ẩm thực</p>
+            <h3>Nhà hàng</h3>
+            <dl>
+              <div><dt>Thách thức kinh doanh</dt><dd>Thực khách có thể bỏ lỡ một nhà hàng trong các gợi ý ăn uống địa phương của AI.</dd></div>
+              <div><dt>Câu hỏi của khách hàng</dt><dd>&ldquo;Tôi nên ăn tối ở đâu tại Singapore?&rdquo;</dd></div>
+              <div><dt>Chiến lược GEO đề xuất</dt><dd>Giúp thực đơn, vị trí và thông tin doanh nghiệp đáng tin cậy dễ được tìm thấy hơn.</dd></div>
+              <div><dt>Lợi ích hướng tới</dt><dd>Giúp thực khách tiềm năng tìm thấy thông tin thực đơn và vị trí phù hợp.</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">02 / Dịch vụ chuyên nghiệp</p>
+            <h3>Công ty kế toán</h3>
+            <dl>
+              <div><dt>Thách thức kinh doanh</dt><dd>Doanh nghiệp vừa và nhỏ có thể không tìm được công ty phù hợp khi hỏi AI về dịch vụ kế toán.</dd></div>
+              <div><dt>Câu hỏi của khách hàng</dt><dd>&ldquo;Ai có thể giúp doanh nghiệp nhỏ của tôi về kế toán?&rdquo;</dd></div>
+              <div><dt>Chiến lược GEO đề xuất</dt><dd>Làm rõ chuyên môn dịch vụ, câu hỏi của khách hàng và các nguồn tham chiếu đáng tin cậy.</dd></div>
+              <div><dt>Lợi ích hướng tới</dt><dd>Giúp các dịch vụ liên quan dễ đánh giá hơn.</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">03 / Dịch vụ địa phương</p>
+            <h3>Dịch vụ gia đình</h3>
+            <dl>
+              <div><dt>Thách thức kinh doanh</dt><dd>Chủ nhà có thể bỏ qua các chuyên gia địa phương trong các tìm kiếm AI theo khu vực.</dd></div>
+              <div><dt>Câu hỏi của khách hàng</dt><dd>&ldquo;Tôi nên thuê chuyên gia địa phương nào?&rdquo;</dd></div>
+              <div><dt>Chiến lược GEO đề xuất</dt><dd>Củng cố thông tin khu vực phục vụ và các nguồn liên quan.</dd></div>
+              <div><dt>Lợi ích hướng tới</dt><dd>Giúp khách hàng tiềm năng tìm thấy chuyên môn và khu vực phục vụ phù hợp.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="industry-cta">Bắt đầu từ những câu hỏi khách hàng của bạn thực sự hỏi. <a class="btn btn-marker" href="#contact">Nhận ảnh chụp AI miễn phí của tôi</a></p>
+      </div>
+    </section>
+
     <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">Bảng giá</h2>
+        <p class="section-kicker">04 / Giá minh bạch</p>
+        <h2 id="pricing-title">Bắt đầu miễn phí. Mở rộng dựa trên bằng chứng.</h2>
         <p class="section-intro">Giá tính bằng đô la Singapore (S$), chưa gồm thuế địa phương. Gói hằng tháng bao gồm cả GEO và SEO. Hãy bắt đầu với ảnh chụp miễn phí, không ràng buộc.</p>
-        <div class="table-scroll">
-          <table class="price-table">
-            <thead>
-              <tr><th scope="col">Dịch vụ</th><th scope="col">Giá</th><th scope="col">Bạn nhận được</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Ảnh chụp AI</th><td>Miễn phí</td><td>5 câu hỏi của khách hàng trên 2 nền tảng AI, một trang ảnh chụp màn hình</td></tr>
-              <tr><th scope="row">Đánh giá mức độ hiển thị</th><td>S$1.500 một lần</td><td>30 đến 50 câu hỏi trên 4 nền tảng, 3 đối thủ, kiểm tra SEO và trình thu thập dữ liệu, danh sách sửa trong 90 ngày, buổi giải thích</td></tr>
-              <tr class="featured"><th scope="row">Theo dõi</th><td>S$300 / tháng</td><td>Theo dõi hằng tháng và báo cáo ngắn, cho đội ngũ tự thực hiện việc sửa</td></tr>
-              <tr><th scope="row">Gói Tăng trưởng</th><td>S$2.400 / tháng</td><td>Theo dõi 50 câu hỏi, 4 trang mỗi tháng, tiếp cận để được nhắc đến, SEO kỹ thuật, báo cáo hằng tháng. Tối thiểu sáu tháng</td></tr>
-              <tr><th scope="row">Gói Mở rộng</th><td>Từ S$4.000 / tháng</td><td>Hơn 100 câu hỏi ở nhiều thị trường và ngôn ngữ, kế hoạch nội dung riêng, rà soát chiến lược hằng quý</td></tr>
-            </tbody>
-          </table>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Ảnh chụp AI</h3>
+            <p class="price-amount">Miễn phí</p>
+            <p>5 câu hỏi của khách hàng trên 2 nền tảng AI, một trang ảnh chụp màn hình</p>
+          </article>
+          <article class="price-card">
+            <h3>Kiểm tra độ hiển thị</h3>
+            <p class="price-amount">S$1.500 một lần</p>
+            <p>30 đến 50 câu hỏi trên 4 nền tảng, 3 đối thủ, kiểm tra SEO và crawler, danh sách sửa lỗi 90 ngày, cuộc gọi giải thích</p>
+          </article>
+          <article class="price-card is-featured">
+            <h3>Theo dõi</h3>
+            <p class="price-amount">S$300 / tháng</p>
+            <p>Theo dõi hằng tháng và báo cáo ngắn, dành cho đội tự thực hiện các bản sửa</p>
+          </article>
+          <article class="price-card">
+            <h3>Gói hằng tháng Growth</h3>
+            <p class="price-amount">S$2.400 / tháng</p>
+            <p>Theo dõi 50 câu hỏi, 4 trang mỗi tháng, tiếp cận để được nhắc tên, SEO kỹ thuật, báo cáo hằng tháng. Tối thiểu sáu tháng</p>
+          </article>
+          <article class="price-card">
+            <h3>Gói hằng tháng Scale</h3>
+            <p class="price-amount">Từ S$4.000 / tháng</p>
+            <p>Hơn 100 câu hỏi trên nhiều thị trường và ngôn ngữ, kế hoạch nội dung riêng, đánh giá chiến lược hằng quý</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <h2 id="founders-title">Bạn làm việc trực tiếp với chúng tôi</h2>
+        <p class="section-kicker kicker-gold">05 / Người bạn sẽ làm việc cùng</p>
+        <h2 id="founders-title">Bằng chứng. Rõ ràng. Không đi tắt.</h2>
         <p class="section-intro">Không có quản lý khách hàng trung gian. Hai chúng tôi tự thực hiện mọi ảnh chụp, đánh giá và gói hằng tháng.</p>
         <div class="founder-cols">
           <article class="founder">
@@ -312,7 +445,7 @@
             </div>
             <p>Kỹ thuật Hệ thống, Kinh nghiệm Lãnh đạo, Luật &amp; Quản trị</p>
             <p class="founder-study">SIT-DigiPen, UOL</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow trên LinkedIn">LinkedIn</a></p>
           </article>
           <article class="founder">
             <div class="founder-head">
@@ -324,7 +457,7 @@
             </div>
             <p>Doanh nhân, Fintech, Khoa học Máy tính</p>
             <p class="founder-study">NTU</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow trên LinkedIn">LinkedIn</a></p>
           </article>
         </div>
       </div>
@@ -344,7 +477,8 @@
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
-          <h2 id="faq-title">Hỏi đáp</h2>
+          <p class="section-kicker">Câu hỏi / Câu trả lời rõ ràng</p>
+          <h2 id="faq-title">Những điều chủ doanh nghiệp hỏi chúng tôi.</h2>
           <p class="section-intro">Đặt tại Singapore, làm việc với doanh nghiệp ở bất cứ nơi nào họ bán hàng. Chúng tôi kiểm tra từ những quốc gia bạn bán hàng.</p>
         </div>
         <div class="faq-list">
@@ -379,7 +513,8 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <h2 id="contact-title">Nhận ảnh chụp AI miễn phí</h2>
+          <p class="section-kicker">06 / Bước tiếp theo của bạn</p>
+          <h2 id="contact-title">Hãy tìm hiểu trước khi khách hàng tiếp theo hỏi.</h2>
           <p class="lede">Xem công cụ AI giới thiệu ai thay vì bạn, và vì sao. Không ràng buộc.</p>
           <ol class="next-steps">
             <li><strong>Bạn gửi trang web.</strong> Hai ô, ba mươi giây.</li>
@@ -437,7 +572,7 @@
       </ul>
       </div>
       <div class="footer-legal">
-      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy là bộ phận kinh doanh của GeoWin LLP.</p>
+      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Biểu tượng đầu sư tử Singapore" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy là bộ phận kinh doanh của GeoWin LLP.</p>
       <p class="fine">Bài tự kiểm tra chạy trong trình duyệt của bạn và không lưu gì. Yêu cầu ảnh chụp được gửi tới hộp thư của chúng tôi qua dịch vụ email FormSubmit. Chúng tôi chỉ dùng thông tin bạn gửi để chuẩn bị ảnh chụp và phản hồi bạn.</p>
       </div>
     </div>
