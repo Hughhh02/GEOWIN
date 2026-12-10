@@ -418,6 +418,10 @@ html:lang(zh-Hant) h1, html:lang(zh-Hant) h2 { letter-spacing: 0; line-height: 1
 .site-footer .fine + .fine { clear: both; }
 .site-footer .wrap { max-width: none; margin: 0; }
 .site-footer .fine { max-width: none; }
-@media (min-width: 1000px) { .site-footer .fine + .fine { font-size: 12px; } }
+@media (min-width: 1000px) { .site-footer .fine + .fine { font-size: 11.5px; } }
 /* footer padding */
 .site-footer { padding: 1.75rem 0 2rem; }
+/* fine print: text block to the right of the lion, all lines aligned */
+.site-footer .fine { position: relative; padding-left: 52px; }
+.site-footer .lion { position: absolute; left: 0; top: 0.1em; float: none; width: 40px; height: 40px; margin: 0; }
+.site-footer .fine + .fine { clear: none; margin-top: 0.6rem; }
