@@ -454,12 +454,124 @@ const uiCopy = resolveUiCopy();
     });
   }
 
-  /* ---------- Language menu: close on outside click or Escape ---------- */
+  /* ---------- Responsive navigation + language menu (coordinated) ----------
+     English home only for the toggle/nav; the language menu exists on every
+     page. Layered Escape: the most recently opened disclosure is topmost
+     (the language popup is the visual fallback if tracking missed an open),
+     one Escape closes only that layer and returns focus to its trigger, and
+     a second Escape closes the remaining layer. Opening/closing by toggle,
+     link, outside click or breakpoint crossing keeps the layer in sync.
+     Pages without the toggle/nav keep the previous language behaviour. */
+  const menuToggle = $("#menu-toggle");
+  const mainNav = $("#main-nav");
   const langMenu = $(".lang-menu");
-  if (langMenu) {
-    document.addEventListener("click", (e) => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
+  let topLayer = null;
+  const navIsOpen = () => Boolean(mainNav && mainNav.classList.contains("is-open"));
+  const langIsOpen = () => Boolean(langMenu && langMenu.open);
+  function markClosed(layer) {
+    if (topLayer !== layer) return;
+    topLayer = layer === "nav" ? (langIsOpen() ? "lang" : null) : (navIsOpen() ? "nav" : null);
   }
+  function closeNav(restoreFocus) {
+    if (!menuToggle || !mainNav) return;
+    mainNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    markClosed("nav");
+    if (restoreFocus) menuToggle.focus();
+  }
+  if (menuToggle && mainNav) {
+    const focusAnchorTarget = (href) => {
+      if (!href || !href.startsWith("#")) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+      setTimeout(() => target.focus({ preventScroll: true }), 0);
+    };
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) topLayer = "nav"; else markClosed("nav");
+    });
+    mainNav.addEventListener("click", (e) => {
+      const link = e.target.closest("a");
+      if (!link) return;
+      closeNav(false);
+      focusAnchorTarget(link.getAttribute("href"));
+    });
+    const headerCta = $(".header-cta");
+    if (headerCta) headerCta.addEventListener("click", () => {
+      const wasOpen = navIsOpen();
+      closeNav(false);
+      if (wasOpen) focusAnchorTarget(headerCta.getAttribute("href"));
+    });
+    let lastHeaderTarget = null;
+    document.addEventListener("focusin", (e) => {
+      if (e.target === document.body) return;
+      lastHeaderTarget = (e.target === menuToggle || mainNav.contains(e.target)) ? e.target : null;
+    });
+    document.addEventListener("pointerdown", (e) => {
+      const header = $(".site-header");
+      if (header && !header.contains(e.target)) lastHeaderTarget = null;
+    });
+    const isVisible = (el) => Boolean(el && el.getClientRects().length && getComputedStyle(el).display !== "none");
+    if (typeof window.matchMedia === "function") {
+      const wide = window.matchMedia("(min-width: 1181px)");
+      const onCrossing = (e) => {
+        // Focus correction is deferred one task: hiding the previously
+        // focused element can move focus to <body> after this event fires.
+        if (e.matches) {
+          const toggleHadFocus = document.activeElement === menuToggle ||
+            (document.activeElement === document.body && lastHeaderTarget === menuToggle);
+          closeNav(false);
+          if (toggleHadFocus) setTimeout(() => {
+            if (!isVisible(menuToggle)) {
+              const first = mainNav.querySelector("a");
+              if (isVisible(first)) first.focus({ preventScroll: true });
+            }
+          }, 0);
+        } else if (!navIsOpen()) {
+          const linkHadFocus = mainNav.contains(document.activeElement) ||
+            (document.activeElement === document.body && lastHeaderTarget && mainNav.contains(lastHeaderTarget));
+          if (linkHadFocus) setTimeout(() => {
+            if (isVisible(menuToggle) &&
+                (document.activeElement === document.body || mainNav.contains(document.activeElement))) {
+              menuToggle.focus({ preventScroll: true });
+            }
+          }, 0);
+        }
+      };
+      if (wide.addEventListener) wide.addEventListener("change", onCrossing);
+      else if (wide.addListener) wide.addListener(onCrossing);
+    }
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(() => { if (navIsOpen()) topLayer = "nav"; else markClosed("nav"); })
+        .observe(mainNav, { attributes: true, attributeFilter: ["class"] });
+    }
+  }
+  if (langMenu) {
+    langMenu.addEventListener("toggle", () => {
+      if (langMenu.open) topLayer = "lang"; else markClosed("lang");
+    });
+    document.addEventListener("click", (e) => {
+      if (langMenu.open && !langMenu.contains(e.target)) { langMenu.open = false; markClosed("lang"); }
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const langOpen = langIsOpen();
+    const navOpen = navIsOpen();
+    if (!langOpen && !navOpen) return;
+    const layer = langOpen && navOpen ? (topLayer === "nav" ? "nav" : "lang") : (langOpen ? "lang" : "nav");
+    e.preventDefault();
+    if (layer === "lang") {
+      langMenu.open = false;
+      if (topLayer === "lang") topLayer = navOpen ? "nav" : null;
+      const summary = langMenu.querySelector("summary");
+      if (summary) summary.focus();
+    } else {
+      closeNav(true);
+    }
+  });
 
   /* ---------- Sticky CTA on phones: after the hero, not over the form ---------- */
   const sticky = $("#sticky-cta");
