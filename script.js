@@ -2,6 +2,7 @@
 const CONTACT_EMAIL = "geowinsg@gmail.com";
 // FormSubmit form ID (private alias for CONTACT_EMAIL, issued after activation).
 const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
+const REQUEST_TIMEOUT_MS = 15000;
 
 // On-page text. Language pages override these through window.GEOWIN_T (see /th/, /vi/ etc.).
 const T = Object.assign({
@@ -39,7 +40,8 @@ const T = Object.assign({
     ". We'll run your buyer questions on the main AI tools and send your one-page snapshot within two working days. " +
     "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
   sent: (email) => "Request sent. We'll email your snapshot to " + email + " within two working days. A confirmation is on its way to your inbox.",
-  failed: (email) => "We couldn't send that from the page, so your email app should open with the request filled in. Press send there, or email us at " + email + "."
+  failed: (email) => "We couldn't send that from the page, so your email app should open with the request filled in. Press send there, or email us at " + email + ".",
+  failedUncertain: (email) => "We couldn't confirm whether that request reached us, so nothing was resent automatically. Please check your inbox for a confirmation before contacting us again at " + email + ", so we don't create a duplicate request."
 }, window.GEOWIN_T || {});
 
 // Lead emails to us stay in English whatever the page language.
@@ -177,6 +179,45 @@ const PAGE_LANG = document.documentElement.lang || "en";
   /* ---------- Contact form ---------- */
   const form = $("#contact-form");
   const status = $("#form-status");
+  let submitting = false;
+
+  function isValidWebsite(raw) {
+    const value = (raw || "").trim();
+    if (!value || value.startsWith("//") || /[\s\\\u0000-\u001f\u007f]/.test(value)) return false;
+    const schemeWithSlashes = value.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\//);
+    if (schemeWithSlashes) {
+      if (!/^https?$/i.test(schemeWithSlashes[1]) || value.slice(schemeWithSlashes[0].length).startsWith("/")) return false;
+    } else {
+      const colon = value.indexOf(":");
+      const delimiter = value.search(/[/?#]/);
+      if (colon !== -1 && (delimiter === -1 || colon < delimiter) && !/^\d+(?:[/?#].*)?$/.test(value.slice(colon + 1))) return false;
+    }
+    let url;
+    try {
+      url = new URL(schemeWithSlashes ? value : "https://" + value);
+    } catch (e) {
+      return false;
+    }
+    if ((url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password) return false;
+    let hostname = url.hostname;
+    if (!hostname || hostname.startsWith("[")) return false;
+    if (hostname.endsWith(".")) hostname = hostname.slice(0, -1);
+    if (!hostname || hostname.length > 253) return false;
+    const labels = hostname.split(".");
+    if (labels.length < 2) return false;
+    if (labels.some((label) => !label || label.length > 63 || !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label))) return false;
+    if (labels.length === 4 && labels.every((label) => /^\d+$/.test(label) && Number(label) <= 255)) return true;
+    const tld = labels[labels.length - 1];
+    return /^xn--[a-z0-9-]+$/i.test(tld) || /^[a-z]{2,}$/i.test(tld);
+  }
+
+  // Use uncertain-delivery copy only where it exists in the page language:
+  // an explicit GEOWIN_T override, or the English default source. Other
+  // pages keep their existing localized `failed` copy (see handoff note).
+  function uncertainText() {
+    if (window.GEOWIN_T && typeof window.GEOWIN_T.failedUncertain === "function") return T.failedUncertain(CONTACT_EMAIL);
+    return PAGE_LANG === "en" ? T.failedUncertain(CONTACT_EMAIL) : null;
+  }
 
   function prefillContact() {
     if (!form) return;
@@ -186,13 +227,14 @@ const PAGE_LANG = document.documentElement.lang || "en";
   }
 
   if (form) {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (submitting) return;
       status.classList.remove("is-error");
       const email = form.elements.email;
       const site = form.elements.website;
       const emailOk = email.value.trim() !== "" && email.checkValidity();
-      const siteOk = /\S+\.\S+/.test(site.value.trim());
+      const siteOk = isValidWebsite(site.value);
       email.setAttribute("aria-invalid", emailOk ? "false" : "true");
       site.setAttribute("aria-invalid", siteOk ? "false" : "true");
       if (!emailOk || !siteOk) {
@@ -230,7 +272,19 @@ const PAGE_LANG = document.documentElement.lang || "en";
       // Spam trap: real visitors never see or fill this field.
       if (form.elements._honey && form.elements._honey.value) return;
 
-      button.disabled = true;
+      const showUncertain = () => {
+        status.classList.add("is-error");
+        const text = uncertainText();
+        if (text) {
+          status.textContent = text;
+          return;
+        }
+        status.textContent = T.failed(CONTACT_EMAIL);
+        openMailApp();
+      };
+
+      submitting = true;
+      if (button) button.disabled = true;
       status.textContent = T.sending;
 
       const payload = {
@@ -246,23 +300,50 @@ const PAGE_LANG = document.documentElement.lang || "en";
         details: lines.slice(5).join("\n") || "None"
       };
 
-      fetch("https://formsubmit.co/ajax/" + FORM_ID, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
-        .then(({ ok, data }) => {
-          if (!ok || String(data.success) !== "true") throw new Error(data.message || "Not sent");
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS) : null;
+      try {
+        let res;
+        try {
+          res = await fetch("https://formsubmit.co/ajax/" + FORM_ID, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller ? controller.signal : undefined
+          });
+        } catch (fetchError) {
+          // Timeout (AbortError from our controller), offline and other
+          // network failures: delivery is uncertain, so never auto-retry.
+          showUncertain();
+          return;
+        }
+        let data = null;
+        let malformed = false;
+        try {
+          data = await res.json();
+        } catch (parseError) {
+          malformed = true;
+        }
+        if (controller && controller.signal.aborted) {
+          showUncertain();
+        } else if (!malformed && res.ok && data && String(data.success) === "true") {
           form.reset();
           status.textContent = T.sent(payload.email);
-        })
-        .catch(() => {
+        } else if (malformed && res.ok) {
+          // A 2xx without a parseable provider confirmation is not success.
+          showUncertain();
+        } else {
+          // HTTP error or explicit provider failure: keep the manual
+          // email fallback; values are retained and nothing is resent.
           status.classList.add("is-error");
           status.textContent = T.failed(CONTACT_EMAIL);
           openMailApp();
-        })
-        .finally(() => { button.disabled = false; });
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+        submitting = false;
+        if (button) button.disabled = false;
+      }
     });
   }
 
