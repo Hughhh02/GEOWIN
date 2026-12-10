@@ -119,7 +119,6 @@
       </div>
       <nav id="main-nav" aria-label="Main">
         <ul class="nav">
-          <li><a href="#test">Test yourself</a></li>
           <li><a href="/geo-guide">GEO guide</a></li>
           <li><a href="#how">How it works</a></li>
           <li><a href="#pricing">Pricing</a></li>
@@ -194,55 +193,6 @@
       </div>
     </section>
 
-    <section class="tester-section" id="test" aria-labelledby="tester-title">
-      <div class="wrap tester-grid">
-        <div class="tester-copy">
-          <h2 id="tester-title">Test your AI visibility in two minutes</h2>
-          <p>Type what you sell and where. We will write the questions your buyers ask, with one-click links to put them to ChatGPT, Perplexity and Google AI Mode yourself.</p>
-          <p class="tester-note">Takes two minutes. No sign-up, nothing stored.</p>
-        </div>
-        <div class="tester" aria-live="polite">
-          <form class="tester-form" id="tester-form" novalidate>
-            <div class="field">
-              <label for="t-service">What do you sell?</label>
-              <input id="t-service" name="service" type="text" placeholder="e.g. bookkeeping, interior design, IT support" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-location">Where are your customers?</label>
-              <input id="t-location" name="location" type="text" placeholder="e.g. Singapore, Berlin, Austin" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-name">Your business name <span class="optional">(optional)</span></label>
-              <input id="t-name" name="business" type="text" placeholder="So you know who to look for" autocomplete="organization">
-            </div>
-            <button class="btn btn-marker btn-wide" type="submit">Show me the questions</button>
-            <p class="tester-error" id="tester-error" role="alert"></p>
-          </form>
-
-          <div class="tester-results" id="tester-results" hidden>
-            <div class="results-head">
-              <p class="results-title">Ask these the way your buyers would</p>
-              <button class="link-btn" type="button" id="tester-reset">Change details</button>
-            </div>
-            <ol class="questions" id="questions"></ol>
-            <p class="results-hint" id="results-hint"></p>
-
-            <div class="verdict">
-              <p class="verdict-q">Did the AI name you?</p>
-              <div class="verdict-options" role="group" aria-label="Did the AI name you?">
-                <button type="button" class="chip" data-verdict="first" aria-pressed="false">Yes, first</button>
-                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">Yes, but not first</button>
-                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">No, not at all</button>
-              </div>
-              <div class="verdict-result" id="verdict-result" hidden>
-                <p id="verdict-text"></p>
-                <a class="btn btn-marker" href="#contact">Get my free snapshot</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
@@ -585,7 +535,7 @@
       </div>
       <div class="footer-legal">
       <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy is a business division of GeoWin LLP.</p>
-      <p class="fine">The self-test runs in your browser and stores nothing. Snapshot requests reach our inbox through the FormSubmit email service. We use the details you send only to prepare your snapshot and reply to you.</p>
+      <p class="fine">Snapshot requests reach our inbox through the FormSubmit email service. We use the details you send only to prepare your snapshot and reply to you.</p>
       </div>
     </div>
   </footer>

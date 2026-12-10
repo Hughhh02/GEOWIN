@@ -106,7 +106,6 @@
       </div>
       <nav id="main-nav" aria-label="Menu chính">
         <ul class="nav">
-          <li><a href="#test">Tự kiểm tra</a></li>
           <li><a href="/geo-guide" hreflang="en">Hướng dẫn GEO</a></li>
           <li><a href="#how">Quy trình</a></li>
           <li><a href="#pricing">Bảng giá</a></li>
@@ -181,55 +180,6 @@
       </div>
     </section>
 
-    <section class="tester-section" id="test" aria-labelledby="tester-title">
-      <div class="wrap tester-grid">
-        <div class="tester-copy">
-          <h2 id="tester-title">Kiểm tra độ hiển thị trên AI trong hai phút</h2>
-          <p>Nhập bạn bán gì và ở đâu. Chúng tôi sẽ viết các câu hỏi mà khách hàng của bạn hay hỏi, kèm liên kết một cú nhấp để bạn tự hỏi ChatGPT, Perplexity và Google AI Mode.</p>
-          <p class="tester-note">Chỉ mất hai phút. Không cần đăng ký, không lưu dữ liệu.</p>
-        </div>
-        <div class="tester" aria-live="polite">
-          <form class="tester-form" id="tester-form" novalidate>
-            <div class="field">
-              <label for="t-service">Bạn bán gì?</label>
-              <input id="t-service" name="service" type="text" placeholder="VD: dịch vụ kế toán, thiết kế nội thất, hỗ trợ IT" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-location">Khách hàng của bạn ở đâu?</label>
-              <input id="t-location" name="location" type="text" placeholder="VD: TP. Hồ Chí Minh, Hà Nội, Singapore" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-name">Tên doanh nghiệp <span class="optional">(không bắt buộc)</span></label>
-              <input id="t-name" name="business" type="text" placeholder="Để bạn biết cần tìm tên nào" autocomplete="organization">
-            </div>
-            <button class="btn btn-marker btn-wide" type="submit">Xem các câu hỏi</button>
-            <p class="tester-error" id="tester-error" role="alert"></p>
-          </form>
-
-          <div class="tester-results" id="tester-results" hidden>
-            <div class="results-head">
-              <p class="results-title">Hãy hỏi theo cách khách hàng của bạn hỏi</p>
-              <button class="link-btn" type="button" id="tester-reset">Sửa thông tin</button>
-            </div>
-            <ol class="questions" id="questions"></ol>
-            <p class="results-hint" id="results-hint"></p>
-
-            <div class="verdict">
-              <p class="verdict-q">AI có nhắc đến bạn không?</p>
-              <div class="verdict-options" role="group" aria-label="AI có nhắc đến bạn không?">
-                <button type="button" class="chip" data-verdict="first" aria-pressed="false">Có, đứng đầu</button>
-                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">Có, nhưng không đứng đầu</button>
-                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">Hoàn toàn không</button>
-              </div>
-              <div class="verdict-result" id="verdict-result" hidden>
-                <p id="verdict-text"></p>
-                <a class="btn btn-marker" href="#contact">Nhận ảnh chụp miễn phí</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
@@ -573,7 +523,7 @@
       </div>
       <div class="footer-legal">
       <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Biểu tượng đầu sư tử Singapore" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy là bộ phận kinh doanh của GeoWin LLP.</p>
-      <p class="fine">Bài tự kiểm tra chạy trong trình duyệt của bạn và không lưu gì. Yêu cầu ảnh chụp được gửi tới hộp thư của chúng tôi qua dịch vụ email FormSubmit. Chúng tôi chỉ dùng thông tin bạn gửi để chuẩn bị ảnh chụp và phản hồi bạn.</p>
+      <p class="fine">Yêu cầu ảnh chụp được gửi tới hộp thư của chúng tôi qua dịch vụ email FormSubmit. Chúng tôi chỉ dùng thông tin bạn gửi để chuẩn bị ảnh chụp và phản hồi bạn.</p>
       </div>
     </div>
   </footer>
