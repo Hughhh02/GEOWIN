@@ -3,6 +3,49 @@ const CONTACT_EMAIL = "geowinsg@gmail.com";
 // FormSubmit form ID (private alias for CONTACT_EMAIL, issued after activation).
 const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
 
+// On-page text. Language pages override these through window.GEOWIN_T (see /th/, /vi/ etc.).
+const T = Object.assign({
+  askChatGPT: "Ask ChatGPT",
+  askPerplexity: "Ask Perplexity",
+  askGoogle: "Ask Google AI Mode",
+  questions: (s, l) => [
+    "Who offers the best " + s + " in " + l + "?",
+    "Which " + s + " companies in " + l + " would you recommend for a small business?",
+    "How much does " + s + " cost in " + l + "?",
+    "Who are the most trusted " + s + " providers in " + l + ", and why?",
+    "I need " + s + " in " + l + ". Who should I shortlist?"
+  ],
+  copy: "Copy",
+  copied: "Copied",
+  testerError: "Fill in what you sell and where your customers are.",
+  hintWithName: ["Look for ", " in each answer, and note who's named before you. Each link opens in a new tab."],
+  hintNoName: "Look for your business in each answer, and note who's named before you. Each link opens in a new tab.",
+  verdict: {
+    first: "Good start. The next question is whether you're named first every time, on every platform and for every question your buyers ask. Answers change from one run to the next. Our snapshot shows how consistent your position really is.",
+    listed: "You're on the list, but someone else is getting the first call. Our free snapshot shows who's ahead of you and which sources the AI is trusting instead of yours.",
+    missing: "That's the gap we close. Buyers who ask AI are being sent to your competitors. Our free snapshot shows who gets named instead of you, and what to fix first."
+  },
+  scoreLow: "AI tools have very little to go on. The upside: these are some of the fastest things to fix.",
+  scoreLowCta: "Get a free snapshot",
+  scoreMid: "You're findable, but probably not first. The gaps you left unticked are usually why a competitor gets named ahead of you.",
+  scoreMidCta: "See who's ahead of you",
+  scoreHigh: "A strong foundation. The next step is measuring how often AI tools actually name you, and where you're missing.",
+  scoreHighCta: "Measure it for free",
+  errBoth: "Add your work email and your website, for example yourcompany.com.",
+  errEmail: "Check your email address.",
+  errSite: "Add your website, for example yourcompany.com.",
+  sending: "Sending your request…",
+  autoresponse: (site) => "Thanks for requesting a free AI snapshot of " + site +
+    ". We'll run your buyer questions on the main AI tools and send your one-page snapshot within two working days. " +
+    "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
+  sent: (email) => "Request sent. We'll email your snapshot to " + email + " within two working days. A confirmation is on its way to your inbox.",
+  failed: (email) => "We couldn't send that from the page, so your email app should open with the request filled in. Press send there, or email us at " + email + "."
+}, window.GEOWIN_T || {});
+
+// Lead emails to us stay in English whatever the page language.
+const VERDICT_EN = { first: "Yes, first", listed: "Yes, but not first", missing: "No, not at all" };
+const PAGE_LANG = document.documentElement.lang || "en";
+
 (function () {
   const $ = (sel) => document.querySelector(sel);
   const state = { service: "", location: "", business: "", verdict: "" };
@@ -19,20 +62,12 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
   const err = $("#tester-error");
 
   const engines = [
-    { name: "Ask ChatGPT", url: (q) => "https://chatgpt.com/?q=" + encodeURIComponent(q) },
-    { name: "Ask Perplexity", url: (q) => "https://www.perplexity.ai/search?q=" + encodeURIComponent(q) },
-    { name: "Ask Google AI Mode", url: (q) => "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q) }
+    { name: T.askChatGPT, url: (q) => "https://chatgpt.com/?q=" + encodeURIComponent(q) },
+    { name: T.askPerplexity, url: (q) => "https://www.perplexity.ai/search?q=" + encodeURIComponent(q) },
+    { name: T.askGoogle, url: (q) => "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q) }
   ];
 
-  function buildQuestions(s, l) {
-    return [
-      "Who offers the best " + s + " in " + l + "?",
-      "Which " + s + " companies in " + l + " would you recommend for a small business?",
-      "How much does " + s + " cost in " + l + "?",
-      "Who are the most trusted " + s + " providers in " + l + ", and why?",
-      "I need " + s + " in " + l + ". Who should I shortlist?"
-    ];
-  }
+  function buildQuestions(s, l) { return T.questions(s, l); }
 
   function el(tag, attrs, text) {
     const node = document.createElement(tag);
@@ -49,7 +84,7 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
       testerForm.elements.service.setAttribute("aria-invalid", s ? "false" : "true");
       testerForm.elements.location.setAttribute("aria-invalid", l ? "false" : "true");
       if (!s || !l) {
-        err.textContent = "Fill in what you sell and where your customers are.";
+        err.textContent = T.testerError;
         (s ? testerForm.elements.location : testerForm.elements.service).focus();
         return;
       }
@@ -65,10 +100,10 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
         li.appendChild(el("p", { class: "q-text" }, q));
         const actions = el("div", { class: "q-actions" });
         engines.forEach((e) => actions.appendChild(el("a", { href: e.url(q), target: "_blank", rel: "noopener" }, e.name)));
-        const copy = el("button", { type: "button" }, "Copy");
+        const copy = el("button", { type: "button" }, T.copy);
         copy.addEventListener("click", () => {
           if (navigator.clipboard) {
-            navigator.clipboard.writeText(q).then(() => { copy.textContent = "Copied"; setTimeout(() => { copy.textContent = "Copy"; }, 1500); });
+            navigator.clipboard.writeText(q).then(() => { copy.textContent = T.copied; setTimeout(() => { copy.textContent = T.copy; }, 1500); });
           }
         });
         actions.appendChild(copy);
@@ -79,11 +114,11 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
 
       hint.innerHTML = "";
       if (state.business) {
-        hint.append("Look for ");
+        hint.append(T.hintWithName[0]);
         hint.appendChild(el("mark", {}, state.business));
-        hint.append(" in each answer, and note who's named before you. Each link opens in a new tab.");
+        hint.append(T.hintWithName[1]);
       } else {
-        hint.textContent = "Look for your business in each answer, and note who's named before you. Each link opens in a new tab.";
+        hint.textContent = T.hintNoName;
       }
 
       testerForm.hidden = true;
@@ -101,16 +136,12 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
   }
 
   /* ---------- Verdict: did the AI name you? ---------- */
-  const verdictCopy = {
-    first: "Good start. The next question is whether you're named first every time, on every platform and for every question your buyers ask. Answers change from one run to the next. Our snapshot shows how consistent your position really is.",
-    listed: "You're on the list, but someone else is getting the first call. Our free snapshot shows who's ahead of you and which sources the AI is trusting instead of yours.",
-    missing: "That's the gap we close. Buyers who ask AI are being sent to your competitors. Our free snapshot shows who gets named instead of you, and what to fix first."
-  };
+  const verdictCopy = T.verdict;
   document.querySelectorAll(".chip[data-verdict]").forEach((chip) => {
     chip.addEventListener("click", () => {
       document.querySelectorAll(".chip[data-verdict]").forEach((c) => c.setAttribute("aria-pressed", "false"));
       chip.setAttribute("aria-pressed", "true");
-      state.verdict = chip.textContent;
+      state.verdict = VERDICT_EN[chip.dataset.verdict] || chip.textContent;
       $("#verdict-text").textContent = verdictCopy[chip.dataset.verdict];
       $("#verdict-result").hidden = false;
       prefillContact();
@@ -131,14 +162,14 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
     if (!touched) return;
     cta.hidden = false;
     if (n <= 2) {
-      text.textContent = "AI tools have very little to go on. The upside: these are some of the fastest things to fix.";
-      cta.textContent = "Get a free snapshot";
+      text.textContent = T.scoreLow;
+      cta.textContent = T.scoreLowCta;
     } else if (n <= 4) {
-      text.textContent = "You're findable, but probably not first. The gaps you left unticked are usually why a competitor gets named ahead of you.";
-      cta.textContent = "See who's ahead of you";
+      text.textContent = T.scoreMid;
+      cta.textContent = T.scoreMidCta;
     } else {
-      text.textContent = "A strong foundation. The next step is measuring how often AI tools actually name you, and where you're missing.";
-      cta.textContent = "Measure it for free";
+      text.textContent = T.scoreHigh;
+      cta.textContent = T.scoreHighCta;
     }
   }
   checks.forEach((c) => c.addEventListener("change", () => { c.dataset.touched = "1"; updateScore(); }));
@@ -167,8 +198,8 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
       if (!emailOk || !siteOk) {
         status.classList.add("is-error");
         status.textContent = !emailOk && !siteOk
-          ? "Add your work email and your website, for example yourcompany.com."
-          : !emailOk ? "Check your email address." : "Add your website, for example yourcompany.com.";
+          ? T.errBoth
+          : !emailOk ? T.errEmail : T.errSite;
         (!emailOk ? email : site).focus();
         return;
       }
@@ -187,7 +218,8 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
       if (done) lines.push("Quick checks: " + done);
       if (v("notes")) lines.push("Notes: " + v("notes"));
 
-      const subject = "Free AI snapshot request: " + v("website");
+      if (PAGE_LANG !== "en") lines.push("Page language: " + PAGE_LANG);
+      const subject = (PAGE_LANG !== "en" ? "[" + PAGE_LANG.toUpperCase() + "] " : "") + "Free AI snapshot request: " + v("website");
       const openMailApp = () => {
         window.location.href = "mailto:" + CONTACT_EMAIL +
           "?subject=" + encodeURIComponent(subject) +
@@ -199,15 +231,13 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
       if (form.elements._honey && form.elements._honey.value) return;
 
       button.disabled = true;
-      status.textContent = "Sending your request…";
+      status.textContent = T.sending;
 
       const payload = {
         _subject: subject,
         _template: "table",
         _captcha: "false",
-        _autoresponse: "Thanks for requesting a free AI snapshot of " + v("website") +
-          ". We'll run your buyer questions on the main AI tools and send your one-page snapshot within two working days. " +
-          "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
+        _autoresponse: T.autoresponse(v("website")),
         email: v("email"),
         website: v("website"),
         name: v("name") || "Not given",
@@ -225,15 +255,22 @@ const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
         .then(({ ok, data }) => {
           if (!ok || String(data.success) !== "true") throw new Error(data.message || "Not sent");
           form.reset();
-          status.textContent = "Request sent. We'll email your snapshot to " + payload.email + " within two working days. A confirmation is on its way to your inbox.";
+          status.textContent = T.sent(payload.email);
         })
         .catch(() => {
           status.classList.add("is-error");
-          status.textContent = "We couldn't send that from the page, so your email app should open with the request filled in. Press send there, or email us at " + CONTACT_EMAIL + ".";
+          status.textContent = T.failed(CONTACT_EMAIL);
           openMailApp();
         })
         .finally(() => { button.disabled = false; });
     });
+  }
+
+  /* ---------- Language menu: close on outside click or Escape ---------- */
+  const langMenu = $(".lang-menu");
+  if (langMenu) {
+    document.addEventListener("click", (e) => { if (langMenu.open && !langMenu.contains(e.target)) langMenu.open = false; });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && langMenu.open) { langMenu.open = false; langMenu.querySelector("summary").focus(); } });
   }
 
   /* ---------- Sticky CTA on phones: after the hero, not over the form ---------- */

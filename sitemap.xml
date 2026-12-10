@@ -1,6 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://geowin.vercel.app/</loc><lastmod>2026-12-10</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://geowin.vercel.app/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://geowin.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://geowin.vercel.app/zh-hant"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://geowin.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://geowin.vercel.app/id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://geowin.vercel.app/vi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://geowin.vercel.app/zh-hant</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://geowin.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://geowin.vercel.app/zh-hant"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://geowin.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://geowin.vercel.app/id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://geowin.vercel.app/vi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://geowin.vercel.app/th</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://geowin.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://geowin.vercel.app/zh-hant"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://geowin.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://geowin.vercel.app/id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://geowin.vercel.app/vi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://geowin.vercel.app/id</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://geowin.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://geowin.vercel.app/zh-hant"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://geowin.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://geowin.vercel.app/id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://geowin.vercel.app/vi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/"/>
+  </url>
+  <url>
+    <loc>https://geowin.vercel.app/vi</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://geowin.vercel.app/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://geowin.vercel.app/zh-hant"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://geowin.vercel.app/th"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://geowin.vercel.app/id"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://geowin.vercel.app/vi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/"/>
+  </url>
   <url><loc>https://geowin.vercel.app/geo-guide</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://geowin.vercel.app/geo-vs-seo</loc><lastmod>2026-12-10</lastmod></url>
   <url><loc>https://geowin.vercel.app/geo-agency-singapore</loc><lastmod>2026-12-10</lastmod></url>
