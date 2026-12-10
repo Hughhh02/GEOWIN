@@ -454,6 +454,31 @@ const uiCopy = resolveUiCopy();
     });
   }
 
+  /* ---------- Responsive navigation (English homepage only; absent elsewhere) ---------- */
+  const menuToggle = $("#menu-toggle");
+  const mainNav = $("#main-nav");
+  if (menuToggle && mainNav) {
+    const closeMenu = (restoreFocus) => {
+      mainNav.classList.remove("is-open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      if (restoreFocus) menuToggle.focus();
+    };
+    menuToggle.addEventListener("click", () => {
+      const open = mainNav.classList.toggle("is-open");
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    mainNav.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(false); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && mainNav.classList.contains("is-open")) closeMenu(true);
+    });
+    if (typeof window.matchMedia === "function") {
+      const wide = window.matchMedia("(min-width: 1181px)");
+      const onWide = (e) => { if (e.matches) closeMenu(false); };
+      if (wide.addEventListener) wide.addEventListener("change", onWide);
+      else if (wide.addListener) wide.addListener(onWide);
+    }
+  }
+
   /* ---------- Language menu: close on outside click or Escape ---------- */
   const langMenu = $(".lang-menu");
   if (langMenu) {
