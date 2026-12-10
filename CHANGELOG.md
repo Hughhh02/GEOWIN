@@ -18,6 +18,7 @@ Notable changes to the GeoWin Consultancy website are recorded here. Use dated e
 - Corrected README.md pricing currency statement from US dollars to Singapore dollars (SGD), matching the pricing in index.html and llms.txt.
 - The “Six quick checks” snapshot CTA is now actually hidden and out of the tab order until a check is ticked, and hidden again when every check is cleared, instead of being visible on load (QA finding D1).
 - The header no longer overflows or clips the snapshot CTA at 320px viewport widths; the logo, language menu and CTA stay usable (QA finding D2).
+- Hardened the free AI snapshot enquiry submission in `script.js`: stricter ordinary website/domain validation (valid HTTP(S) URLs and bare domains accepted; unsupported schemes, credentials, whitespace and malformed hostnames rejected with the existing localized errors and focus behaviour), a bounded 15-second `AbortController` timeout, a guard against simultaneous duplicate submissions, and form reset only on provider-confirmed success. Provider/HTTP failures keep entered values and the existing manual mail-app fallback; malformed 2xx, timeout, offline and network failures are treated as uncertain delivery with no automatic retry, using the new uncertain-delivery copy only where it is available in the page language and otherwise falling back to the existing localized failure message pending translations in the localized pages.
 
 ## Baseline — 2026-12-10
 
