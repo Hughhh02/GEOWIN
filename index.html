@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GEOWIN | GEO and SEO: get named in AI answers and search results</title>
-  <meta name="description" content="GEOWIN helps businesses get recommended and cited by ChatGPT, Gemini, Perplexity and Google AI Overviews, and keep ranking in classic search. Free AI visibility snapshot.">
+  <title>GEOWIN | Get named when buyers ask AI who to hire</title>
+  <meta name="description" content="Find out in two minutes whether ChatGPT, Perplexity and Google's AI name your business. GEOWIN does GEO and SEO so AI tools and search engines recommend you. Free AI visibility snapshot.">
   <link rel="canonical" href="https://geowin.vercel.app/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GEOWIN | GEO and SEO optimization">
-  <meta property="og:description" content="When buyers ask AI who to hire, make sure it names you. Generative engine optimization and SEO for businesses in any market.">
+  <meta property="og:title" content="GEOWIN | Is your business in the AI answer?">
+  <meta property="og:description" content="Test it yourself: get the exact questions your buyers ask, with one-click links to ChatGPT, Perplexity and Google AI Mode.">
   <meta property="og:url" content="https://geowin.vercel.app/">
   <meta name="theme-color" content="#14213D">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/styles.css">
 
   <script type="application/ld+json">
@@ -89,77 +89,145 @@
       <a class="wordmark" href="/" aria-label="GEOWIN home">GEOWIN</a>
       <nav aria-label="Main">
         <ul class="nav">
+          <li><a href="#test">Test yourself</a></li>
           <li><a href="#how">How it works</a></li>
-          <li><a href="#services">Services</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#founders">Founders</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
-      <a class="btn btn-small" href="#snapshot">Get a free snapshot</a>
+      <a class="btn btn-small btn-marker" href="#contact">Get a free snapshot</a>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
+
+    <section class="hero" id="test" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1>When buyers ask AI who to hire, make sure it names you.</h1>
-          <p class="lede">GEOWIN gets businesses recommended and cited by ChatGPT, Gemini, Perplexity and Google's AI answers, and keeps them ranking in classic search too.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#snapshot">Get a free AI snapshot</a>
-            <a class="btn btn-quiet" href="#pricing">See pricing</a>
-          </div>
+          <h1 id="hero-title">Your buyers are asking AI who to hire. Does it name you?</h1>
+          <p class="lede">Type what you sell and where. We'll write the questions your buyers ask, with one-click links to put them to ChatGPT, Perplexity and Google AI Mode yourself.</p>
+          <p class="hero-note">Takes two minutes. No sign-up, nothing stored.</p>
         </div>
 
-        <figure class="answer" aria-labelledby="answer-caption">
-          <div class="answer-card" id="answer-card">
-            <p class="answer-q"><span class="answer-who">Buyer</span><span class="answer-q-text">Which bookkeeping service should a 10-person company in Berlin use?</span></p>
-            <div class="answer-a">
-              <p class="answer-who">AI answer</p>
-              <p class="answer-line">Three providers come up most often in reviews and comparisons:</p>
-              <ol class="answer-list">
-                <li class="answer-line">Ledgerly <sup class="cite">1</sup>, which suits teams that want everything in one app.</li>
-                <li class="answer-line"><mark class="you">Your company</mark> <sup class="cite">2</sup> <sup class="cite">3</sup>, often recommended for clear fixed fees and a named accountant.</li>
-                <li class="answer-line">Northbook <sup class="cite">4</sup>, a lower-cost option for very simple books.</li>
-              </ol>
-              <p class="answer-line answer-sources">Sources: [1] ledgerly.example, [2] a comparison article, [3] a local business directory, [4] a review site</p>
+        <div class="tester" aria-live="polite">
+          <form class="tester-form" id="tester-form" novalidate>
+            <div class="field">
+              <label for="t-service">What do you sell?</label>
+              <input id="t-service" name="service" type="text" placeholder="e.g. bookkeeping, interior design, IT support" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-location">Where are your customers?</label>
+              <input id="t-location" name="location" type="text" placeholder="e.g. Singapore, Berlin, Austin" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-name">Your business name <span class="optional">(optional)</span></label>
+              <input id="t-name" name="business" type="text" placeholder="So you know who to look for" autocomplete="organization">
+            </div>
+            <button class="btn btn-marker btn-wide" type="submit">Show me the questions</button>
+            <p class="tester-error" id="tester-error" role="alert"></p>
+          </form>
+
+          <div class="tester-results" id="tester-results" hidden>
+            <div class="results-head">
+              <p class="results-title">Ask these the way your buyers would</p>
+              <button class="link-btn" type="button" id="tester-reset">Change details</button>
+            </div>
+            <ol class="questions" id="questions"></ol>
+            <p class="results-hint" id="results-hint"></p>
+
+            <div class="verdict">
+              <p class="verdict-q">Did the AI name you?</p>
+              <div class="verdict-options" role="group" aria-label="Did the AI name you?">
+                <button type="button" class="chip" data-verdict="first" aria-pressed="false">Yes, first</button>
+                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">Yes, but not first</button>
+                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">No, not at all</button>
+              </div>
+              <div class="verdict-result" id="verdict-result" hidden>
+                <p id="verdict-text"></p>
+                <a class="btn btn-marker" href="#contact">Get my free snapshot</a>
+              </div>
             </div>
           </div>
-          <figcaption id="answer-caption">Illustration. We measure how often you're named in answers like this, then fix the reasons you're not.</figcaption>
-        </figure>
+        </div>
       </div>
     </section>
 
-    <section class="shift" aria-labelledby="shift-title">
-      <div class="wrap shift-grid">
-        <h2 id="shift-title">A results page shows ten links. An AI answer names three.</h2>
-        <div class="shift-body">
-          <p>More buyers now ask an AI tool for a recommendation and act on the short answer they get back. Those tools read a handful of pages and cite only a few of them.</p>
-          <p>If your business isn't on the pages they trust, it isn't in the answer, however well your website is built. GEO fixes that. SEO keeps you visible to the people who still search the classic way.</p>
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <h2 id="why-title">On a results page, position seven still gets seen. In an AI answer, there is no position seven.</h2>
+          <p>Search engines show ten links and let the buyer choose. AI tools read the web for them and come back with a short list. If your business isn't on the pages those tools trust, you're not on the list, however good your website is.</p>
+          <p>GEO gets you onto that list. SEO keeps you visible to people who still search the classic way. We do both.</p>
         </div>
+        <div class="compare" aria-hidden="true">
+          <div class="compare-col">
+            <p class="compare-label">Search results</p>
+            <ul class="serp">
+              <li></li><li></li><li></li><li></li><li></li><li></li>
+              <li class="is-you"><span>You</span></li>
+              <li></li><li></li><li></li>
+            </ul>
+          </div>
+          <div class="compare-col">
+            <p class="compare-label">AI answer</p>
+            <div class="ai-answer">
+              <p class="ai-line"><span class="ai-name">Competitor A</span><span class="ai-bar"></span></p>
+              <p class="ai-line"><span class="ai-name">Competitor B</span><span class="ai-bar"></span></p>
+              <p class="ai-line"><span class="ai-name">Competitor C</span><span class="ai-bar short"></span></p>
+              <p class="ai-missing">You: not mentioned</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="check" aria-labelledby="check-title">
+      <div class="wrap check-grid">
+        <div class="check-side">
+          <h2 id="check-title">Six quick checks</h2>
+          <p class="section-intro">Tick the ones that are true for your business today. They're among the first things AI tools look for.</p>
+          <div class="score" aria-live="polite">
+            <div class="score-meter" aria-hidden="true"><span id="score-fill"></span></div>
+            <p class="score-num"><strong id="score-num">0</strong> of 6</p>
+            <p class="score-text" id="score-text">Tick what applies to see where you stand.</p>
+            <a class="btn" href="#contact" id="score-cta" hidden>Get a free snapshot</a>
+          </div>
+        </div>
+        <ul class="checks" id="checks">
+          <li><label><input type="checkbox"><span><strong>Your home page says what you do, for whom and where</strong> in its first two sentences.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>You publish prices</strong>, or at least price ranges.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>You're named on three or more independent sites</strong>: lists, directories, review sites or press in your industry.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Your site lets AI search crawlers in.</strong> Its robots.txt doesn't block OAI-SearchBot or PerplexityBot.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Your site answers your buyers' common questions</strong> in plain words, one question per section.</span></label></li>
+          <li><label><input type="checkbox"><span><strong>Your name, address and phone number match</strong> everywhere they appear online.</span></label></li>
+        </ul>
       </div>
     </section>
 
     <section id="how" class="how" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 id="how-title">How it works</h2>
+        <h2 id="how-title">How we get you into the answer</h2>
         <ol class="steps">
           <li>
-            <h3>Free snapshot</h3>
-            <p>We ask the main AI tools five questions your buyers ask and show you, with screenshots, who gets named. It costs you nothing.</p>
+            <p class="step-when">Free, within 2 working days</p>
+            <h3>Snapshot</h3>
+            <p>Five of your buyers' questions on the main AI tools, with screenshots of who gets named.</p>
           </li>
           <li>
-            <h3>Visibility audit</h3>
-            <p>30 to 50 buyer questions, four AI platforms, three runs each, three competitors, plus crawler and SEO checks. You get a 90-day fix list and a walkthrough.</p>
+            <p class="step-when">US$1,500, within a week</p>
+            <h3>Audit</h3>
+            <p>30 to 50 questions, four AI platforms, three runs each, three competitors, plus crawler and SEO checks. You get a 90-day fix list and a walkthrough.</p>
           </li>
           <li>
+            <p class="step-when">Monthly</p>
             <h3>Fix</h3>
-            <p>We rewrite key pages so the answer comes first, build the comparison, pricing and FAQ pages AI tools quote, earn mentions on the sites they cite, and fix technical SEO.</p>
+            <p>Answer-first pages, the comparison, pricing and FAQ pages AI tools quote, mentions on the sites they cite, and technical SEO.</p>
           </li>
           <li>
+            <p class="step-when">Every month</p>
             <h3>Track</h3>
-            <p>Every month we re-run the same questions and report your share of answers, citations, search rankings and visits from AI tools, so you see what moved.</p>
+            <p>The same questions re-run, with your share of answers, citations, rankings and visits from AI tools.</p>
           </li>
         </ol>
       </div>
@@ -196,7 +264,7 @@
     <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
         <h2 id="pricing-title">Pricing</h2>
-        <p class="section-intro">Prices in US dollars, before local taxes. Retainers include both GEO and SEO work.</p>
+        <p class="section-intro">US dollars, before local taxes. Retainers cover both GEO and SEO. Start with the free snapshot; there's no obligation.</p>
         <div class="table-scroll">
           <table class="price-table">
             <thead>
@@ -214,25 +282,14 @@
       </div>
     </section>
 
-    <section class="principles" aria-labelledby="principles-title">
-      <div class="wrap principles-grid">
-        <h2 id="principles-title">What we won't do</h2>
-        <dl class="rules">
-          <div><dt>Promise rankings</dt><dd>Nobody controls what an AI tool says. We test every question several times and report ranges, with the number of runs behind each figure.</dd></div>
-          <div><dt>Fake reviews or hidden paid posts</dt><dd>They break platform rules and put your reputation at risk. We earn mentions on real sites.</dd></div>
-          <div><dt>Publish without you</dt><dd>You approve everything that goes out under your name.</dd></div>
-        </dl>
-      </div>
-    </section>
-
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <h2 id="founders-title">Who's behind GEOWIN</h2>
-        <p class="section-intro">Two founders: one builds complex systems that have to work in the field, the other builds businesses on automation.</p>
+        <h2 id="founders-title">You'll work with the founders</h2>
+        <p class="section-intro">No account managers. The two of us run every snapshot, audit and retainer ourselves.</p>
         <div class="founder-cols">
           <article class="founder">
             <div class="founder-head">
-              <img class="founder-photo" src="/img/hugh-chow.jpg" alt="Hugh Chow" width="96" height="96" loading="lazy">
+              <img class="founder-photo" src="/img/hugh-chow.jpg" alt="Hugh Chow" width="112" height="112" loading="lazy">
               <div>
                 <h3>Hugh Chow</h3>
                 <p class="founder-role">Co-founder</p>
@@ -250,7 +307,7 @@
           </article>
           <article class="founder">
             <div class="founder-head">
-              <img class="founder-photo" src="/img/hugo-chow.jpg" alt="Hugo Chow" width="96" height="96" loading="lazy">
+              <img class="founder-photo" src="/img/hugo-chow.jpg" alt="Hugo Chow" width="112" height="112" loading="lazy">
               <div>
                 <h3>Hugo Chow</h3>
                 <p class="founder-role">Co-founder</p>
@@ -269,16 +326,23 @@
       </div>
     </section>
 
-    <section class="markets" aria-labelledby="markets-title">
-      <div class="wrap markets-row">
-        <h2 id="markets-title">Based in Singapore. Working wherever you sell.</h2>
-        <p>AI answers differ by country. We test from the markets you sell into, in English and, on request, in the languages your buyers use.</p>
+    <section class="principles" aria-labelledby="principles-title">
+      <div class="wrap principles-grid">
+        <h2 id="principles-title">What we won't do</h2>
+        <dl class="rules">
+          <div><dt>Promise rankings</dt><dd>Nobody controls what an AI tool says. We test every question several times and report ranges, with the number of runs behind each figure.</dd></div>
+          <div><dt>Fake reviews or hidden paid posts</dt><dd>They break platform rules and put your reputation at risk. We earn mentions on real sites.</dd></div>
+          <div><dt>Publish without you</dt><dd>You approve everything that goes out under your name.</dd></div>
+        </dl>
       </div>
     </section>
 
     <section id="faq" class="faq" aria-labelledby="faq-title">
-      <div class="wrap">
-        <h2 id="faq-title">Questions</h2>
+      <div class="wrap faq-grid">
+        <div>
+          <h2 id="faq-title">Questions</h2>
+          <p class="section-intro">Based in Singapore, working with businesses wherever they sell. We test from the countries you sell into.</p>
+        </div>
         <div class="faq-list">
           <details>
             <summary>What is GEO?</summary>
@@ -302,35 +366,52 @@
           </details>
           <details>
             <summary>Do you work with businesses outside Singapore?</summary>
-            <p>Yes. We work with businesses in any market and test AI answers from the countries you sell into.</p>
+            <p>Yes. We work with businesses in any market and test AI answers from the countries you sell into, in English and, on request, other languages.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <section id="snapshot" class="snapshot" aria-labelledby="snapshot-title">
-      <div class="wrap snapshot-grid">
-        <div>
-          <h2 id="snapshot-title">See what AI says about you</h2>
-          <p>Tell us your website and where you sell. We'll run five buyer questions through the main AI tools and send you a one-page snapshot within two working days.</p>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <h2 id="contact-title">Get your free AI snapshot</h2>
+          <p class="lede">See who AI tools recommend instead of you, and why. No obligation.</p>
+          <ol class="next-steps">
+            <li><strong>You send your website.</strong> Two fields, thirty seconds.</li>
+            <li><strong>We run five buyer questions</strong> on the main AI tools, within two working days.</li>
+            <li><strong>You get a one-page snapshot</strong> with screenshots, and a 15-minute walkthrough if you want one.</li>
+          </ol>
         </div>
-        <form class="snapshot-form" id="snapshot-form" novalidate>
-          <label for="f-name">Your name</label>
-          <input id="f-name" name="name" type="text" autocomplete="name" required>
-
-          <label for="f-email">Work email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
-
-          <label for="f-site">Website</label>
-          <input id="f-site" name="website" type="url" inputmode="url" placeholder="https://" required>
-
-          <label for="f-market">Main market</label>
-          <input id="f-market" name="market" type="text" placeholder="e.g. Germany, Singapore, United States">
-
-          <label for="f-question">A question your buyers might ask AI <span class="optional">(optional)</span></label>
-          <textarea id="f-question" name="question" rows="3"></textarea>
-
-          <button class="btn" type="submit">Request my free snapshot</button>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="f-email">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-site">Website</label>
+            <input id="f-site" name="website" type="text" inputmode="url" placeholder="yourcompany.com" required>
+          </div>
+          <details class="more-fields" id="more-fields">
+            <summary>Add more detail <span class="optional">(optional)</span></summary>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="f-service">What you sell</label>
+              <input id="f-service" name="service" type="text">
+            </div>
+            <div class="field">
+              <label for="f-market">Main market</label>
+              <input id="f-market" name="market" type="text" placeholder="e.g. Germany, Singapore, United States">
+            </div>
+            <div class="field">
+              <label for="f-notes">Anything else</label>
+              <textarea id="f-notes" name="notes" rows="3"></textarea>
+            </div>
+          </details>
+          <button class="btn btn-wide" type="submit">Request my free snapshot</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -342,9 +423,13 @@
       <p class="wordmark wordmark-small">GEOWIN</p>
       <p>GEO and SEO for businesses in any market. Based in Singapore.</p>
       <p><a id="contact-link" href="mailto:hello@geowin.example">hello@geowin.example</a></p>
-      <p class="fine">© 2026 GEOWIN. We use the details you send only to prepare your snapshot and reply to you.</p>
+      <p class="fine">© 2026 GEOWIN. The self-test runs in your browser and stores nothing. We use the details you send only to prepare your snapshot and reply to you.</p>
     </div>
   </footer>
+
+  <div class="sticky-cta" id="sticky-cta">
+    <a class="btn btn-marker btn-wide" href="#contact">Get a free AI snapshot</a>
+  </div>
 
   <script src="/script.js" defer></script>
 </body>
