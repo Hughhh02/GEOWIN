@@ -168,7 +168,7 @@ TR = {
  "fl1": '<li><a href="/geo-guide" hreflang="en">什麼是 GEO？（英文）</a></li>',
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO 與 SEO 的差別（英文）</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">新加坡 GEO 顧問（英文）</a></li>',
- "fine1": '<p class="fine">© 2026 GeoWin LLP。GeoWin Consultancy 為 GeoWin LLP 旗下的業務部門。</p>',
+ "fine1": '<p class="fine">GeoWin Consultancy 為 GeoWin LLP 旗下的業務部門。</p>',
  "fine2": '<p class="fine">自我測試只在你的瀏覽器中執行，不會儲存任何資料。快照申請透過 FormSubmit 電子郵件服務送達我們的信箱。你提供的資料只會用於製作快照和回覆你。</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">取得免費 AI 快照</a>',
 }
