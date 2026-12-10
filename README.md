@@ -4,6 +4,7 @@ Static site (HTML, CSS, a little JavaScript). No build step. Ready for Vercel.
 
 ## Files
 
+
 - `index.html` – the page, with Organization, Offer and FAQ structured data
 - `styles.css`, `script.js` – design and the hero animation / snapshot form
 - `robots.txt` – allows search engines and AI search crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot)
