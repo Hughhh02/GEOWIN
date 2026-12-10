@@ -12,6 +12,9 @@ Notable changes to the GeoWin Consultancy website are recorded here. Use dated e
 ### Changed
 - Footer aligned to the left edge of the screen, with less top and bottom padding, the copyright and privacy lines in a right-aligned column beside the logo on desktop.
 
+### Fixed
+- Corrected README.md pricing currency statement from US dollars to Singapore dollars (SGD), matching the pricing in index.html and llms.txt.
+
 ## Baseline — 2026-12-10
 
 Initial inventory of the existing repository (not a release date):
