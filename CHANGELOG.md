@@ -10,6 +10,7 @@ Notable changes to the GeoWin Consultancy website are recorded here. Use dated e
 - Singapore lion head symbol beside the copyright line in the footer on all pages.
 
 ### Changed
+- Defined risk-based engineering quality gates, evidence requirements and conflict-aware parallel work in AGENTS.md.
 - Footer aligned to the left edge of the screen, with less top and bottom padding, the copyright and privacy lines in a right-aligned column beside the logo on desktop.
 
 ## Baseline — 2026-12-10
