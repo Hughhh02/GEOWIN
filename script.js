@@ -185,10 +185,52 @@ const CONTACT_EMAIL = "geowinsg@gmail.com";
       if (done) lines.push("Quick checks: " + done);
       if (v("notes")) lines.push("Notes: " + v("notes"));
 
-      window.location.href = "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent("Free AI snapshot request: " + v("website")) +
-        "&body=" + encodeURIComponent(lines.join("\n"));
-      status.textContent = "Your email app should open with the request filled in. Press send there. If nothing opened, email us at " + CONTACT_EMAIL + ".";
+      const subject = "Free AI snapshot request: " + v("website");
+      const openMailApp = () => {
+        window.location.href = "mailto:" + CONTACT_EMAIL +
+          "?subject=" + encodeURIComponent(subject) +
+          "&body=" + encodeURIComponent(lines.join("\n"));
+      };
+      const button = form.querySelector('button[type="submit"]');
+
+      // Spam trap: real visitors never see or fill this field.
+      if (form.elements._honey && form.elements._honey.value) return;
+
+      button.disabled = true;
+      status.textContent = "Sending your request…";
+
+      const payload = {
+        _subject: subject,
+        _template: "table",
+        _captcha: "false",
+        _autoresponse: "Thanks for requesting a free AI snapshot of " + v("website") +
+          ". We'll run your buyer questions on the main AI tools and send your one-page snapshot within two working days. " +
+          "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
+        email: v("email"),
+        website: v("website"),
+        name: v("name") || "Not given",
+        "what they sell": v("service") || "Not given",
+        "main market": v("market") || "Not given",
+        details: lines.slice(5).join("\n") || "None"
+      };
+
+      fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload)
+      })
+        .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
+        .then(({ ok, data }) => {
+          if (!ok || String(data.success) !== "true") throw new Error(data.message || "Not sent");
+          form.reset();
+          status.textContent = "Request sent. We'll email your snapshot to " + payload.email + " within two working days. A confirmation is on its way to your inbox.";
+        })
+        .catch(() => {
+          status.classList.add("is-error");
+          status.textContent = "We couldn't send that from the page, so your email app should open with the request filled in. Press send there, or email us at " + CONTACT_EMAIL + ".";
+          openMailApp();
+        })
+        .finally(() => { button.disabled = false; });
     });
   }
 
