@@ -6,6 +6,10 @@ Notable changes to the GeoWin Consultancy website are recorded here. Use dated e
 
 ### Added
 - Established this changelog to track website and documentation changes.
+- Singapore lion head symbol beside the copyright line in the footer on all pages.
+
+### Changed
+- Footer aligned to the left edge of the screen, trimmed in height, and fine print kept to one line on desktop.
 
 ## Baseline — 2026-12-10
 
