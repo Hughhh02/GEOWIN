@@ -288,7 +288,8 @@ img { max-width: 100%; display: block; }
 .footer-row { display: grid; gap: 0.35rem; }
 .site-footer a { color: var(--white); }
 .site-footer .wordmark-small { color: var(--marker); background: none; font-size: 1.25rem; justify-self: start; margin-bottom: 0.5rem; padding: 0; }
-.fine { font-size: var(--step--1); color: #A9B4C8; margin-top: 1rem; }
+.fine { font-size: var(--step--1); color: #A9B4C8; margin-top: 1rem; margin-bottom: 0; }
+.fine + .fine { margin-top: 1.5em; }
 
 /* ---------- Sticky CTA (phones) ---------- */
 .sticky-cta { display: none; }
