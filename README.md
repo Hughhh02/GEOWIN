@@ -12,7 +12,7 @@ Static site (HTML, CSS, a little JavaScript). No build step. Ready for Vercel.
 
 ## Before going live
 
-1. **Email address.** Replace `hello@geowin.example` with your real inbox in `script.js` (first line) and in `index.html` (search for it: structured data and footer).
+1. **Email address.** Enquiries go to `geowinsg@gmail.com`, set in `script.js` (first line), `index.html` (structured data and footer), the content pages' footers and `llms.txt`.
 2. **Domain.** The files assume `https://geowin.vercel.app`. If Vercel gives you a different address, or you connect your own domain, replace `geowin.vercel.app` in `index.html`, `robots.txt`, `sitemap.xml` and `llms.txt`.
 3. **Prices.** Pricing is in US dollars in `index.html` (pricing table and structured data) and `llms.txt`. Keep the three in step.
 

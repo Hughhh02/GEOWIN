@@ -1,5 +1,5 @@
 // Change this one line to your real inbox before going live.
-const CONTACT_EMAIL = "hello@geowin.example";
+const CONTACT_EMAIL = "geowinsg@gmail.com";
 
 (function () {
   const $ = (sel) => document.querySelector(sel);
