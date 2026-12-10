@@ -1,4 +1,4 @@
-# GEOWIN wants to be found by search engines and AI answer engines.
+# GeoWin wants to be found by search engines and AI answer engines.
 User-agent: *
 Allow: /
 
