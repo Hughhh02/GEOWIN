@@ -89,6 +89,8 @@ img { max-width: 100%; display: block; }
 .btn:hover { background: var(--signal); border-color: var(--signal); color: var(--white); }
 .btn-marker { background: var(--marker); border-color: var(--marker); color: var(--ink); }
 .btn-marker:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+.btn-outline { background: transparent; color: var(--ink); }
+.btn-outline:hover { background: var(--ink); border-color: var(--ink); color: var(--white); }
 .btn-small { font-size: var(--step--1); padding: 0.65rem 1.1rem; }
 .btn-wide { width: 100%; }
 .link-btn { background: none; border: 0; padding: 0; font: 600 var(--step--1) var(--body); color: var(--signal); cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; }

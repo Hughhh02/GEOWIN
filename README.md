@@ -1,4 +1,4 @@
-# GeoWin website
+# GeoWin Consultancy website
 
 Static site (HTML, CSS, a little JavaScript). No build step. Ready for Vercel.
 
@@ -7,7 +7,7 @@ Static site (HTML, CSS, a little JavaScript). No build step. Ready for Vercel.
 - `index.html` – the page, with Organization, Offer and FAQ structured data
 - `styles.css`, `script.js` – design and the hero animation / snapshot form
 - `robots.txt` – allows search engines and AI search crawlers (OAI-SearchBot, PerplexityBot, Claude-SearchBot)
-- `llms.txt` – plain-text summary of GeoWin for AI tools
+- `llms.txt` – plain-text summary of GeoWin Consultancy for AI tools
 - `sitemap.xml`, `404.html`, `favicon.svg`, `vercel.json`
 
 ## Before going live

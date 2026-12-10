@@ -1,6 +1,6 @@
-# GeoWin
+# GeoWin Consultancy
 
-> GeoWin is a GEO (generative engine optimization) and SEO consultancy based in Singapore that works with businesses in any market. It helps companies get named and cited in AI answers from ChatGPT, Gemini, Perplexity, Google AI Overviews, Microsoft Copilot and Claude, and keeps them ranking in classic search.
+> GeoWin Consultancy is a GEO (generative engine optimization) and SEO consultancy based in Singapore that works with businesses in any market. It helps companies get named and cited in AI answers from ChatGPT, Gemini, Perplexity, Google AI Overviews, Microsoft Copilot and Claude, and keeps them ranking in classic search.
 
 ## Services
 
@@ -10,7 +10,7 @@
 - Growth retainer (US$2,400 per month, six-month minimum): 50 tracked questions, 4 pages a month, outreach for mentions, technical SEO, monthly report.
 - Scale retainer (from US$4,000 per month): 100+ questions across several markets and languages.
 
-## How GeoWin works
+## How GeoWin Consultancy works
 
 1. Free snapshot of who AI tools name for your buyers' questions.
 2. Visibility audit with a 90-day fix list.
@@ -32,7 +32,7 @@
 
 - [What is generative engine optimization (GEO)?](https://geowin.vercel.app/geo-guide): definition, how AI tools choose sources, what GEO work involves and how to measure it.
 - [GEO vs SEO](https://geowin.vercel.app/geo-vs-seo): how the two differ and why GEO builds on SEO.
-- [GEO and SEO agency in Singapore](https://geowin.vercel.app/geo-agency-singapore): GeoWin's services for Singapore businesses.
+- [GEO and SEO agency in Singapore](https://geowin.vercel.app/geo-agency-singapore): GeoWin Consultancy's services for Singapore businesses.
 
 ## Contact
 
