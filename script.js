@@ -2,6 +2,7 @@
 const CONTACT_EMAIL = "geowinsg@gmail.com";
 // FormSubmit form ID (private alias for CONTACT_EMAIL, issued after activation).
 const FORM_ID = "2dc91d1f48317dc6e7cb3047cf5b83d2";
+const REQUEST_TIMEOUT_MS = 15000;
 
 // On-page text. Language pages override these through window.GEOWIN_T (see /th/, /vi/ etc.).
 const T = Object.assign({
@@ -39,12 +40,59 @@ const T = Object.assign({
     ". We'll run your buyer questions on the main AI tools and send your one-page snapshot within two working days. " +
     "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
   sent: (email) => "Request sent. We'll email your snapshot to " + email + " within two working days. A confirmation is on its way to your inbox.",
-  failed: (email) => "We couldn't send that from the page, so your email app should open with the request filled in. Press send there, or email us at " + email + "."
+  failed: (email) => "We couldn't send that request from the page. Your details are still in the form, or you can email us at " + email + ".",
+  failedUncertain: (email) => "We couldn't confirm whether that request reached us, so nothing was resent automatically. Please check your inbox for a confirmation before contacting us again at " + email + ", so we don't create a duplicate request."
 }, window.GEOWIN_T || {});
 
 // Lead emails to us stay in English whatever the page language.
 const VERDICT_EN = { first: "Yes, first", listed: "Yes, but not first", missing: "No, not at all" };
 const PAGE_LANG = document.documentElement.lang || "en";
+
+// Form failure copy is resolved explicitly by page language here, rather
+// than using window.GEOWIN_T.failed, whose existing localized wording says
+// an email app will open automatically. Failure and uncertain outcomes
+// never open a mail app automatically; the link appended to the status
+// message is the explicit, user-initiated email fallback. The site
+// publishes only the five languages below; an unsupported language falls
+// back to English explicitly instead of claiming a localized message.
+const UI_COPY = {
+  en: {
+    failed: (email) => "We couldn't send that request from the page. Your details are still in the form. You can email us at " + email + " instead:",
+    failedUncertain: (email) => "We couldn't confirm whether that request reached us, so nothing was resent automatically. Please check your inbox for a confirmation before contacting us again, so we don't create a duplicate request. If you find no confirmation, you can email us at " + email + ":",
+    emailAction: "Email this request to us instead"
+  },
+  "zh-Hant": {
+    failed: (email) => "我們無法從網頁送出這份申請。你的資料仍保留在表格中。你可以改為寄信到 " + email + " 給我們：",
+    failedUncertain: (email) => "我們無法確認這份申請是否已送達，因此沒有自動重新送出。再次聯絡我們之前，請先檢查你的收件匣是否有確認信，以免建立重複申請。如果找不到確認信，你可以改為寄信到 " + email + " 給我們：",
+    emailAction: "改用電子郵件寄出這份申請"
+  },
+  th: {
+    failed: (email) => "เราไม่สามารถส่งคำขอนี้จากหน้าเว็บได้ ข้อมูลของคุณยังอยู่ในแบบฟอร์ม คุณสามารถอีเมลหาเราที่ " + email + " แทนได้:",
+    failedUncertain: (email) => "เราไม่สามารถยืนยันได้ว่าคำขอนี้ส่งมาถึงเราหรือไม่ จึงไม่ได้ส่งซ้ำโดยอัตโนมัติ โปรดตรวจสอบกล่องจดหมายของคุณเพื่อดูอีเมลยืนยันก่อนติดต่อเราอีกครั้ง เพื่อหลีกเลี่ยงการสร้างคำขอซ้ำ หากไม่พบอีเมลยืนยัน คุณสามารถอีเมลหาเราที่ " + email + " แทนได้:",
+    emailAction: "อีเมลคำขอนี้ถึงเราแทน"
+  },
+  id: {
+    failed: (email) => "Kami tidak dapat mengirim permintaan tersebut dari halaman ini. Detail Anda masih ada di formulir. Anda dapat mengirim email kepada kami di " + email + " sebagai gantinya:",
+    failedUncertain: (email) => "Kami tidak dapat memastikan apakah permintaan tersebut sudah sampai kepada kami, jadi permintaan tersebut tidak dikirim ulang secara otomatis. Periksa kotak masuk Anda untuk mencari email konfirmasi sebelum menghubungi kami lagi, agar tidak terjadi permintaan duplikat. Jika Anda tidak menemukan konfirmasi, Anda dapat mengirim email kepada kami di " + email + ":",
+    emailAction: "Kirim permintaan ini melalui email kepada kami"
+  },
+  vi: {
+    failed: (email) => "Chúng tôi không thể gửi yêu cầu này từ trang. Thông tin của bạn vẫn còn trong biểu mẫu. Bạn có thể gửi email cho chúng tôi tại " + email + " thay thế:",
+    failedUncertain: (email) => "Chúng tôi không thể xác nhận yêu cầu này đã đến với chúng tôi hay chưa, nên yêu cầu đã không được gửi lại tự động. Vui lòng kiểm tra hộp thư đến để tìm thư xác nhận trước khi liên hệ lại với chúng tôi, nhằm tránh tạo yêu cầu trùng lặp. Nếu không tìm thấy thư xác nhận, bạn có thể gửi email cho chúng tôi tại " + email + ":",
+    emailAction: "Gửi yêu cầu này qua email cho chúng tôi"
+  }
+};
+
+function resolveUiCopy() {
+  const raw = (PAGE_LANG || "").trim().toLowerCase().replace(/_/g, "-");
+  if (raw === "en" || raw.startsWith("en-")) return UI_COPY.en;
+  if (raw === "zh" || raw.startsWith("zh-")) return UI_COPY["zh-Hant"];
+  if (raw === "th" || raw.startsWith("th-")) return UI_COPY.th;
+  if (raw === "id" || raw.startsWith("id-")) return UI_COPY.id;
+  if (raw === "vi" || raw.startsWith("vi-")) return UI_COPY.vi;
+  return UI_COPY.en;
+}
+const uiCopy = resolveUiCopy();
 
 (function () {
   const $ = (sel) => document.querySelector(sel);
@@ -177,6 +225,37 @@ const PAGE_LANG = document.documentElement.lang || "en";
   /* ---------- Contact form ---------- */
   const form = $("#contact-form");
   const status = $("#form-status");
+  let submitting = false;
+
+  function isValidWebsite(raw) {
+    const value = (raw || "").trim();
+    if (!value || value.startsWith("//") || /[\s\\\u0000-\u001f\u007f]/.test(value)) return false;
+    const schemeWithSlashes = value.match(/^([a-zA-Z][a-zA-Z0-9+.-]*):\/\//);
+    if (schemeWithSlashes) {
+      if (!/^https?$/i.test(schemeWithSlashes[1]) || value.slice(schemeWithSlashes[0].length).startsWith("/")) return false;
+    } else {
+      const colon = value.indexOf(":");
+      const delimiter = value.search(/[/?#]/);
+      if (colon !== -1 && (delimiter === -1 || colon < delimiter) && !/^\d+(?:[/?#].*)?$/.test(value.slice(colon + 1))) return false;
+    }
+    let url;
+    try {
+      url = new URL(schemeWithSlashes ? value : "https://" + value);
+    } catch (e) {
+      return false;
+    }
+    if ((url.protocol !== "http:" && url.protocol !== "https:") || url.username || url.password) return false;
+    let hostname = url.hostname;
+    if (!hostname || hostname.startsWith("[")) return false;
+    if (hostname.endsWith(".")) hostname = hostname.slice(0, -1);
+    if (!hostname || hostname.length > 253) return false;
+    const labels = hostname.split(".");
+    if (labels.length < 2) return false;
+    if (labels.some((label) => !label || label.length > 63 || !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i.test(label))) return false;
+    if (labels.length === 4 && labels.every((label) => /^\d+$/.test(label) && Number(label) <= 255)) return true;
+    const tld = labels[labels.length - 1];
+    return /^xn--[a-z0-9-]+$/i.test(tld) || /^[a-z]{2,}$/i.test(tld);
+  }
 
   function prefillContact() {
     if (!form) return;
@@ -186,13 +265,14 @@ const PAGE_LANG = document.documentElement.lang || "en";
   }
 
   if (form) {
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      if (submitting) return;
       status.classList.remove("is-error");
       const email = form.elements.email;
       const site = form.elements.website;
       const emailOk = email.value.trim() !== "" && email.checkValidity();
-      const siteOk = /\S+\.\S+/.test(site.value.trim());
+      const siteOk = isValidWebsite(site.value);
       email.setAttribute("aria-invalid", emailOk ? "false" : "true");
       site.setAttribute("aria-invalid", siteOk ? "false" : "true");
       if (!emailOk || !siteOk) {
@@ -220,17 +300,29 @@ const PAGE_LANG = document.documentElement.lang || "en";
 
       if (PAGE_LANG !== "en") lines.push("Page language: " + PAGE_LANG);
       const subject = (PAGE_LANG !== "en" ? "[" + PAGE_LANG.toUpperCase() + "] " : "") + "Free AI snapshot request: " + v("website");
-      const openMailApp = () => {
-        window.location.href = "mailto:" + CONTACT_EMAIL +
-          "?subject=" + encodeURIComponent(subject) +
-          "&body=" + encodeURIComponent(lines.join("\n"));
-      };
+      const mailtoHref = "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(lines.join("\n"));
       const button = form.querySelector('button[type="submit"]');
 
       // Spam trap: real visitors never see or fill this field.
       if (form.elements._honey && form.elements._honey.value) return;
 
-      button.disabled = true;
+      // Only explicit user activation of this link may open a mail app.
+      // It is rendered into the live status region, is keyboard-focusable
+      // like any link, and never transmits anything by itself.
+      const showFailure = (kind) => {
+        status.classList.add("is-error");
+        status.textContent = uiCopy[kind](CONTACT_EMAIL);
+        const fallback = document.createElement("a");
+        fallback.href = mailtoHref;
+        fallback.textContent = uiCopy.emailAction;
+        status.appendChild(document.createTextNode(" "));
+        status.appendChild(fallback);
+      };
+
+      submitting = true;
+      if (button) button.disabled = true;
       status.textContent = T.sending;
 
       const payload = {
@@ -246,23 +338,84 @@ const PAGE_LANG = document.documentElement.lang || "en";
         details: lines.slice(5).join("\n") || "None"
       };
 
-      fetch("https://formsubmit.co/ajax/" + FORM_ID, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload)
-      })
-        .then((res) => res.json().then((data) => ({ ok: res.ok, data })))
-        .then(({ ok, data }) => {
-          if (!ok || String(data.success) !== "true") throw new Error(data.message || "Not sent");
+      // The provider contract assumed here is the one the existing code
+      // already relied on: a successful HTTP response whose JSON object
+      // carries success as boolean true or the string "true" means the
+      // request was accepted; success as boolean false or the string
+      // "false" is an explicit rejection. Everything else (malformed or
+      // interrupted body, null/array/missing/ambiguous success values,
+      // HTTP errors without an explicit rejection, network failure and
+      // timeout) cannot establish delivery or non-delivery, so it is
+      // treated as uncertain and is never retried automatically.
+      // Without AbortController a bounded timeout cannot be guaranteed,
+      // so no request is attempted at all and the failure is definite:
+      // the user can still use the explicit email fallback.
+      let controller = null;
+      let timer = null;
+      try {
+        if (typeof AbortController === "undefined" || typeof fetch !== "function") {
+          showFailure("failed");
+          return;
+        }
+        try {
+          controller = new AbortController();
+        } catch (e) {
+          showFailure("failed");
+          return;
+        }
+        timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+        const withAbort = (promise) => {
+          const signal = controller.signal;
+          if (!signal || typeof signal.addEventListener !== "function") return promise;
+          return Promise.race([promise, new Promise((_, reject) => {
+            if (signal.aborted) {
+              reject(new Error("Request aborted"));
+              return;
+            }
+            signal.addEventListener("abort", () => reject(new Error("Request aborted")), { once: true });
+          })]);
+        };
+
+        let res;
+        try {
+          res = await withAbort(fetch("https://formsubmit.co/ajax/" + FORM_ID, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          }));
+        } catch (fetchError) {
+          // Timeout, offline and other network failures: delivery is
+          // uncertain, so the input is kept and nothing is resent.
+          showFailure("failedUncertain");
+          return;
+        }
+
+        let data = null;
+        let malformed = false;
+        try {
+          data = await withAbort(res.json());
+        } catch (parseError) {
+          malformed = true;
+        }
+
+        const isRecord = data !== null && typeof data === "object" && !Array.isArray(data);
+        const aborted = Boolean(controller.signal && controller.signal.aborted);
+        if (aborted || malformed || !isRecord) {
+          showFailure("failedUncertain");
+        } else if (res.ok && (data.success === true || data.success === "true")) {
           form.reset();
           status.textContent = T.sent(payload.email);
-        })
-        .catch(() => {
-          status.classList.add("is-error");
-          status.textContent = T.failed(CONTACT_EMAIL);
-          openMailApp();
-        })
-        .finally(() => { button.disabled = false; });
+        } else if (data.success === false || data.success === "false") {
+          showFailure("failed");
+        } else {
+          showFailure("failedUncertain");
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+        submitting = false;
+        if (button) button.disabled = false;
+      }
     });
   }
 
