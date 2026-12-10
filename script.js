@@ -575,9 +575,9 @@ const uiCopy = resolveUiCopy();
 
   /* ---------- Sticky CTA on phones: after the hero, not over the form ---------- */
   const sticky = $("#sticky-cta");
-  const hero = $("#test");
+  const hero = $(".hero");
   const contactSection = $("#contact");
-  if (sticky && "IntersectionObserver" in window) {
+  if (sticky && hero && contactSection && "IntersectionObserver" in window) {
     let pastHero = false, atContact = false;
     const update = () => sticky.classList.toggle("is-visible", pastHero && !atContact);
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);

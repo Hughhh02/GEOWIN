@@ -7,7 +7,10 @@ OBSOLETE lists keys of en.EN that the redesign removed.
 
 OBSOLETE = ["cta_header", "h1", "lede", "why_h2", "cmp_search", "cmp_you", "cmp_ai",
             "comp_a", "comp_b", "comp_c", "cmp_missing", "price_h2", "price_head",
-            "p1", "p2", "p3", "p4", "p5", "team_h2", "faq_h2", "contact_h2"]
+            "p1", "p2", "p3", "p4", "p5", "team_h2", "faq_h2", "contact_h2",
+            # self-test section removed (Dec 11)
+            "nav_test", "note", "l_service", "ph_service", "l_location", "ph_location", "l_name", "ph_name",
+            "btn_show", "res_title", "res_reset", "verdict_q", "verdict_aria", "v_first", "v_listed", "v_missing"]
 
 T = [
  ("t", "Get your free AI snapshot now", "立即取得免費 AI 快照", "รับสแนปช็อต AI ฟรี", "Dapatkan snapshot AI gratis", "Nhận ảnh chụp AI miễn phí"),
@@ -48,12 +51,6 @@ T = [
  ("t", "AI answers", "AI 回答", "คำตอบของ AI", "Jawaban AI", "Câu trả lời của AI"),
  ("t", "A recommendation with sources", "附來源的推薦", "คำแนะนำพร้อมแหล่งที่มา", "Rekomendasi beserta sumbernya", "Một đề xuất kèm nguồn"),
  ("t", "Does the answer name your business?", "回答有提到你的企業嗎？", "คำตอบเอ่ยชื่อธุรกิจของคุณไหม?", "Apakah jawabannya menyebut bisnis Anda?", "Câu trả lời có nhắc tên doanh nghiệp của bạn không?"),
- ("t", "Test your AI visibility in two minutes", "兩分鐘測試你的 AI 曝光", "ทดสอบการมองเห็นบน AI ใน 2 นาที", "Uji visibilitas AI Anda dalam dua menit", "Kiểm tra độ hiển thị trên AI trong hai phút"),
- ("t", "Type what you sell and where. We will write the questions your buyers ask, with one-click links to put them to ChatGPT, Perplexity and Google AI Mode yourself.",
-  "輸入你賣什麼、在哪裡賣。我們會寫出客戶會問的問題，並附上一鍵連結，讓你自己拿去問 ChatGPT、Perplexity 和 Google AI 模式。",
-  "พิมพ์ว่าคุณขายอะไรและขายที่ไหน เราจะเขียนคำถามที่ลูกค้าของคุณถาม พร้อมลิงก์คลิกเดียวให้คุณลองถาม ChatGPT, Perplexity และ Google AI Mode ด้วยตัวเอง",
-  "Ketik apa yang Anda jual dan di mana. Kami akan menulis pertanyaan yang diajukan pembeli Anda, dengan tautan sekali klik untuk menanyakannya sendiri ke ChatGPT, Perplexity, dan Google AI Mode.",
-  "Nhập bạn bán gì và ở đâu. Chúng tôi sẽ viết các câu hỏi mà khách hàng của bạn hay hỏi, kèm liên kết một cú nhấp để bạn tự hỏi ChatGPT, Perplexity và Google AI Mode."),
  ("t", "02 / Evidence first", "02 / 先看證據", "02 / หลักฐานมาก่อน", "02 / Bukti lebih dulu", "02 / Bằng chứng trước tiên"),
  ("t", "Know where you stand before investing.", "投資之前，先了解你的現況。", "รู้สถานะของคุณก่อนลงทุน", "Ketahui posisi Anda sebelum berinvestasi.", "Biết rõ vị trí của bạn trước khi đầu tư."),
  ("t", "The free snapshot helps you identify whether your brand is named when buyers ask AI tools who to hire, and which sources appear in those answers.",
