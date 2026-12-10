@@ -1,0 +1,16 @@
+# Changelog
+
+Notable changes to the GeoWin Consultancy website are recorded here. Use dated entries and Added, Changed, Fixed, and Removed headings. Keep unreleased work under Unreleased until merged and deployed. Do not record unverified release dates or customer outcomes.
+
+## [Unreleased]
+
+### Added
+- Established this changelog to track website and documentation changes.
+
+## Baseline — 2026-12-10
+
+Initial inventory of the existing repository (not a release date):
+- Static HTML, CSS and JavaScript consultancy website with GEO/SEO service and pricing information.
+- English, Traditional Chinese, Thai, Indonesian and Vietnamese home pages.
+- GEO guides, structured data, sitemap, robots.txt and llms.txt.
+- Vercel deployment configuration.
