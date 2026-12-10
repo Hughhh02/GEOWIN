@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="en-home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -103,8 +103,21 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="/" aria-label="GeoWin Consultancy home"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
-      <nav aria-label="Main">
+      <div class="header-top">
+        <a class="logo" href="/" aria-label="GeoWin Consultancy home"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
+        <details class="lang-menu">
+          <summary aria-label="Language: English">EN</summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li>
+            <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
+            <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </details>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+      <nav id="main-nav" aria-label="Main">
         <ul class="nav">
           <li><a href="#test">Test yourself</a></li>
           <li><a href="/geo-guide">GEO guide</a></li>
@@ -114,30 +127,80 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
-      <details class="lang-menu">
-        <summary aria-label="Language: English">EN</summary>
-        <ul>
-          <li><a href="/" hreflang="en" lang="en" aria-current="true">English</a></li>
-          <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
-          <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
-          <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
-          <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
-        </ul>
-      </details>
-      <a class="btn btn-small btn-marker" href="#contact">Get a free snapshot</a>
+      <a class="btn btn-small btn-marker header-cta" href="#contact">Get your free AI snapshot now</a>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero" id="test" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Your buyers are asking AI who to hire. Does it name you?</h1>
-          <p class="lede">Type what you sell and where. We'll write the questions your buyers ask, with one-click links to put them to ChatGPT, Perplexity and Google AI Mode yourself.</p>
-          <p class="hero-note">Takes two minutes. No sign-up, nothing stored.</p>
+          <p class="eyebrow">AI SEARCH &amp; SEO CONSULTANCY</p>
+          <h1 id="hero-title">When buyers ask AI who to hire, does it name you?</h1>
+          <p class="lede">Find out where your business appears in AI answers, what sources shape those answers, and what you can improve.</p>
+          <p class="hero-actions">
+            <a class="btn btn-marker" href="#contact">Get my free AI snapshot</a>
+            <a class="btn btn-hero-secondary" href="#snapshot-preview">See what&rsquo;s inside</a>
+          </p>
+          <p class="hero-note">Free snapshot &bull; Five questions &bull; Two AI platforms</p>
         </div>
 
+        <aside class="hero-panel" aria-label="Illustrative example of an AI answer">
+          <p class="hero-panel-label">THE ANSWER GAP / ILLUSTRATIVE</p>
+          <p class="hero-panel-q">Which business should I hire?</p>
+          <p class="hero-panel-structure">Example answer structure</p>
+          <ol class="hero-panel-rows">
+            <li><span class="hero-panel-rec"><strong>01</strong>Example recommendation</span><span class="hero-panel-source">Source reference &middot; supporting evidence</span></li>
+            <li><span class="hero-panel-rec"><strong>02</strong>Example recommendation</span><span class="hero-panel-source">Source reference &middot; supporting evidence</span></li>
+            <li><span class="hero-panel-rec"><strong>03</strong>Example recommendation</span><span class="hero-panel-source">Source reference &middot; supporting evidence</span></li>
+          </ol>
+          <p class="hero-panel-cta">Would your business appear here?</p>
+          <p class="hero-panel-note">Illustrative example &mdash; not live AI results.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="Free snapshot at a glance">
+      <div class="wrap">
+        <ul class="hero-facts">
+          <li><strong>05</strong><span>Buyer questions</span></li>
+          <li><strong>02</strong><span>AI platforms</span></li>
+          <li><strong>01</strong><span>One-page screenshot summary</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <p class="section-kicker">01 / The discovery shift</p>
+          <h2 id="why-title">Search has changed. Has your visibility?</h2>
+          <p class="section-lead">Search engines show ten links and let the buyer choose. AI tools read the web for them and come back with a short list. If your business isn't on the pages those tools trust, you're not on the list, however good your website is.</p>
+          <p>GEO gets you onto that list. SEO keeps you visible to people who still search the classic way. We do both. <a href="/geo-vs-seo">How GEO and SEO differ</a>.</p>
+        </div>
+        <div class="compare">
+          <div class="compare-col">
+            <p class="compare-label">Traditional search</p>
+            <h3>A list of results</h3>
+            <p class="compare-q">Can buyers find your pages?</p>
+          </div>
+          <div class="compare-col">
+            <p class="compare-label">AI answers</p>
+            <h3>A recommendation with sources</h3>
+            <p class="compare-q">Does the answer name your business?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">Test your AI visibility in two minutes</h2>
+          <p>Type what you sell and where. We will write the questions your buyers ask, with one-click links to put them to ChatGPT, Perplexity and Google AI Mode yourself.</p>
+          <p class="tester-note">Takes two minutes. No sign-up, nothing stored.</p>
+        </div>
         <div class="tester" aria-live="polite">
           <form class="tester-form" id="tester-form" novalidate>
             <div class="field">
@@ -181,35 +244,6 @@
       </div>
     </section>
 
-    <section class="why" aria-labelledby="why-title">
-      <div class="wrap why-grid">
-        <div class="why-copy">
-          <h2 id="why-title">On a results page, position seven still gets seen. In an AI answer, there is no position seven.</h2>
-          <p>Search engines show ten links and let the buyer choose. AI tools read the web for them and come back with a short list. If your business isn't on the pages those tools trust, you're not on the list, however good your website is.</p>
-          <p>GEO gets you onto that list. SEO keeps you visible to people who still search the classic way. We do both. <a href="/geo-vs-seo">How GEO and SEO differ</a>.</p>
-        </div>
-        <div class="compare" aria-hidden="true">
-          <div class="compare-col">
-            <p class="compare-label">Search results</p>
-            <ul class="serp">
-              <li></li><li></li><li></li><li></li><li></li><li></li>
-              <li class="is-you"><span>You</span></li>
-              <li></li><li></li><li></li>
-            </ul>
-          </div>
-          <div class="compare-col">
-            <p class="compare-label">AI answer</p>
-            <div class="ai-answer">
-              <p class="ai-line"><span class="ai-name">Competitor A</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">Competitor B</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">Competitor C</span><span class="ai-bar short"></span></p>
-              <p class="ai-missing">You: not mentioned</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
         <div class="check-side">
@@ -230,34 +264,6 @@
           <li><label><input type="checkbox"><span><strong>Your site answers your buyers' common questions</strong> in plain words, one question per section.</span></label></li>
           <li><label><input type="checkbox"><span><strong>Your name, address and phone number match</strong> everywhere they appear online.</span></label></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="how" class="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">How we get you into the answer</h2>
-        <ol class="steps">
-          <li>
-            <p class="step-when">Free, within 2 working days</p>
-            <h3>Snapshot</h3>
-            <p>Five of your buyers' questions on the main AI tools, with screenshots of who gets named.</p>
-          </li>
-          <li>
-            <p class="step-when">S$1,500, within a week</p>
-            <h3>Audit</h3>
-            <p>30 to 50 questions, four AI platforms, three runs each, three competitors, plus crawler and SEO checks. You get a 90-day fix list and a walkthrough.</p>
-          </li>
-          <li>
-            <p class="step-when">Monthly</p>
-            <h3>Fix</h3>
-            <p>Answer-first pages, the comparison, pricing and FAQ pages AI tools quote, mentions on the sites they cite, and technical SEO.</p>
-          </li>
-          <li>
-            <p class="step-when">Every month</p>
-            <h3>Track</h3>
-            <p>The same questions re-run, with your share of answers, citations, rankings and visits from AI tools.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -290,28 +296,13 @@
     </section>
 
     <section id="snapshot-preview" class="snapshot-preview" aria-labelledby="snapshot-preview-title">
-      <div class="wrap snapshot-preview-grid">
-        <div class="snapshot-preview-copy">
-          <h2 id="snapshot-preview-title">See what your free snapshot includes</h2>
-          <p class="snapshot-preview-intro">The free snapshot helps you identify whether your brand is named when buyers ask AI tools who to hire, and which sources appear in those answers.</p>
-          <ul class="snapshot-preview-list">
-            <li>
-              <h3>Five buyer questions</h3>
-              <p>The questions your buyers ask when choosing a business like yours.</p>
-            </li>
-            <li>
-              <h3>Two AI platforms</h3>
-              <p>Each question checked on two AI platforms, so you can compare the answers.</p>
-            </li>
-            <li>
-              <h3>One-page screenshot summary</h3>
-              <p>A one-page summary with screenshots showing whether your brand is named and which sources appear.</p>
-            </li>
-          </ul>
-          <p class="snapshot-preview-cta"><a class="btn btn-marker" href="#contact">Get my free snapshot</a></p>
-        </div>
+      <div class="wrap">
+        <p class="section-kicker">02 / Evidence first</p>
+        <h2 id="snapshot-preview-title">Know where you stand before investing.</h2>
+        <p class="section-lead">The free snapshot helps you identify whether your brand is named when buyers ask AI tools who to hire, and which sources appear in those answers.</p>
+        <div class="snapshot-preview-grid">
         <div class="snapshot-preview-card">
-          <p class="snapshot-preview-label">Illustrative example — not client results</p>
+          <p class="snapshot-preview-label">Illustrative report / not client results</p>
           <p class="snapshot-preview-card-title">One-page snapshot summary</p>
           <dl class="snapshot-preview-fields">
             <div class="snapshot-preview-field">
@@ -345,33 +336,116 @@
           </dl>
           <p class="snapshot-preview-note">Field layout only. Your snapshot uses your business, your buyers&rsquo; questions and the sources in the actual answers.</p>
         </div>
+        <div id="how" class="how-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">How we get you into the answer</h2>
+          <ol class="steps">
+            <li>
+              <p class="step-when">Free, within 2 working days</p>
+              <h3>Snapshot</h3>
+              <p>Five of your buyers' questions on the main AI tools, with screenshots of who gets named.</p>
+            </li>
+            <li>
+              <p class="step-when">S$1,500, within a week</p>
+              <h3>Audit</h3>
+              <p>30 to 50 questions, four AI platforms, three runs each, three competitors, plus crawler and SEO checks. You get a 90-day fix list and a walkthrough.</p>
+            </li>
+            <li>
+              <p class="step-when">Monthly</p>
+              <h3>Fix</h3>
+              <p>Answer-first pages, the comparison, pricing and FAQ pages AI tools quote, mentions on the sites they cite, and technical SEO.</p>
+            </li>
+            <li>
+              <p class="step-when">Every month</p>
+              <h3>Track</h3>
+              <p>The same questions re-run, with your share of answers, citations, rankings and visits from AI tools.</p>
+            </li>
+          </ol>
+        </div>
+        </div>
+        <p class="snapshot-preview-cta"><a class="btn btn-marker" href="#contact">Get my free snapshot</a></p>
+      </div>
+    </section>
+
+    <section id="use-cases" class="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <p class="section-kicker">03 / GEO in action — Industry use cases</p>
+        <h2 id="industry-title">Different businesses. One discovery challenge.</h2>
+        <p class="section-intro">Explore how GEO could help businesses like yours become easier to discover.</p>
+        <div class="industry-grid">
+          <article class="industry-card">
+            <p class="industry-eyebrow">01 / Food &amp; Beverage</p>
+            <h3>Restaurant</h3>
+            <dl>
+              <div><dt>Business challenge</dt><dd>Diners may miss a restaurant in local AI dining suggestions.</dd></div>
+              <div><dt>Buyer question</dt><dd>&ldquo;Where should I have dinner in Singapore?&rdquo;</dd></div>
+              <div><dt>Recommended GEO strategy</dt><dd>Make menus, location and reliable business information easier to discover.</dd></div>
+              <div><dt>Intended benefit</dt><dd>Help prospective diners find relevant menu and location details.</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">02 / Professional Services</p>
+            <h3>Accounting firm</h3>
+            <dl>
+              <div><dt>Business challenge</dt><dd>SMEs may not discover suitable firms when asking AI for accounting support.</dd></div>
+              <div><dt>Buyer question</dt><dd>&ldquo;Who can help my SME with accounting?&rdquo;</dd></div>
+              <div><dt>Recommended GEO strategy</dt><dd>Clarify service expertise, buyer questions and credible references.</dd></div>
+              <div><dt>Intended benefit</dt><dd>Make relevant services easier to evaluate.</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">03 / Local Services</p>
+            <h3>Home services</h3>
+            <dl>
+              <div><dt>Business challenge</dt><dd>Homeowners may overlook local specialists in location-specific AI searches.</dd></div>
+              <div><dt>Buyer question</dt><dd>&ldquo;Which local specialist should I hire?&rdquo;</dd></div>
+              <div><dt>Recommended GEO strategy</dt><dd>Strengthen service-area information and relevant sources.</dd></div>
+              <div><dt>Intended benefit</dt><dd>Help potential customers discover relevant expertise and service areas.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="industry-cta">Start with the questions your buyers actually ask. <a class="btn btn-marker" href="#contact">Get my free AI snapshot</a></p>
       </div>
     </section>
 
     <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">Pricing</h2>
+        <p class="section-kicker">04 / Transparent pricing</p>
+        <h2 id="pricing-title">Start free. Scale with evidence.</h2>
         <p class="section-intro">Prices in Singapore dollars (S$), before local taxes. Retainers cover both GEO and SEO. Start with the free snapshot; there's no obligation.</p>
-        <div class="table-scroll">
-          <table class="price-table">
-            <thead>
-              <tr><th scope="col">Service</th><th scope="col">Price</th><th scope="col">What you get</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">AI snapshot</th><td>Free</td><td>5 buyer questions on 2 AI platforms, one page of screenshots</td></tr>
-              <tr><th scope="row">Visibility audit</th><td>S$1,500 one-off</td><td>30 to 50 questions on 4 platforms, 3 competitors, SEO and crawler checks, 90-day fix list, walkthrough call</td></tr>
-              <tr class="featured"><th scope="row">Monitoring</th><td>S$300 / month</td><td>Monthly tracking and a short report, for teams that make the fixes themselves</td></tr>
-              <tr><th scope="row">Growth retainer</th><td>S$2,400 / month</td><td>50 tracked questions, 4 pages a month, outreach for mentions, technical SEO, monthly report. Six-month minimum</td></tr>
-              <tr><th scope="row">Scale retainer</th><td>From S$4,000 / month</td><td>100+ questions across several markets and languages, a dedicated content plan, quarterly strategy review</td></tr>
-            </tbody>
-          </table>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>AI snapshot</h3>
+            <p class="price-amount">Free</p>
+            <p>5 buyer questions on 2 AI platforms, one page of screenshots</p>
+          </article>
+          <article class="price-card">
+            <h3>Visibility audit</h3>
+            <p class="price-amount">S$1,500 one-off</p>
+            <p>30 to 50 questions on 4 platforms, 3 competitors, SEO and crawler checks, 90-day fix list, walkthrough call</p>
+          </article>
+          <article class="price-card is-featured">
+            <h3>Monitoring</h3>
+            <p class="price-amount">S$300 / month</p>
+            <p>Monthly tracking and a short report, for teams that make the fixes themselves</p>
+          </article>
+          <article class="price-card">
+            <h3>Growth retainer</h3>
+            <p class="price-amount">S$2,400 / month</p>
+            <p>50 tracked questions, 4 pages a month, outreach for mentions, technical SEO, monthly report. Six-month minimum</p>
+          </article>
+          <article class="price-card">
+            <h3>Scale retainer</h3>
+            <p class="price-amount">From S$4,000 / month</p>
+            <p>100+ questions across several markets and languages, a dedicated content plan, quarterly strategy review</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <h2 id="founders-title">You'll work with us directly</h2>
+        <p class="section-kicker kicker-gold">05 / Who you work with</p>
+        <h2 id="founders-title">Evidence. Clarity. No shortcuts.</h2>
         <p class="section-intro">No account managers. The two of us run every snapshot, audit and retainer ourselves.</p>
         <div class="founder-cols">
           <article class="founder">
@@ -416,7 +490,8 @@
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
-          <h2 id="faq-title">Questions</h2>
+          <p class="section-kicker">Questions / Clear answers</p>
+          <h2 id="faq-title">What business owners ask us.</h2>
           <p class="section-intro">Based in Singapore, working with businesses wherever they sell. We test from the countries you sell into.</p>
         </div>
         <div class="faq-list">
@@ -451,7 +526,8 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <h2 id="contact-title">Get your free AI snapshot</h2>
+          <p class="section-kicker">06 / Your next step</p>
+          <h2 id="contact-title">Find out before your next buyer asks.</h2>
           <p class="lede">See who AI tools recommend instead of you, and why. No obligation.</p>
           <ol class="next-steps">
             <li><strong>You send your website.</strong> Two fields, thirty seconds.</li>
