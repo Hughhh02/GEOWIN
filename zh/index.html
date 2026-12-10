@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="en-home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -91,8 +91,21 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="/zh" aria-label="GeoWin Consultancy home"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
-      <nav aria-label="主選單">
+      <div class="header-top">
+        <a class="logo" href="/zh" aria-label="GeoWin Consultancy 首頁"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
+        <details class="lang-menu">
+          <summary aria-label="語言：繁體中文">繁中</summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li>
+            <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
+            <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </details>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">選單</button>
+      </div>
+      <nav id="main-nav" aria-label="主選單">
         <ul class="nav">
           <li><a href="#test">自我測試</a></li>
           <li><a href="/geo-guide" hreflang="en">GEO 指南</a></li>
@@ -102,30 +115,80 @@
           <li><a href="#faq">常見問題</a></li>
         </ul>
       </nav>
-      <details class="lang-menu">
-        <summary aria-label="語言：繁體中文">繁中</summary>
-        <ul>
-          <li><a href="/" hreflang="en" lang="en">English</a></li>
-          <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li>
-          <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
-          <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
-          <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
-        </ul>
-      </details>
-      <a class="btn btn-small btn-marker" href="#contact">免費快照</a>
+      <a class="btn btn-small btn-marker header-cta" href="#contact">立即取得免費 AI 快照</a>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero" id="test" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">客戶正在問 AI 該找誰。AI 會提到你嗎？</h1>
-          <p class="lede">輸入你賣什麼、在哪裡賣。我們會寫出客戶真正會問的問題，附上一鍵連結，讓你親自拿去問 ChatGPT、Perplexity 和 Google AI 模式。</p>
-          <p class="hero-note">只需兩分鐘。免註冊，不儲存任何資料。</p>
+          <p class="eyebrow">AI 搜尋與 SEO 顧問</p>
+          <h1 id="hero-title">當客戶問 AI 該找誰，它會提到你嗎？</h1>
+          <p class="lede">了解你的企業在 AI 回答中的位置、哪些來源影響這些回答，以及你可以改善什麼。</p>
+          <p class="hero-actions">
+            <a class="btn btn-marker" href="#contact">取得我的免費 AI 快照</a>
+            <a class="btn btn-hero-secondary" href="#snapshot-preview">看看包含什麼</a>
+          </p>
+          <p class="hero-note">免費快照 &bull; 五個問題 &bull; 兩個 AI 平台</p>
         </div>
 
+        <aside class="hero-panel" aria-label="AI 回答的示意範例">
+          <p class="hero-panel-label">答案落差 / 示意</p>
+          <p class="hero-panel-q">我應該找哪一家？</p>
+          <p class="hero-panel-structure">回答結構示例</p>
+          <ol class="hero-panel-rows">
+            <li><span class="hero-panel-rec"><strong>01</strong>推薦示例</span><span class="hero-panel-source">來源引用 &middot; 支持證據</span></li>
+            <li><span class="hero-panel-rec"><strong>02</strong>推薦示例</span><span class="hero-panel-source">來源引用 &middot; 支持證據</span></li>
+            <li><span class="hero-panel-rec"><strong>03</strong>推薦示例</span><span class="hero-panel-source">來源引用 &middot; 支持證據</span></li>
+          </ol>
+          <p class="hero-panel-cta">你的企業會出現在這裡嗎？</p>
+          <p class="hero-panel-note">示意範例 &mdash; 並非即時 AI 結果。</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="免費快照一覽">
+      <div class="wrap">
+        <ul class="hero-facts">
+          <li><strong>05</strong><span>客戶問題</span></li>
+          <li><strong>02</strong><span>AI 平台</span></li>
+          <li><strong>01</strong><span>一頁截圖摘要</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <p class="section-kicker">01 / 搜尋方式的轉變</p>
+          <h2 id="why-title">搜尋已經改變。你的曝光呢？</h2>
+          <p class="section-lead">搜尋引擎列出十個連結，讓客戶自己挑。AI 工具則替客戶讀完網路上的資料，直接給出一份簡短名單。如果你的公司不在這些工具信任的網頁上，你就不在名單裡，網站做得再好也一樣。</p>
+          <p>GEO 讓你進入這份名單，SEO 讓仍用傳統方式搜尋的人看得到你。我們兩者都做。<a href="/geo-vs-seo" hreflang="en">GEO 和 SEO 有什麼不同（英文）</a>。</p>
+        </div>
+        <div class="compare">
+          <div class="compare-col">
+            <p class="compare-label">傳統搜尋</p>
+            <h3>一串結果列表</h3>
+            <p class="compare-q">客戶找得到你的網頁嗎？</p>
+          </div>
+          <div class="compare-col">
+            <p class="compare-label">AI 回答</p>
+            <h3>附來源的推薦</h3>
+            <p class="compare-q">回答有提到你的企業嗎？</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">兩分鐘測試你的 AI 曝光</h2>
+          <p>輸入你賣什麼、在哪裡賣。我們會寫出客戶會問的問題，並附上一鍵連結，讓你自己拿去問 ChatGPT、Perplexity 和 Google AI 模式。</p>
+          <p class="tester-note">只需兩分鐘。免註冊，不儲存任何資料。</p>
+        </div>
         <div class="tester" aria-live="polite">
           <form class="tester-form" id="tester-form" novalidate>
             <div class="field">
@@ -169,35 +232,6 @@
       </div>
     </section>
 
-    <section class="why" aria-labelledby="why-title">
-      <div class="wrap why-grid">
-        <div class="why-copy">
-          <h2 id="why-title">在搜尋結果頁，第七名還有人看到。在 AI 的答案裡，沒有第七名。</h2>
-          <p>搜尋引擎列出十個連結，讓客戶自己挑。AI 工具則替客戶讀完網路上的資料，直接給出一份簡短名單。如果你的公司不在這些工具信任的網頁上，你就不在名單裡，網站做得再好也一樣。</p>
-          <p>GEO 讓你進入這份名單，SEO 讓仍用傳統方式搜尋的人看得到你。我們兩者都做。<a href="/geo-vs-seo" hreflang="en">GEO 和 SEO 有什麼不同（英文）</a>。</p>
-        </div>
-        <div class="compare" aria-hidden="true">
-          <div class="compare-col">
-            <p class="compare-label">搜尋結果</p>
-            <ul class="serp">
-              <li></li><li></li><li></li><li></li><li></li><li></li>
-              <li class="is-you"><span>你</span></li>
-              <li></li><li></li><li></li>
-            </ul>
-          </div>
-          <div class="compare-col">
-            <p class="compare-label">AI 的答案</p>
-            <div class="ai-answer">
-              <p class="ai-line"><span class="ai-name">競爭對手 A</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">競爭對手 B</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">競爭對手 C</span><span class="ai-bar short"></span></p>
-              <p class="ai-missing">你：沒被提到</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
         <div class="check-side">
@@ -218,34 +252,6 @@
           <li><label><input type="checkbox"><span><strong>網站用淺白的文字回答客戶常問的問題</strong>，一個段落回答一個問題。</span></label></li>
           <li><label><input type="checkbox"><span><strong>公司名稱、地址和電話在網路上各處都一致</strong>。</span></label></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="how" class="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">我們如何讓你出現在答案裡</h2>
-        <ol class="steps">
-          <li>
-            <p class="step-when">免費，兩個工作天內</p>
-            <h3>快照</h3>
-            <p>把五個客戶會問的問題交給主要 AI 工具，附上截圖，看看被推薦的是誰。</p>
-          </li>
-          <li>
-            <p class="step-when">S$1,500，一週內</p>
-            <h3>診斷</h3>
-            <p>30 到 50 個問題、四個 AI 平台、每題測三次、比較三個競爭對手，加上爬蟲與 SEO 檢查。你會拿到 90 天改善清單，並由我們親自說明。</p>
-          </li>
-          <li>
-            <p class="step-when">每月</p>
-            <h3>改善</h3>
-            <p>以答案為先的網頁；AI 工具會引用的比較、價格和常見問題頁面；在它們引用的網站上爭取曝光；以及技術 SEO。</p>
-          </li>
-          <li>
-            <p class="step-when">每個月</p>
-            <h3>追蹤</h3>
-            <p>同一批問題每月重測，回報你在答案中的佔比、被引用次數、排名，以及來自 AI 工具的流量。</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -277,30 +283,157 @@
       </div>
     </section>
 
+    <section id="snapshot-preview" class="snapshot-preview" aria-labelledby="snapshot-preview-title">
+      <div class="wrap">
+        <p class="section-kicker">02 / 先看證據</p>
+        <h2 id="snapshot-preview-title">投資之前，先了解你的現況。</h2>
+        <p class="section-lead">免費快照幫你確認：當客戶問 AI 工具該找誰時，你的品牌有沒有被提到，以及這些回答引用了哪些來源。</p>
+        <div class="snapshot-preview-grid">
+        <div class="snapshot-preview-card">
+          <p class="snapshot-preview-label">示意報告 / 非客戶結果</p>
+          <p class="snapshot-preview-card-title">一頁快照摘要</p>
+          <dl class="snapshot-preview-fields">
+            <div class="snapshot-preview-field">
+              <dt>客戶問題</dt>
+              <dd>問題 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>AI 平台</dt>
+              <dd>平台 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>品牌被提到？</dt>
+              <dd>是 / 否</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>出現的來源</dt>
+              <dd>回答中的來源列表</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>AI 平台</dt>
+              <dd>平台 2</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>品牌被提到？</dt>
+              <dd>是 / 否</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>出現的來源</dt>
+              <dd>回答中的來源列表</dd>
+            </div>
+          </dl>
+          <p class="snapshot-preview-note">僅示意欄位版面。你的快照會使用你的企業、你的客戶問題，以及實際回答中的來源。</p>
+        </div>
+        <div id="how" class="how-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">我們如何讓你出現在答案裡</h2>
+          <ol class="steps">
+            <li>
+              <p class="step-when">免費，兩個工作天內</p>
+              <h3>快照</h3>
+              <p>把五個客戶會問的問題交給主要 AI 工具，附上截圖，看看被推薦的是誰。</p>
+            </li>
+            <li>
+              <p class="step-when">S$1,500，一週內</p>
+              <h3>診斷</h3>
+              <p>30 到 50 個問題、四個 AI 平台、每題測三次、比較三個競爭對手，加上爬蟲與 SEO 檢查。你會拿到 90 天改善清單，並由我們親自說明。</p>
+            </li>
+            <li>
+              <p class="step-when">每月</p>
+              <h3>改善</h3>
+              <p>以答案為先的網頁；AI 工具會引用的比較、價格和常見問題頁面；在它們引用的網站上爭取曝光；以及技術 SEO。</p>
+            </li>
+            <li>
+              <p class="step-when">每個月</p>
+              <h3>追蹤</h3>
+              <p>同一批問題每月重測，回報你在答案中的佔比、被引用次數、排名，以及來自 AI 工具的流量。</p>
+            </li>
+          </ol>
+        </div>
+        </div>
+        <p class="snapshot-preview-cta"><a class="btn btn-marker" href="#contact">取得我的免費快照</a></p>
+      </div>
+    </section>
+
+    <section id="use-cases" class="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <p class="section-kicker">03 / GEO 實戰 — 行業應用案例</p>
+        <h2 id="industry-title">不同的企業，同一個被發現的挑戰。</h2>
+        <p class="section-intro">看看 GEO 如何讓像你這樣的企業更容易被發現。</p>
+        <div class="industry-grid">
+          <article class="industry-card">
+            <p class="industry-eyebrow">01 / 餐飲</p>
+            <h3>餐廳</h3>
+            <dl>
+              <div><dt>業務挑戰</dt><dd>食客在 AI 的本地餐飲推薦中可能看不到某家餐廳。</dd></div>
+              <div><dt>客戶問題</dt><dd>「在新加坡晚餐該去哪裡吃？」</dd></div>
+              <div><dt>建議的 GEO 策略</dt><dd>讓菜單、地點和可靠的商家資訊更容易被找到。</dd></div>
+              <div><dt>預期效益</dt><dd>幫助潛在食客找到相關的菜單和地點資訊。</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">02 / 專業服務</p>
+            <h3>會計師事務所</h3>
+            <dl>
+              <div><dt>業務挑戰</dt><dd>中小企業向 AI 詢問會計服務時，可能找不到合適的事務所。</dd></div>
+              <div><dt>客戶問題</dt><dd>「誰能幫我的中小企業處理會計？」</dd></div>
+              <div><dt>建議的 GEO 策略</dt><dd>清楚說明服務專長、客戶問題和可信的引用來源。</dd></div>
+              <div><dt>預期效益</dt><dd>讓相關服務更容易被評估。</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">03 / 本地服務</p>
+            <h3>居家服務</h3>
+            <dl>
+              <div><dt>業務挑戰</dt><dd>屋主在針對地區的 AI 搜尋中，可能忽略本地專業人士。</dd></div>
+              <div><dt>客戶問題</dt><dd>「我該找哪位本地專業人士？」</dd></div>
+              <div><dt>建議的 GEO 策略</dt><dd>加強服務地區資訊和相關來源。</dd></div>
+              <div><dt>預期效益</dt><dd>幫助潛在客戶發現相關專長和服務地區。</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="industry-cta">從客戶真正會問的問題開始。<a class="btn btn-marker" href="#contact">取得我的免費 AI 快照</a></p>
+      </div>
+    </section>
+
     <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">價格</h2>
+        <p class="section-kicker">04 / 透明定價</p>
+        <h2 id="pricing-title">免費開始，憑證據擴展。</h2>
         <p class="section-intro">價格以新加坡元（S$）計，未含當地稅金。月費方案同時涵蓋 GEO 和 SEO。先從免費快照開始，沒有任何義務。</p>
-        <div class="table-scroll">
-          <table class="price-table">
-            <thead>
-              <tr><th scope="col">服務</th><th scope="col">價格</th><th scope="col">內容</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">AI 快照</th><td>免費</td><td>5 個客戶問題、2 個 AI 平台、一頁截圖</td></tr>
-              <tr><th scope="row">能見度診斷</th><td>S$1,500（一次性）</td><td>4 個平台上的 30 到 50 個問題、3 個競爭對手、SEO 與爬蟲檢查、90 天改善清單、說明會議</td></tr>
-              <tr class="featured"><th scope="row">監測</th><td>S$300／月</td><td>每月追蹤加一份簡短報告，適合自己動手改善的團隊</td></tr>
-              <tr><th scope="row">成長方案</th><td>S$2,400／月</td><td>追蹤 50 個問題、每月 4 個頁面、爭取外部提及、技術 SEO、月報。至少六個月</td></tr>
-              <tr><th scope="row">擴展方案</th><td>S$4,000 起／月</td><td>100 個以上的問題，涵蓋多個市場與語言、專屬內容規劃、每季策略檢討</td></tr>
-            </tbody>
-          </table>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>AI 快照</h3>
+            <p class="price-amount">免費</p>
+            <p>在 2 個 AI 平台上測試 5 個客戶問題，附一頁截圖</p>
+          </article>
+          <article class="price-card">
+            <h3>曝光審核</h3>
+            <p class="price-amount">S$1,500 一次性</p>
+            <p>4 個平台上 30 至 50 個問題、3 個競爭對手、SEO 與爬蟲檢查、90 天修正清單、講解通話</p>
+          </article>
+          <article class="price-card is-featured">
+            <h3>監測</h3>
+            <p class="price-amount">S$300 / 月</p>
+            <p>每月追蹤加簡短報告，適合自行修正的團隊</p>
+          </article>
+          <article class="price-card">
+            <h3>成長月費方案</h3>
+            <p class="price-amount">S$2,400 / 月</p>
+            <p>追蹤 50 個問題、每月 4 個頁面、爭取提及的外聯、技術 SEO、每月報告。最少六個月</p>
+          </article>
+          <article class="price-card">
+            <h3>規模月費方案</h3>
+            <p class="price-amount">S$4,000 / 月起</p>
+            <p>跨多個市場和語言的 100+ 個問題、專屬內容計畫、每季策略檢討</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <h2 id="founders-title">直接與我們合作</h2>
+        <p class="section-kicker kicker-gold">05 / 與你合作的人</p>
+        <h2 id="founders-title">講證據，說清楚，不走捷徑。</h2>
         <p class="section-intro">沒有客戶經理。每一份快照、診斷和月費方案，都由我們兩人親自執行。</p>
         <div class="founder-cols">
           <article class="founder">
@@ -313,7 +446,7 @@
             </div>
             <p>工程系統、領導經驗、法律與治理</p>
             <p class="founder-study">SIT-DigiPen, UOL</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow 的 LinkedIn">LinkedIn</a></p>
           </article>
           <article class="founder">
             <div class="founder-head">
@@ -325,7 +458,7 @@
             </div>
             <p>創業、金融科技、資訊工程</p>
             <p class="founder-study">NTU</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow 的 LinkedIn">LinkedIn</a></p>
           </article>
         </div>
       </div>
@@ -345,7 +478,8 @@
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
-          <h2 id="faq-title">常見問題</h2>
+          <p class="section-kicker">問題 / 清楚的回答</p>
+          <h2 id="faq-title">企業主常問我們的問題。</h2>
           <p class="section-intro">我們在新加坡，服務各地的企業，並從你的客戶所在國家進行測試。</p>
         </div>
         <div class="faq-list">
@@ -380,7 +514,8 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <h2 id="contact-title">取得你的免費 AI 快照</h2>
+          <p class="section-kicker">06 / 你的下一步</p>
+          <h2 id="contact-title">在下一位客戶開口之前，先弄清楚。</h2>
           <p class="lede">看看 AI 工具推薦的是誰、為什麼不是你。沒有任何義務。</p>
           <ol class="next-steps">
             <li><strong>你提供網站。</strong>兩個欄位，三十秒。</li>
@@ -438,7 +573,7 @@
       </ul>
       </div>
       <div class="footer-legal">
-      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy 為 GeoWin LLP 旗下的業務部門。</p>
+      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="新加坡獅頭標誌" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy 為 GeoWin LLP 旗下的業務部門。</p>
       <p class="fine">自我測試只在你的瀏覽器中執行，不會儲存任何資料。快照申請透過 FormSubmit 電子郵件服務送達我們的信箱。你提供的資料只會用於製作快照和回覆你。</p>
       </div>
     </div>

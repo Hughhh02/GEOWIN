@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="en-home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -91,8 +91,21 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="/th" aria-label="GeoWin Consultancy home"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
-      <nav aria-label="เมนูหลัก">
+      <div class="header-top">
+        <a class="logo" href="/th" aria-label="หน้าแรก GeoWin Consultancy"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
+        <details class="lang-menu">
+          <summary aria-label="ภาษา: ไทย">TH</summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="/th" hreflang="th" lang="th" aria-current="true">ไทย</a></li>
+            <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
+            <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </details>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">เมนู</button>
+      </div>
+      <nav id="main-nav" aria-label="เมนูหลัก">
         <ul class="nav">
           <li><a href="#test">ทดสอบด้วยตัวเอง</a></li>
           <li><a href="/geo-guide" hreflang="en">คู่มือ GEO</a></li>
@@ -102,30 +115,80 @@
           <li><a href="#faq">คำถามที่พบบ่อย</a></li>
         </ul>
       </nav>
-      <details class="lang-menu">
-        <summary aria-label="ภาษา: ไทย">TH</summary>
-        <ul>
-          <li><a href="/" hreflang="en" lang="en">English</a></li>
-          <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
-          <li><a href="/th" hreflang="th" lang="th" aria-current="true">ไทย</a></li>
-          <li><a href="/id" hreflang="id" lang="id">Bahasa Indonesia</a></li>
-          <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
-        </ul>
-      </details>
-      <a class="btn btn-small btn-marker" href="#contact">สแนปช็อตฟรี</a>
+      <a class="btn btn-small btn-marker header-cta" href="#contact">รับสแนปช็อต AI ฟรี</a>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero" id="test" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">ลูกค้ากำลังถาม AI ว่าควรจ้างใคร AI พูดถึงคุณไหม</h1>
-          <p class="lede">พิมพ์ว่าคุณขายอะไรและขายที่ไหน เราจะเขียนคำถามที่ลูกค้าของคุณถามจริง พร้อมลิงก์คลิกเดียวให้คุณลองถาม ChatGPT, Perplexity และ Google AI Mode ด้วยตัวเอง</p>
-          <p class="hero-note">ใช้เวลาสองนาที ไม่ต้องสมัคร ไม่เก็บข้อมูลใด ๆ</p>
+          <p class="eyebrow">ที่ปรึกษา AI Search และ SEO</p>
+          <h1 id="hero-title">เมื่อลูกค้าถาม AI ว่าควรจ้างใคร AI เอ่ยชื่อคุณไหม?</h1>
+          <p class="lede">ดูว่าธุรกิจของคุณปรากฏตรงไหนในคำตอบของ AI แหล่งข้อมูลใดกำหนดคำตอบเหล่านั้น และคุณปรับปรุงอะไรได้บ้าง</p>
+          <p class="hero-actions">
+            <a class="btn btn-marker" href="#contact">รับสแนปช็อต AI ฟรีของฉัน</a>
+            <a class="btn btn-hero-secondary" href="#snapshot-preview">ดูว่ามีอะไรบ้าง</a>
+          </p>
+          <p class="hero-note">สแนปช็อตฟรี &bull; ห้าคำถาม &bull; สองแพลตฟอร์ม AI</p>
         </div>
 
+        <aside class="hero-panel" aria-label="ตัวอย่างประกอบของคำตอบจาก AI">
+          <p class="hero-panel-label">ช่องว่างในคำตอบ / ตัวอย่าง</p>
+          <p class="hero-panel-q">ฉันควรจ้างธุรกิจไหนดี?</p>
+          <p class="hero-panel-structure">ตัวอย่างโครงสร้างคำตอบ</p>
+          <ol class="hero-panel-rows">
+            <li><span class="hero-panel-rec"><strong>01</strong>ตัวอย่างคำแนะนำ</span><span class="hero-panel-source">แหล่งอ้างอิง &middot; หลักฐานประกอบ</span></li>
+            <li><span class="hero-panel-rec"><strong>02</strong>ตัวอย่างคำแนะนำ</span><span class="hero-panel-source">แหล่งอ้างอิง &middot; หลักฐานประกอบ</span></li>
+            <li><span class="hero-panel-rec"><strong>03</strong>ตัวอย่างคำแนะนำ</span><span class="hero-panel-source">แหล่งอ้างอิง &middot; หลักฐานประกอบ</span></li>
+          </ol>
+          <p class="hero-panel-cta">ธุรกิจของคุณจะอยู่ตรงนี้ไหม?</p>
+          <p class="hero-panel-note">ตัวอย่างประกอบ &mdash; ไม่ใช่ผลลัพธ์จริงจาก AI</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="สแนปช็อตฟรีโดยสรุป">
+      <div class="wrap">
+        <ul class="hero-facts">
+          <li><strong>05</strong><span>คำถามของลูกค้า</span></li>
+          <li><strong>02</strong><span>แพลตฟอร์ม AI</span></li>
+          <li><strong>01</strong><span>สรุปภาพหน้าจอหนึ่งหน้า</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <p class="section-kicker">01 / การค้นหาที่เปลี่ยนไป</p>
+          <h2 id="why-title">การค้นหาเปลี่ยนไปแล้ว การมองเห็นของคุณล่ะ?</h2>
+          <p class="section-lead">เสิร์ชเอนจินแสดงลิงก์สิบรายการให้ลูกค้าเลือกเอง แต่เครื่องมือ AI อ่านเว็บแทนลูกค้าแล้วตอบกลับมาเป็นรายชื่อสั้น ๆ ถ้าธุรกิจของคุณไม่อยู่บนหน้าเว็บที่เครื่องมือเหล่านี้เชื่อถือ คุณก็ไม่อยู่ในรายชื่อ ไม่ว่าเว็บไซต์ของคุณจะดีแค่ไหน</p>
+          <p>GEO พาคุณเข้าไปอยู่ในรายชื่อนั้น ส่วน SEO ทำให้คนที่ยังค้นหาแบบเดิมเห็นคุณ เราทำทั้งสองอย่าง <a href="/geo-vs-seo" hreflang="en">GEO กับ SEO ต่างกันอย่างไร (อังกฤษ)</a></p>
+        </div>
+        <div class="compare">
+          <div class="compare-col">
+            <p class="compare-label">การค้นหาแบบเดิม</p>
+            <h3>รายการผลลัพธ์</h3>
+            <p class="compare-q">ลูกค้าหาหน้าเว็บของคุณเจอไหม?</p>
+          </div>
+          <div class="compare-col">
+            <p class="compare-label">คำตอบของ AI</p>
+            <h3>คำแนะนำพร้อมแหล่งที่มา</h3>
+            <p class="compare-q">คำตอบเอ่ยชื่อธุรกิจของคุณไหม?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">ทดสอบการมองเห็นบน AI ใน 2 นาที</h2>
+          <p>พิมพ์ว่าคุณขายอะไรและขายที่ไหน เราจะเขียนคำถามที่ลูกค้าของคุณถาม พร้อมลิงก์คลิกเดียวให้คุณลองถาม ChatGPT, Perplexity และ Google AI Mode ด้วยตัวเอง</p>
+          <p class="tester-note">ใช้เวลาสองนาที ไม่ต้องสมัคร ไม่เก็บข้อมูลใด ๆ</p>
+        </div>
         <div class="tester" aria-live="polite">
           <form class="tester-form" id="tester-form" novalidate>
             <div class="field">
@@ -169,35 +232,6 @@
       </div>
     </section>
 
-    <section class="why" aria-labelledby="why-title">
-      <div class="wrap why-grid">
-        <div class="why-copy">
-          <h2 id="why-title">ในหน้าผลการค้นหา อันดับเจ็ดยังมีคนเห็น แต่ในคำตอบของ AI ไม่มีอันดับเจ็ด</h2>
-          <p>เสิร์ชเอนจินแสดงลิงก์สิบรายการให้ลูกค้าเลือกเอง แต่เครื่องมือ AI อ่านเว็บแทนลูกค้าแล้วตอบกลับมาเป็นรายชื่อสั้น ๆ ถ้าธุรกิจของคุณไม่อยู่บนหน้าเว็บที่เครื่องมือเหล่านี้เชื่อถือ คุณก็ไม่อยู่ในรายชื่อ ไม่ว่าเว็บไซต์ของคุณจะดีแค่ไหน</p>
-          <p>GEO พาคุณเข้าไปอยู่ในรายชื่อนั้น ส่วน SEO ทำให้คนที่ยังค้นหาแบบเดิมเห็นคุณ เราทำทั้งสองอย่าง <a href="/geo-vs-seo" hreflang="en">GEO กับ SEO ต่างกันอย่างไร (อังกฤษ)</a></p>
-        </div>
-        <div class="compare" aria-hidden="true">
-          <div class="compare-col">
-            <p class="compare-label">ผลการค้นหา</p>
-            <ul class="serp">
-              <li></li><li></li><li></li><li></li><li></li><li></li>
-              <li class="is-you"><span>คุณ</span></li>
-              <li></li><li></li><li></li>
-            </ul>
-          </div>
-          <div class="compare-col">
-            <p class="compare-label">คำตอบของ AI</p>
-            <div class="ai-answer">
-              <p class="ai-line"><span class="ai-name">คู่แข่ง A</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">คู่แข่ง B</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">คู่แข่ง C</span><span class="ai-bar short"></span></p>
-              <p class="ai-missing">คุณ: ไม่ถูกพูดถึง</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
         <div class="check-side">
@@ -218,34 +252,6 @@
           <li><label><input type="checkbox"><span><strong>เว็บไซต์ตอบคำถามที่ลูกค้าถามบ่อย</strong> ด้วยภาษาง่าย ๆ หนึ่งคำถามต่อหนึ่งหัวข้อ</span></label></li>
           <li><label><input type="checkbox"><span><strong>ชื่อ ที่อยู่ และเบอร์โทรของคุณตรงกัน</strong> ทุกที่ที่ปรากฏบนออนไลน์</span></label></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="how" class="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">เราพาคุณเข้าไปอยู่ในคำตอบได้อย่างไร</h2>
-        <ol class="steps">
-          <li>
-            <p class="step-when">ฟรี ภายใน 2 วันทำการ</p>
-            <h3>สแนปช็อต</h3>
-            <p>นำคำถามของลูกค้าห้าข้อไปถามเครื่องมือ AI หลัก ๆ พร้อมภาพหน้าจอว่าใครถูกแนะนำ</p>
-          </li>
-          <li>
-            <p class="step-when">S$1,500 ภายในหนึ่งสัปดาห์</p>
-            <h3>ตรวจวิเคราะห์</h3>
-            <p>30 ถึง 50 คำถาม สี่แพลตฟอร์ม AI ทดสอบข้อละสามครั้ง เทียบคู่แข่งสามราย พร้อมตรวจ crawler และ SEO คุณจะได้รายการสิ่งที่ต้องแก้ใน 90 วัน และการอธิบายผลแบบตัวต่อตัว</p>
-          </li>
-          <li>
-            <p class="step-when">รายเดือน</p>
-            <h3>แก้ไข</h3>
-            <p>หน้าเว็บที่ตอบคำถามตั้งแต่ประโยคแรก หน้าเปรียบเทียบ ราคา และคำถามที่พบบ่อยที่เครื่องมือ AI ชอบอ้างอิง การได้รับการพูดถึงบนเว็บที่ AI อ้างอิง และ SEO เชิงเทคนิค</p>
-          </li>
-          <li>
-            <p class="step-when">ทุกเดือน</p>
-            <h3>ติดตามผล</h3>
-            <p>ทดสอบคำถามชุดเดิมซ้ำ พร้อมรายงานสัดส่วนที่คุณถูกพูดถึง การถูกอ้างอิง อันดับ และผู้เข้าชมที่มาจากเครื่องมือ AI</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -277,30 +283,157 @@
       </div>
     </section>
 
+    <section id="snapshot-preview" class="snapshot-preview" aria-labelledby="snapshot-preview-title">
+      <div class="wrap">
+        <p class="section-kicker">02 / หลักฐานมาก่อน</p>
+        <h2 id="snapshot-preview-title">รู้สถานะของคุณก่อนลงทุน</h2>
+        <p class="section-lead">สแนปช็อตฟรีช่วยให้คุณรู้ว่าแบรนด์ของคุณถูกเอ่ยถึงหรือไม่เมื่อลูกค้าถามเครื่องมือ AI ว่าควรจ้างใคร และแหล่งข้อมูลใดปรากฏในคำตอบเหล่านั้น</p>
+        <div class="snapshot-preview-grid">
+        <div class="snapshot-preview-card">
+          <p class="snapshot-preview-label">รายงานตัวอย่าง / ไม่ใช่ผลของลูกค้า</p>
+          <p class="snapshot-preview-card-title">สรุปสแนปช็อตหนึ่งหน้า</p>
+          <dl class="snapshot-preview-fields">
+            <div class="snapshot-preview-field">
+              <dt>คำถามของลูกค้า</dt>
+              <dd>คำถามที่ 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>แพลตฟอร์ม AI</dt>
+              <dd>แพลตฟอร์มที่ 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>เอ่ยชื่อแบรนด์ไหม?</dt>
+              <dd>ใช่ / ไม่ใช่</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>แหล่งข้อมูลที่ปรากฏ</dt>
+              <dd>รายการแหล่งข้อมูลจากคำตอบ</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>แพลตฟอร์ม AI</dt>
+              <dd>แพลตฟอร์มที่ 2</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>เอ่ยชื่อแบรนด์ไหม?</dt>
+              <dd>ใช่ / ไม่ใช่</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>แหล่งข้อมูลที่ปรากฏ</dt>
+              <dd>รายการแหล่งข้อมูลจากคำตอบ</dd>
+            </div>
+          </dl>
+          <p class="snapshot-preview-note">แสดงเฉพาะรูปแบบช่องข้อมูล สแนปช็อตของคุณจะใช้ธุรกิจของคุณ คำถามของลูกค้าคุณ และแหล่งข้อมูลจากคำตอบจริง</p>
+        </div>
+        <div id="how" class="how-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">เราพาคุณเข้าไปอยู่ในคำตอบได้อย่างไร</h2>
+          <ol class="steps">
+            <li>
+              <p class="step-when">ฟรี ภายใน 2 วันทำการ</p>
+              <h3>สแนปช็อต</h3>
+              <p>นำคำถามของลูกค้าห้าข้อไปถามเครื่องมือ AI หลัก ๆ พร้อมภาพหน้าจอว่าใครถูกแนะนำ</p>
+            </li>
+            <li>
+              <p class="step-when">S$1,500 ภายในหนึ่งสัปดาห์</p>
+              <h3>ตรวจวิเคราะห์</h3>
+              <p>30 ถึง 50 คำถาม สี่แพลตฟอร์ม AI ทดสอบข้อละสามครั้ง เทียบคู่แข่งสามราย พร้อมตรวจ crawler และ SEO คุณจะได้รายการสิ่งที่ต้องแก้ใน 90 วัน และการอธิบายผลแบบตัวต่อตัว</p>
+            </li>
+            <li>
+              <p class="step-when">รายเดือน</p>
+              <h3>แก้ไข</h3>
+              <p>หน้าเว็บที่ตอบคำถามตั้งแต่ประโยคแรก หน้าเปรียบเทียบ ราคา และคำถามที่พบบ่อยที่เครื่องมือ AI ชอบอ้างอิง การได้รับการพูดถึงบนเว็บที่ AI อ้างอิง และ SEO เชิงเทคนิค</p>
+            </li>
+            <li>
+              <p class="step-when">ทุกเดือน</p>
+              <h3>ติดตามผล</h3>
+              <p>ทดสอบคำถามชุดเดิมซ้ำ พร้อมรายงานสัดส่วนที่คุณถูกพูดถึง การถูกอ้างอิง อันดับ และผู้เข้าชมที่มาจากเครื่องมือ AI</p>
+            </li>
+          </ol>
+        </div>
+        </div>
+        <p class="snapshot-preview-cta"><a class="btn btn-marker" href="#contact">รับสแนปช็อตฟรีของฉัน</a></p>
+      </div>
+    </section>
+
+    <section id="use-cases" class="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <p class="section-kicker">03 / GEO ในการใช้งานจริง — ตัวอย่างตามอุตสาหกรรม</p>
+        <h2 id="industry-title">ธุรกิจต่างกัน แต่เจอโจทย์เดียวกันในการถูกค้นพบ</h2>
+        <p class="section-intro">ดูว่า GEO ช่วยให้ธุรกิจแบบคุณถูกค้นพบได้ง่ายขึ้นอย่างไร</p>
+        <div class="industry-grid">
+          <article class="industry-card">
+            <p class="industry-eyebrow">01 / อาหารและเครื่องดื่ม</p>
+            <h3>ร้านอาหาร</h3>
+            <dl>
+              <div><dt>ความท้าทายทางธุรกิจ</dt><dd>ลูกค้าอาจมองข้ามร้านอาหารในคำแนะนำร้านอาหารท้องถิ่นจาก AI</dd></div>
+              <div><dt>คำถามของลูกค้า</dt><dd>&ldquo;ในสิงคโปร์ควรไปกินมื้อเย็นที่ไหนดี?&rdquo;</dd></div>
+              <div><dt>กลยุทธ์ GEO ที่แนะนำ</dt><dd>ทำให้เมนู ที่ตั้ง และข้อมูลธุรกิจที่เชื่อถือได้ค้นพบได้ง่ายขึ้น</dd></div>
+              <div><dt>ประโยชน์ที่ตั้งใจ</dt><dd>ช่วยให้ลูกค้าที่สนใจหาข้อมูลเมนูและที่ตั้งได้</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">02 / บริการวิชาชีพ</p>
+            <h3>สำนักงานบัญชี</h3>
+            <dl>
+              <div><dt>ความท้าทายทางธุรกิจ</dt><dd>SME อาจหาสำนักงานที่เหมาะสมไม่เจอเมื่อถาม AI เรื่องบริการบัญชี</dd></div>
+              <div><dt>คำถามของลูกค้า</dt><dd>&ldquo;ใครช่วยเรื่องบัญชีให้ SME ของฉันได้บ้าง?&rdquo;</dd></div>
+              <div><dt>กลยุทธ์ GEO ที่แนะนำ</dt><dd>ระบุความเชี่ยวชาญ คำถามของลูกค้า และแหล่งอ้างอิงที่น่าเชื่อถือให้ชัดเจน</dd></div>
+              <div><dt>ประโยชน์ที่ตั้งใจ</dt><dd>ทำให้ประเมินบริการที่เกี่ยวข้องได้ง่ายขึ้น</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">03 / บริการในพื้นที่</p>
+            <h3>บริการสำหรับบ้าน</h3>
+            <dl>
+              <div><dt>ความท้าทายทางธุรกิจ</dt><dd>เจ้าของบ้านอาจมองข้ามช่างผู้เชี่ยวชาญในพื้นที่เมื่อค้นหาด้วย AI แบบระบุสถานที่</dd></div>
+              <div><dt>คำถามของลูกค้า</dt><dd>&ldquo;ควรจ้างช่างในพื้นที่คนไหนดี?&rdquo;</dd></div>
+              <div><dt>กลยุทธ์ GEO ที่แนะนำ</dt><dd>เสริมข้อมูลพื้นที่ให้บริการและแหล่งข้อมูลที่เกี่ยวข้อง</dd></div>
+              <div><dt>ประโยชน์ที่ตั้งใจ</dt><dd>ช่วยให้ลูกค้าที่สนใจพบความเชี่ยวชาญและพื้นที่ให้บริการที่ตรงกับความต้องการ</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="industry-cta">เริ่มจากคำถามที่ลูกค้าของคุณถามจริง <a class="btn btn-marker" href="#contact">รับสแนปช็อต AI ฟรีของฉัน</a></p>
+      </div>
+    </section>
+
     <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">ราคา</h2>
+        <p class="section-kicker">04 / ราคาโปร่งใส</p>
+        <h2 id="pricing-title">เริ่มฟรี ขยายด้วยหลักฐาน</h2>
         <p class="section-intro">ราคาเป็นดอลลาร์สิงคโปร์ (S$) ยังไม่รวมภาษีท้องถิ่น แพ็กเกจรายเดือนครอบคลุมทั้ง GEO และ SEO เริ่มจากสแนปช็อตฟรีได้เลย ไม่มีข้อผูกมัด</p>
-        <div class="table-scroll">
-          <table class="price-table">
-            <thead>
-              <tr><th scope="col">บริการ</th><th scope="col">ราคา</th><th scope="col">สิ่งที่คุณได้รับ</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">สแนปช็อต AI</th><td>ฟรี</td><td>คำถามของลูกค้า 5 ข้อ บน 2 แพลตฟอร์ม AI พร้อมภาพหน้าจอหนึ่งหน้า</td></tr>
-              <tr><th scope="row">ตรวจวิเคราะห์การมองเห็น</th><td>S$1,500 ครั้งเดียว</td><td>30 ถึง 50 คำถาม บน 4 แพลตฟอร์ม เทียบคู่แข่ง 3 ราย ตรวจ SEO และ crawler รายการแก้ไข 90 วัน และนัดอธิบายผล</td></tr>
-              <tr class="featured"><th scope="row">ติดตามผล</th><td>S$300 / เดือน</td><td>ติดตามรายเดือนพร้อมรายงานสั้น ๆ สำหรับทีมที่แก้ไขเอง</td></tr>
-              <tr><th scope="row">แพ็กเกจเติบโต</th><td>S$2,400 / เดือน</td><td>ติดตาม 50 คำถาม 4 หน้าเว็บต่อเดือน ติดต่อสื่อเพื่อให้ถูกพูดถึง SEO เชิงเทคนิค รายงานรายเดือน ขั้นต่ำหกเดือน</td></tr>
-              <tr><th scope="row">แพ็กเกจขยายตลาด</th><td>เริ่มต้น S$4,000 / เดือน</td><td>100 คำถามขึ้นไป ครอบคลุมหลายตลาดและหลายภาษา แผนเนื้อหาเฉพาะ และทบทวนกลยุทธ์ทุกไตรมาส</td></tr>
-            </tbody>
-          </table>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>สแนปช็อต AI</h3>
+            <p class="price-amount">ฟรี</p>
+            <p>5 คำถามของลูกค้าบน 2 แพลตฟอร์ม AI พร้อมภาพหน้าจอหนึ่งหน้า</p>
+          </article>
+          <article class="price-card">
+            <h3>ตรวจสอบการมองเห็น</h3>
+            <p class="price-amount">S$1,500 ครั้งเดียว</p>
+            <p>30 ถึง 50 คำถามบน 4 แพลตฟอร์ม คู่แข่ง 3 ราย ตรวจ SEO และ crawler รายการแก้ไข 90 วัน และโทรอธิบายผล</p>
+          </article>
+          <article class="price-card is-featured">
+            <h3>ติดตามผล</h3>
+            <p class="price-amount">S$300 / เดือน</p>
+            <p>ติดตามรายเดือนพร้อมรายงานสั้น สำหรับทีมที่แก้ไขเอง</p>
+          </article>
+          <article class="price-card">
+            <h3>แพ็กเกจรายเดือน Growth</h3>
+            <p class="price-amount">S$2,400 / เดือน</p>
+            <p>ติดตาม 50 คำถาม 4 หน้าต่อเดือน ติดต่อเพื่อให้ถูกกล่าวถึง SEO เชิงเทคนิค รายงานรายเดือน ขั้นต่ำหกเดือน</p>
+          </article>
+          <article class="price-card">
+            <h3>แพ็กเกจรายเดือน Scale</h3>
+            <p class="price-amount">เริ่มต้น S$4,000 / เดือน</p>
+            <p>มากกว่า 100 คำถามในหลายตลาดและหลายภาษา แผนคอนเทนต์เฉพาะ และทบทวนกลยุทธ์รายไตรมาส</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <h2 id="founders-title">ทำงานกับเราโดยตรง</h2>
+        <p class="section-kicker kicker-gold">05 / คนที่คุณจะทำงานด้วย</p>
+        <h2 id="founders-title">มีหลักฐาน ชัดเจน ไม่ใช้ทางลัด</h2>
         <p class="section-intro">ไม่มีผู้จัดการลูกค้าคั่นกลาง เราสองคนดูแลทุกสแนปช็อต ทุกการตรวจวิเคราะห์ และทุกแพ็กเกจรายเดือนด้วยตัวเอง</p>
         <div class="founder-cols">
           <article class="founder">
@@ -313,7 +446,7 @@
             </div>
             <p>วิศวกรรมระบบ ประสบการณ์ด้านภาวะผู้นำ กฎหมายและธรรมาภิบาล</p>
             <p class="founder-study">SIT-DigiPen, UOL</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow บน LinkedIn">LinkedIn</a></p>
           </article>
           <article class="founder">
             <div class="founder-head">
@@ -325,7 +458,7 @@
             </div>
             <p>ผู้ประกอบการ ฟินเทค วิทยาการคอมพิวเตอร์</p>
             <p class="founder-study">NTU</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow บน LinkedIn">LinkedIn</a></p>
           </article>
         </div>
       </div>
@@ -345,7 +478,8 @@
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
-          <h2 id="faq-title">คำถามที่พบบ่อย</h2>
+          <p class="section-kicker">คำถาม / คำตอบที่ชัดเจน</p>
+          <h2 id="faq-title">คำถามที่เจ้าของธุรกิจถามเรา</h2>
           <p class="section-intro">เราอยู่ที่สิงคโปร์ และทำงานกับธุรกิจในทุกตลาด โดยทดสอบจากประเทศที่ลูกค้าของคุณอยู่</p>
         </div>
         <div class="faq-list">
@@ -380,7 +514,8 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <h2 id="contact-title">รับสแนปช็อต AI ฟรี</h2>
+          <p class="section-kicker">06 / ก้าวต่อไปของคุณ</p>
+          <h2 id="contact-title">รู้ไว้ก่อนที่ลูกค้าคนต่อไปจะถาม</h2>
           <p class="lede">ดูว่าเครื่องมือ AI แนะนำใครแทนคุณ และเพราะอะไร ไม่มีข้อผูกมัด</p>
           <ol class="next-steps">
             <li><strong>คุณส่งเว็บไซต์มา</strong> สองช่อง สามสิบวินาที</li>
@@ -438,7 +573,7 @@
       </ul>
       </div>
       <div class="footer-legal">
-      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy เป็นหน่วยธุรกิจของ GeoWin LLP</p>
+      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="สัญลักษณ์หัวสิงโตของสิงคโปร์" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy เป็นหน่วยธุรกิจของ GeoWin LLP</p>
       <p class="fine">แบบทดสอบทำงานในเบราว์เซอร์ของคุณและไม่เก็บข้อมูลใด ๆ คำขอสแนปช็อตส่งถึงกล่องจดหมายของเราผ่านบริการอีเมล FormSubmit เราใช้ข้อมูลที่คุณส่งมาเพื่อจัดทำสแนปช็อตและตอบกลับคุณเท่านั้น</p>
       </div>
     </div>

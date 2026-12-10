@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="en-home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -90,8 +90,21 @@
 
   <header class="site-header">
     <div class="wrap header-row">
-      <a class="logo" href="/id" aria-label="GeoWin Consultancy home"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
-      <nav aria-label="Menu utama">
+      <div class="header-top">
+        <a class="logo" href="/id" aria-label="Beranda GeoWin Consultancy"><img src="/img/geowin-logo-compact-light.svg" alt="GeoWin Consultancy" width="141" height="36"></a>
+        <details class="lang-menu">
+          <summary aria-label="Bahasa: Indonesia">ID</summary>
+          <ul>
+            <li><a href="/" hreflang="en" lang="en">English</a></li>
+            <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
+            <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
+            <li><a href="/id" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li>
+            <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
+          </ul>
+        </details>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      </div>
+      <nav id="main-nav" aria-label="Menu utama">
         <ul class="nav">
           <li><a href="#test">Uji sendiri</a></li>
           <li><a href="/geo-guide" hreflang="en">Panduan GEO</a></li>
@@ -101,30 +114,80 @@
           <li><a href="#faq">Tanya jawab</a></li>
         </ul>
       </nav>
-      <details class="lang-menu">
-        <summary aria-label="Bahasa: Indonesia">ID</summary>
-        <ul>
-          <li><a href="/" hreflang="en" lang="en">English</a></li>
-          <li><a href="/zh" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li>
-          <li><a href="/th" hreflang="th" lang="th">ไทย</a></li>
-          <li><a href="/id" hreflang="id" lang="id" aria-current="true">Bahasa Indonesia</a></li>
-          <li><a href="/vi" hreflang="vi" lang="vi">Tiếng Việt</a></li>
-        </ul>
-      </details>
-      <a class="btn btn-small btn-marker" href="#contact">Snapshot gratis</a>
+      <a class="btn btn-small btn-marker header-cta" href="#contact">Dapatkan snapshot AI gratis</a>
     </div>
   </header>
 
   <main id="main">
 
-    <section class="hero" id="test" aria-labelledby="hero-title">
+    <section class="hero" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <h1 id="hero-title">Pelanggan Anda bertanya ke AI siapa yang harus dipilih. Apakah nama Anda disebut?</h1>
-          <p class="lede">Ketik apa yang Anda jual dan di mana. Kami akan menuliskan pertanyaan yang diajukan pelanggan Anda, lengkap dengan tautan sekali klik untuk menanyakannya sendiri ke ChatGPT, Perplexity, dan Google AI Mode.</p>
-          <p class="hero-note">Hanya dua menit. Tanpa daftar, tidak ada data yang disimpan.</p>
+          <p class="eyebrow">KONSULTAN AI SEARCH &amp; SEO</p>
+          <h1 id="hero-title">Saat pembeli bertanya ke AI siapa yang sebaiknya dipilih, apakah nama Anda disebut?</h1>
+          <p class="lede">Ketahui di mana bisnis Anda muncul dalam jawaban AI, sumber apa yang membentuk jawaban itu, dan apa yang bisa Anda perbaiki.</p>
+          <p class="hero-actions">
+            <a class="btn btn-marker" href="#contact">Dapatkan snapshot AI gratis saya</a>
+            <a class="btn btn-hero-secondary" href="#snapshot-preview">Lihat isinya</a>
+          </p>
+          <p class="hero-note">Snapshot gratis &bull; Lima pertanyaan &bull; Dua platform AI</p>
         </div>
 
+        <aside class="hero-panel" aria-label="Contoh ilustrasi jawaban AI">
+          <p class="hero-panel-label">KESENJANGAN JAWABAN / ILUSTRASI</p>
+          <p class="hero-panel-q">Bisnis mana yang sebaiknya saya pilih?</p>
+          <p class="hero-panel-structure">Contoh struktur jawaban</p>
+          <ol class="hero-panel-rows">
+            <li><span class="hero-panel-rec"><strong>01</strong>Contoh rekomendasi</span><span class="hero-panel-source">Rujukan sumber &middot; bukti pendukung</span></li>
+            <li><span class="hero-panel-rec"><strong>02</strong>Contoh rekomendasi</span><span class="hero-panel-source">Rujukan sumber &middot; bukti pendukung</span></li>
+            <li><span class="hero-panel-rec"><strong>03</strong>Contoh rekomendasi</span><span class="hero-panel-source">Rujukan sumber &middot; bukti pendukung</span></li>
+          </ol>
+          <p class="hero-panel-cta">Apakah bisnis Anda akan muncul di sini?</p>
+          <p class="hero-panel-note">Contoh ilustrasi &mdash; bukan hasil AI langsung.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="facts-strip" aria-label="Sekilas snapshot gratis">
+      <div class="wrap">
+        <ul class="hero-facts">
+          <li><strong>05</strong><span>Pertanyaan pembeli</span></li>
+          <li><strong>02</strong><span>Platform AI</span></li>
+          <li><strong>01</strong><span>Ringkasan tangkapan layar satu halaman</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-title">
+      <div class="wrap why-grid">
+        <div class="why-copy">
+          <p class="section-kicker">01 / Pergeseran cara menemukan</p>
+          <h2 id="why-title">Pencarian sudah berubah. Bagaimana dengan visibilitas Anda?</h2>
+          <p class="section-lead">Mesin pencari menampilkan sepuluh tautan dan membiarkan pembeli memilih. Alat AI membaca web untuk mereka dan memberikan daftar singkat. Jika bisnis Anda tidak ada di halaman yang dipercaya alat-alat itu, Anda tidak masuk daftar, sebagus apa pun situs web Anda.</p>
+          <p>GEO membawa Anda masuk ke daftar itu. SEO menjaga Anda tetap terlihat oleh orang yang masih mencari dengan cara biasa. Kami mengerjakan keduanya. <a href="/geo-vs-seo" hreflang="en">Beda GEO dan SEO (Inggris)</a>.</p>
+        </div>
+        <div class="compare">
+          <div class="compare-col">
+            <p class="compare-label">Pencarian tradisional</p>
+            <h3>Daftar hasil</h3>
+            <p class="compare-q">Bisakah pembeli menemukan halaman Anda?</p>
+          </div>
+          <div class="compare-col">
+            <p class="compare-label">Jawaban AI</p>
+            <h3>Rekomendasi beserta sumbernya</h3>
+            <p class="compare-q">Apakah jawabannya menyebut bisnis Anda?</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">Uji visibilitas AI Anda dalam dua menit</h2>
+          <p>Ketik apa yang Anda jual dan di mana. Kami akan menulis pertanyaan yang diajukan pembeli Anda, dengan tautan sekali klik untuk menanyakannya sendiri ke ChatGPT, Perplexity, dan Google AI Mode.</p>
+          <p class="tester-note">Hanya dua menit. Tanpa daftar, tidak ada data yang disimpan.</p>
+        </div>
         <div class="tester" aria-live="polite">
           <form class="tester-form" id="tester-form" novalidate>
             <div class="field">
@@ -168,35 +231,6 @@
       </div>
     </section>
 
-    <section class="why" aria-labelledby="why-title">
-      <div class="wrap why-grid">
-        <div class="why-copy">
-          <h2 id="why-title">Di halaman hasil pencarian, posisi ketujuh masih terlihat. Di jawaban AI, tidak ada posisi ketujuh.</h2>
-          <p>Mesin pencari menampilkan sepuluh tautan dan membiarkan pembeli memilih. Alat AI membaca web untuk mereka dan memberikan daftar singkat. Jika bisnis Anda tidak ada di halaman yang dipercaya alat-alat itu, Anda tidak masuk daftar, sebagus apa pun situs web Anda.</p>
-          <p>GEO membawa Anda masuk ke daftar itu. SEO menjaga Anda tetap terlihat oleh orang yang masih mencari dengan cara biasa. Kami mengerjakan keduanya. <a href="/geo-vs-seo" hreflang="en">Beda GEO dan SEO (Inggris)</a>.</p>
-        </div>
-        <div class="compare" aria-hidden="true">
-          <div class="compare-col">
-            <p class="compare-label">Hasil pencarian</p>
-            <ul class="serp">
-              <li></li><li></li><li></li><li></li><li></li><li></li>
-              <li class="is-you"><span>Anda</span></li>
-              <li></li><li></li><li></li>
-            </ul>
-          </div>
-          <div class="compare-col">
-            <p class="compare-label">Jawaban AI</p>
-            <div class="ai-answer">
-              <p class="ai-line"><span class="ai-name">Pesaing A</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">Pesaing B</span><span class="ai-bar"></span></p>
-              <p class="ai-line"><span class="ai-name">Pesaing C</span><span class="ai-bar short"></span></p>
-              <p class="ai-missing">Anda: tidak disebut</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
         <div class="check-side">
@@ -217,34 +251,6 @@
           <li><label><input type="checkbox"><span><strong>Situs Anda menjawab pertanyaan umum pelanggan</strong> dengan bahasa sederhana, satu pertanyaan per bagian.</span></label></li>
           <li><label><input type="checkbox"><span><strong>Nama, alamat, dan nomor telepon Anda sama</strong> di semua tempat online.</span></label></li>
         </ul>
-      </div>
-    </section>
-
-    <section id="how" class="how" aria-labelledby="how-title">
-      <div class="wrap">
-        <h2 id="how-title">Cara kami membawa Anda masuk ke jawaban AI</h2>
-        <ol class="steps">
-          <li>
-            <p class="step-when">Gratis, dalam 2 hari kerja</p>
-            <h3>Snapshot</h3>
-            <p>Lima pertanyaan pelanggan Anda di alat AI utama, dengan tangkapan layar siapa yang disebut.</p>
-          </li>
-          <li>
-            <p class="step-when">S$1.500, dalam seminggu</p>
-            <h3>Audit</h3>
-            <p>30 sampai 50 pertanyaan, empat platform AI, masing-masing tiga kali uji, tiga pesaing, plus pemeriksaan crawler dan SEO. Anda mendapat daftar perbaikan 90 hari dan sesi penjelasan.</p>
-          </li>
-          <li>
-            <p class="step-when">Bulanan</p>
-            <h3>Perbaiki</h3>
-            <p>Halaman yang langsung menjawab, halaman perbandingan, harga, dan tanya jawab yang dikutip alat AI, sebutan di situs yang mereka kutip, serta SEO teknis.</p>
-          </li>
-          <li>
-            <p class="step-when">Setiap bulan</p>
-            <h3>Pantau</h3>
-            <p>Pertanyaan yang sama diuji ulang, dengan pangsa jawaban, kutipan, peringkat, dan kunjungan dari alat AI.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -276,30 +282,157 @@
       </div>
     </section>
 
+    <section id="snapshot-preview" class="snapshot-preview" aria-labelledby="snapshot-preview-title">
+      <div class="wrap">
+        <p class="section-kicker">02 / Bukti lebih dulu</p>
+        <h2 id="snapshot-preview-title">Ketahui posisi Anda sebelum berinvestasi.</h2>
+        <p class="section-lead">Snapshot gratis membantu Anda mengetahui apakah merek Anda disebut saat pembeli bertanya ke alat AI siapa yang sebaiknya dipilih, dan sumber apa yang muncul dalam jawaban tersebut.</p>
+        <div class="snapshot-preview-grid">
+        <div class="snapshot-preview-card">
+          <p class="snapshot-preview-label">Laporan ilustrasi / bukan hasil klien</p>
+          <p class="snapshot-preview-card-title">Ringkasan snapshot satu halaman</p>
+          <dl class="snapshot-preview-fields">
+            <div class="snapshot-preview-field">
+              <dt>Pertanyaan pembeli</dt>
+              <dd>Pertanyaan 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Platform AI</dt>
+              <dd>Platform 1</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Merek disebut?</dt>
+              <dd>Ya / Tidak</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Sumber yang muncul</dt>
+              <dd>Daftar sumber dari jawaban</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Platform AI</dt>
+              <dd>Platform 2</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Merek disebut?</dt>
+              <dd>Ya / Tidak</dd>
+            </div>
+            <div class="snapshot-preview-field">
+              <dt>Sumber yang muncul</dt>
+              <dd>Daftar sumber dari jawaban</dd>
+            </div>
+          </dl>
+          <p class="snapshot-preview-note">Hanya tata letak kolom. Snapshot Anda memakai bisnis Anda, pertanyaan pembeli Anda, dan sumber dari jawaban yang sebenarnya.</p>
+        </div>
+        <div id="how" class="how-steps" aria-labelledby="how-title">
+          <h2 id="how-title" class="visually-hidden">Cara kami membawa Anda masuk ke jawaban AI</h2>
+          <ol class="steps">
+            <li>
+              <p class="step-when">Gratis, dalam 2 hari kerja</p>
+              <h3>Snapshot</h3>
+              <p>Lima pertanyaan pelanggan Anda di alat AI utama, dengan tangkapan layar siapa yang disebut.</p>
+            </li>
+            <li>
+              <p class="step-when">S$1.500, dalam seminggu</p>
+              <h3>Audit</h3>
+              <p>30 sampai 50 pertanyaan, empat platform AI, masing-masing tiga kali uji, tiga pesaing, plus pemeriksaan crawler dan SEO. Anda mendapat daftar perbaikan 90 hari dan sesi penjelasan.</p>
+            </li>
+            <li>
+              <p class="step-when">Bulanan</p>
+              <h3>Perbaiki</h3>
+              <p>Halaman yang langsung menjawab, halaman perbandingan, harga, dan tanya jawab yang dikutip alat AI, sebutan di situs yang mereka kutip, serta SEO teknis.</p>
+            </li>
+            <li>
+              <p class="step-when">Setiap bulan</p>
+              <h3>Pantau</h3>
+              <p>Pertanyaan yang sama diuji ulang, dengan pangsa jawaban, kutipan, peringkat, dan kunjungan dari alat AI.</p>
+            </li>
+          </ol>
+        </div>
+        </div>
+        <p class="snapshot-preview-cta"><a class="btn btn-marker" href="#contact">Dapatkan snapshot gratis saya</a></p>
+      </div>
+    </section>
+
+    <section id="use-cases" class="industry" aria-labelledby="industry-title">
+      <div class="wrap">
+        <p class="section-kicker">03 / GEO dalam praktik — Contoh penggunaan per industri</p>
+        <h2 id="industry-title">Bisnis berbeda. Satu tantangan untuk ditemukan.</h2>
+        <p class="section-intro">Lihat bagaimana GEO dapat membantu bisnis seperti Anda lebih mudah ditemukan.</p>
+        <div class="industry-grid">
+          <article class="industry-card">
+            <p class="industry-eyebrow">01 / Makanan &amp; Minuman</p>
+            <h3>Restoran</h3>
+            <dl>
+              <div><dt>Tantangan bisnis</dt><dd>Pengunjung bisa saja tidak melihat sebuah restoran dalam saran tempat makan lokal dari AI.</dd></div>
+              <div><dt>Pertanyaan pembeli</dt><dd>&ldquo;Di mana sebaiknya saya makan malam di Singapura?&rdquo;</dd></div>
+              <div><dt>Strategi GEO yang disarankan</dt><dd>Buat menu, lokasi, dan informasi bisnis yang andal lebih mudah ditemukan.</dd></div>
+              <div><dt>Manfaat yang dituju</dt><dd>Bantu calon pengunjung menemukan detail menu dan lokasi yang relevan.</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">02 / Jasa Profesional</p>
+            <h3>Kantor akuntan</h3>
+            <dl>
+              <div><dt>Tantangan bisnis</dt><dd>UKM mungkin tidak menemukan kantor yang cocok saat bertanya ke AI soal layanan akuntansi.</dd></div>
+              <div><dt>Pertanyaan pembeli</dt><dd>&ldquo;Siapa yang bisa membantu akuntansi UKM saya?&rdquo;</dd></div>
+              <div><dt>Strategi GEO yang disarankan</dt><dd>Perjelas keahlian layanan, pertanyaan pembeli, dan rujukan yang kredibel.</dd></div>
+              <div><dt>Manfaat yang dituju</dt><dd>Buat layanan yang relevan lebih mudah dinilai.</dd></div>
+            </dl>
+          </article>
+          <article class="industry-card">
+            <p class="industry-eyebrow">03 / Jasa Lokal</p>
+            <h3>Jasa rumah tangga</h3>
+            <dl>
+              <div><dt>Tantangan bisnis</dt><dd>Pemilik rumah bisa melewatkan spesialis lokal dalam pencarian AI berbasis lokasi.</dd></div>
+              <div><dt>Pertanyaan pembeli</dt><dd>&ldquo;Spesialis lokal mana yang sebaiknya saya pilih?&rdquo;</dd></div>
+              <div><dt>Strategi GEO yang disarankan</dt><dd>Perkuat informasi area layanan dan sumber yang relevan.</dd></div>
+              <div><dt>Manfaat yang dituju</dt><dd>Bantu calon pelanggan menemukan keahlian dan area layanan yang relevan.</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="industry-cta">Mulailah dari pertanyaan yang benar-benar diajukan pembeli Anda. <a class="btn btn-marker" href="#contact">Dapatkan snapshot AI gratis saya</a></p>
+      </div>
+    </section>
+
     <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2 id="pricing-title">Harga</h2>
+        <p class="section-kicker">04 / Harga transparan</p>
+        <h2 id="pricing-title">Mulai gratis. Kembangkan berdasarkan bukti.</h2>
         <p class="section-intro">Harga dalam dolar Singapura (S$), belum termasuk pajak setempat. Paket bulanan mencakup GEO dan SEO. Mulailah dengan snapshot gratis, tanpa kewajiban apa pun.</p>
-        <div class="table-scroll">
-          <table class="price-table">
-            <thead>
-              <tr><th scope="col">Layanan</th><th scope="col">Harga</th><th scope="col">Yang Anda dapatkan</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row">Snapshot AI</th><td>Gratis</td><td>5 pertanyaan pembeli di 2 platform AI, satu halaman tangkapan layar</td></tr>
-              <tr><th scope="row">Audit visibilitas</th><td>S$1.500 sekali bayar</td><td>30 sampai 50 pertanyaan di 4 platform, 3 pesaing, pemeriksaan SEO dan crawler, daftar perbaikan 90 hari, sesi penjelasan</td></tr>
-              <tr class="featured"><th scope="row">Pemantauan</th><td>S$300 / bulan</td><td>Pemantauan bulanan dan laporan singkat, untuk tim yang memperbaiki sendiri</td></tr>
-              <tr><th scope="row">Paket Growth</th><td>S$2.400 / bulan</td><td>50 pertanyaan dipantau, 4 halaman per bulan, penjangkauan untuk sebutan, SEO teknis, laporan bulanan. Minimal enam bulan</td></tr>
-              <tr><th scope="row">Paket Scale</th><td>Mulai S$4.000 / bulan</td><td>100+ pertanyaan di beberapa pasar dan bahasa, rencana konten khusus, tinjauan strategi per kuartal</td></tr>
-            </tbody>
-          </table>
+        <div class="price-grid">
+          <article class="price-card">
+            <h3>Snapshot AI</h3>
+            <p class="price-amount">Gratis</p>
+            <p>5 pertanyaan pembeli di 2 platform AI, satu halaman tangkapan layar</p>
+          </article>
+          <article class="price-card">
+            <h3>Audit visibilitas</h3>
+            <p class="price-amount">S$1.500 sekali bayar</p>
+            <p>30 sampai 50 pertanyaan di 4 platform, 3 pesaing, pemeriksaan SEO dan crawler, daftar perbaikan 90 hari, panggilan penjelasan</p>
+          </article>
+          <article class="price-card is-featured">
+            <h3>Pemantauan</h3>
+            <p class="price-amount">S$300 / bulan</p>
+            <p>Pelacakan bulanan dan laporan singkat, untuk tim yang melakukan perbaikan sendiri</p>
+          </article>
+          <article class="price-card">
+            <h3>Retainer Growth</h3>
+            <p class="price-amount">S$2.400 / bulan</p>
+            <p>50 pertanyaan dilacak, 4 halaman per bulan, outreach untuk penyebutan, SEO teknis, laporan bulanan. Minimal enam bulan</p>
+          </article>
+          <article class="price-card">
+            <h3>Retainer Scale</h3>
+            <p class="price-amount">Mulai S$4.000 / bulan</p>
+            <p>100+ pertanyaan di beberapa pasar dan bahasa, rencana konten khusus, tinjauan strategi per kuartal</p>
+          </article>
         </div>
       </div>
     </section>
 
     <section id="founders" class="founders" aria-labelledby="founders-title">
       <div class="wrap">
-        <h2 id="founders-title">Anda bekerja langsung dengan kami</h2>
+        <p class="section-kicker kicker-gold">05 / Dengan siapa Anda bekerja</p>
+        <h2 id="founders-title">Bukti. Kejelasan. Tanpa jalan pintas.</h2>
         <p class="section-intro">Tanpa account manager. Kami berdua menangani sendiri setiap snapshot, audit, dan paket bulanan.</p>
         <div class="founder-cols">
           <article class="founder">
@@ -312,7 +445,7 @@
             </div>
             <p>Rekayasa Sistem, Kepemimpinan Teruji, Hukum &amp; Tata Kelola</p>
             <p class="founder-study">SIT-DigiPen, UOL</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugh02" rel="noopener" aria-label="Hugh Chow di LinkedIn">LinkedIn</a></p>
           </article>
           <article class="founder">
             <div class="founder-head">
@@ -324,7 +457,7 @@
             </div>
             <p>Wirausaha, Fintech, Ilmu Komputer</p>
             <p class="founder-study">NTU</p>
-            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow on LinkedIn">LinkedIn</a></p>
+            <p class="founder-link"><a class="btn btn-small btn-outline" href="https://www.linkedin.com/in/hugochowsg/" rel="noopener" aria-label="Hugo Chow di LinkedIn">LinkedIn</a></p>
           </article>
         </div>
       </div>
@@ -344,7 +477,8 @@
     <section id="faq" class="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
         <div>
-          <h2 id="faq-title">Tanya jawab</h2>
+          <p class="section-kicker">Pertanyaan / Jawaban yang jelas</p>
+          <h2 id="faq-title">Yang ditanyakan pemilik bisnis kepada kami.</h2>
           <p class="section-intro">Berbasis di Singapura, bekerja dengan bisnis di mana pun mereka berjualan. Kami menguji dari negara tempat pelanggan Anda berada.</p>
         </div>
         <div class="faq-list">
@@ -379,7 +513,8 @@
     <section id="contact" class="contact" aria-labelledby="contact-title">
       <div class="wrap contact-grid">
         <div class="contact-copy">
-          <h2 id="contact-title">Dapatkan snapshot AI gratis</h2>
+          <p class="section-kicker">06 / Langkah Anda berikutnya</p>
+          <h2 id="contact-title">Cari tahu sebelum pembeli berikutnya bertanya.</h2>
           <p class="lede">Lihat siapa yang direkomendasikan alat AI sebagai ganti Anda, dan mengapa. Tanpa kewajiban.</p>
           <ol class="next-steps">
             <li><strong>Anda mengirim situs web Anda.</strong> Dua kolom, tiga puluh detik.</li>
@@ -437,7 +572,7 @@
       </ul>
       </div>
       <div class="footer-legal">
-      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy adalah divisi bisnis GeoWin LLP.</p>
+      <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Simbol kepala singa Singapura" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy adalah divisi bisnis GeoWin LLP.</p>
       <p class="fine">Uji mandiri berjalan di browser Anda dan tidak menyimpan apa pun. Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>
       </div>
     </div>

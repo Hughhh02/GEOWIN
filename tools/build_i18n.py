@@ -10,6 +10,9 @@ sys.path.insert(0, HERE)
 REPO = os.path.dirname(HERE)
 SITE = "https://geowin.vercel.app"
 from en import EN
+import new_tr
+for _k in new_tr.OBSOLETE:
+    EN.pop(_k, None)
 
 LANGS = ["zh_hant", "th", "id_", "vi"]
 
@@ -23,14 +26,14 @@ def sub_once(s, old, new, what):
 def build(modname):
     m = importlib.import_module(modname)
     missing = set(EN) - set(m.TR)
-    extra = set(m.TR) - set(EN)
+    extra = set(m.TR) - set(EN) - set(new_tr.OBSOLETE)
     if missing or extra:
         raise SystemExit(f"{modname}: missing {missing} extra {extra}")
     s = open(os.path.join(REPO, "index.html"), encoding="utf-8").read()
     url = f"{SITE}/{m.PATH}"
 
     # Head
-    s = sub_once(s, '<html lang="en">', f'<html lang="{m.LANG}">', "lang")
+    s = sub_once(s, '<html lang="en" class="en-home">', f'<html lang="{m.LANG}" class="en-home">', "lang")
     s = re.sub(r"<title>.*?</title>", f"<title>{m.META['title']}</title>", s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{m.META["description"]}">', s, count=1)
     s = re.sub(r'<meta property="og:title" content="[^"]*">', f'<meta property="og:title" content="{m.META["og_title"]}">', s, count=1)
@@ -45,8 +48,9 @@ def build(modname):
         raise SystemExit("FAQ JSON-LD not found")
 
     # Body text, longest snippets first so no short one cuts into a longer one
-    for k in sorted(EN, key=lambda k: -len(EN[k])):
-        s = sub_once(s, EN[k], m.TR[k], f"{modname}:{k}")
+    pairs = [(EN[k], m.TR[k], f"{modname}:{k}") for k in EN] + [(a, b, f"{modname}:new") for a, b in new_tr.pairs(modname, s)]
+    for a, b, what in sorted(pairs, key=lambda p: -len(p[0])):
+        s = sub_once(s, a, b, what)
 
     # Logo goes to this language's home
     s = sub_once(s, '<a class="logo" href="/"', f'<a class="logo" href="/{m.PATH}"', "logo")
