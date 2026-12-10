@@ -1,0 +1,29 @@
+# GEOWIN
+
+> GEOWIN is a GEO (generative engine optimization) and SEO consultancy based in Singapore that works with businesses in any market. It helps companies get named and cited in AI answers from ChatGPT, Gemini, Perplexity, Google AI Overviews, Microsoft Copilot and Claude, and keeps them ranking in classic search.
+
+## Services
+
+- Free AI snapshot: 5 buyer questions on 2 AI platforms, one page of screenshots.
+- Visibility audit (US$1,500 one-off): 30 to 50 buyer questions on 4 AI platforms, 3 runs each, 3 competitors, SEO and AI-crawler checks, a 90-day fix list and a walkthrough call.
+- Monitoring (US$300 per month): monthly tracking and a short report.
+- Growth retainer (US$2,400 per month, six-month minimum): 50 tracked questions, 4 pages a month, outreach for mentions, technical SEO, monthly report.
+- Scale retainer (from US$4,000 per month): 100+ questions across several markets and languages.
+
+## How GEOWIN works
+
+1. Free snapshot of who AI tools name for your buyers' questions.
+2. Visibility audit with a 90-day fix list.
+3. Fixes: answer-first pages, comparison and FAQ pages, mentions on sites AI tools cite, technical SEO.
+4. Monthly tracking of share of answers, citations, rankings and AI referral traffic.
+
+## Principles
+
+- No guaranteed rankings. Results are reported as ranges with run counts.
+- No fake reviews or undisclosed paid posts.
+- Clients approve everything published under their name.
+
+## Contact
+
+- Website: https://geowin.vercel.app/
+- Free snapshot request: https://geowin.vercel.app/#snapshot

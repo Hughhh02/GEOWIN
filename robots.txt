@@ -1,0 +1,21 @@
+# GEOWIN wants to be found by search engines and AI answer engines.
+User-agent: *
+Allow: /
+
+# AI search crawlers, allowed on purpose
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+Sitemap: https://geowin.vercel.app/sitemap.xml
