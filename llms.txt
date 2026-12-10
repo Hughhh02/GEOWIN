@@ -23,6 +23,11 @@
 - No fake reviews or undisclosed paid posts.
 - Clients approve everything published under their name.
 
+## Founders
+
+- Hugh Chow, Co-founder. Co-led Team OptiPrime at the Maritime RobotX Challenge 2026 (third place, technical design report) and manages navigation and controls for SIT's Airborne Aerolab. Works on sensor fusion, embedded systems and computer vision. Studying a BEng (Hons) in Mechatronic Systems (Singapore Institute of Technology and DigiPen Institute of Technology joint degree) and an LLB with the University of London.
+- Hugo Chow, Co-founder. Founder of ProcessFlowX (AI and process automation for accounting, HR and back-office work) and co-founder of AuraWash LLP. Diploma in Financial Informatics from Ngee Ann Polytechnic; studying Computer Science at Nanyang Technological University.
+
 ## Contact
 
 - Website: https://geowin.vercel.app/
