@@ -1,6 +1,6 @@
 # GeoWin Consultancy
 
-> GeoWin Consultancy is a GEO (generative engine optimization) and SEO consultancy based in Singapore that works with businesses in any market. It helps companies get named and cited in AI answers from ChatGPT, Gemini, Perplexity, Google AI Overviews, Microsoft Copilot and Claude, and keeps them ranking in classic search.
+> GeoWin Consultancy is a GEO (generative engine optimization) and SEO consultancy based in Singapore that works with businesses in any market. It helps companies get named and cited in AI answers from ChatGPT, Gemini, Perplexity, Google AI Overviews, Microsoft Copilot and Claude, and keeps them ranking in classic search. GeoWin Consultancy is a business division of GeoWin LLP.
 
 ## Services
 
