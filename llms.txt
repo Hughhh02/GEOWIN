@@ -43,4 +43,4 @@
 
 ## Languages
 
-The home page is also available in Traditional Chinese (https://geowin.vercel.app/zh-hant), Thai (https://geowin.vercel.app/th), Indonesian (https://geowin.vercel.app/id) and Vietnamese (https://geowin.vercel.app/vi). Guides are in English.
+The home page is also available in Traditional Chinese (https://geowin.vercel.app/zh), Thai (https://geowin.vercel.app/th), Indonesian (https://geowin.vercel.app/id) and Vietnamese (https://geowin.vercel.app/vi). Guides are in English.

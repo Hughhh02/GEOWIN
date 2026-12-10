@@ -1,5 +1,5 @@
 LANG = "zh-Hant"
-PATH = "zh-hant"
+PATH = "zh"
 CODE = "繁中"
 NAME = "繁體中文"
 OG_LOCALE = "zh_TW"
