@@ -168,7 +168,7 @@ TR = {
  "fl1": '<li><a href="/geo-guide" hreflang="en">GEO là gì? (tiếng Anh)</a></li>',
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO và SEO (tiếng Anh)</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">Đơn vị GEO tại Singapore (tiếng Anh)</a></li>',
- "fine1": '<p class="fine">GeoWin Consultancy là bộ phận kinh doanh của GeoWin LLP.</p>',
+ "fine1": '<p class="fine">© 2026 GeoWin LLP.<br>GeoWin Consultancy là bộ phận kinh doanh của GeoWin LLP.</p>',
  "fine2": '<p class="fine">Bài tự kiểm tra chạy trong trình duyệt của bạn và không lưu gì. Yêu cầu ảnh chụp được gửi tới hộp thư của chúng tôi qua dịch vụ email FormSubmit. Chúng tôi chỉ dùng thông tin bạn gửi để chuẩn bị ảnh chụp và phản hồi bạn.</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">Nhận ảnh chụp AI miễn phí</a>',
 }
