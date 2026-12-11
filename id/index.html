@@ -106,6 +106,7 @@
       </div>
       <nav id="main-nav" aria-label="Menu utama">
         <ul class="nav">
+          <li><a href="#test">Uji sendiri</a></li>
           <li><a href="/geo-guide" hreflang="en">Panduan GEO</a></li>
           <li><a href="#how">Cara kerja</a></li>
           <li><a href="#pricing">Harga</a></li>
@@ -180,6 +181,55 @@
       </div>
     </section>
 
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">Uji visibilitas AI Anda dalam dua menit</h2>
+          <p>Ketik apa yang Anda jual dan di mana. Kami akan menulis pertanyaan yang diajukan pembeli Anda, dengan tautan sekali klik untuk menanyakannya sendiri ke ChatGPT, Perplexity, dan Google AI Mode.</p>
+          <p class="tester-note">Hanya dua menit. Tanpa daftar, tidak ada data yang disimpan.</p>
+        </div>
+        <div class="tester" aria-live="polite">
+          <form class="tester-form" id="tester-form" novalidate>
+            <div class="field">
+              <label for="t-service">Apa yang Anda jual?</label>
+              <input id="t-service" name="service" type="text" placeholder="mis. jasa pembukuan, desain interior, dukungan IT" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-location">Di mana pelanggan Anda?</label>
+              <input id="t-location" name="location" type="text" placeholder="mis. Jakarta, Surabaya, Singapura" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-name">Nama bisnis Anda <span class="optional">(opsional)</span></label>
+              <input id="t-name" name="business" type="text" placeholder="Agar Anda tahu nama mana yang dicari" autocomplete="organization">
+            </div>
+            <button class="btn btn-marker btn-wide" type="submit">Tampilkan pertanyaannya</button>
+            <p class="tester-error" id="tester-error" role="alert"></p>
+          </form>
+
+          <div class="tester-results" id="tester-results" hidden>
+            <div class="results-head">
+              <p class="results-title">Tanyakan seperti pelanggan Anda bertanya</p>
+              <button class="link-btn" type="button" id="tester-reset">Ubah detail</button>
+            </div>
+            <ol class="questions" id="questions"></ol>
+            <p class="results-hint" id="results-hint"></p>
+
+            <div class="verdict">
+              <p class="verdict-q">Apakah AI menyebut nama Anda?</p>
+              <div class="verdict-options" role="group" aria-label="Apakah AI menyebut nama Anda?">
+                <button type="button" class="chip" data-verdict="first" aria-pressed="false">Ya, paling atas</button>
+                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">Ya, tapi bukan yang pertama</button>
+                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">Tidak sama sekali</button>
+              </div>
+              <div class="verdict-result" id="verdict-result" hidden>
+                <p id="verdict-text"></p>
+                <a class="btn btn-marker" href="#contact">Dapatkan snapshot gratis saya</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
@@ -523,7 +573,7 @@
       </div>
       <div class="footer-legal">
       <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Simbol kepala singa Singapura" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy adalah divisi bisnis GeoWin LLP.</p>
-      <p class="fine">Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>
+      <p class="fine">Uji mandiri berjalan di browser Anda dan tidak menyimpan apa pun. Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>
       </div>
     </div>
   </footer>

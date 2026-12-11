@@ -107,6 +107,7 @@
       </div>
       <nav id="main-nav" aria-label="เมนูหลัก">
         <ul class="nav">
+          <li><a href="#test">ทดสอบด้วยตัวเอง</a></li>
           <li><a href="/geo-guide" hreflang="en">คู่มือ GEO</a></li>
           <li><a href="#how">ขั้นตอน</a></li>
           <li><a href="#pricing">ราคา</a></li>
@@ -181,6 +182,55 @@
       </div>
     </section>
 
+    <section class="tester-section" id="test" aria-labelledby="tester-title">
+      <div class="wrap tester-grid">
+        <div class="tester-copy">
+          <h2 id="tester-title">ทดสอบการมองเห็นบน AI ใน 2 นาที</h2>
+          <p>พิมพ์ว่าคุณขายอะไรและขายที่ไหน เราจะเขียนคำถามที่ลูกค้าของคุณถาม พร้อมลิงก์คลิกเดียวให้คุณลองถาม ChatGPT, Perplexity และ Google AI Mode ด้วยตัวเอง</p>
+          <p class="tester-note">ใช้เวลาสองนาที ไม่ต้องสมัคร ไม่เก็บข้อมูลใด ๆ</p>
+        </div>
+        <div class="tester" aria-live="polite">
+          <form class="tester-form" id="tester-form" novalidate>
+            <div class="field">
+              <label for="t-service">คุณขายอะไร</label>
+              <input id="t-service" name="service" type="text" placeholder="เช่น รับทำบัญชี ออกแบบตกแต่งภายใน ไอทีซัพพอร์ต" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-location">ลูกค้าของคุณอยู่ที่ไหน</label>
+              <input id="t-location" name="location" type="text" placeholder="เช่น กรุงเทพฯ เชียงใหม่ สิงคโปร์" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label for="t-name">ชื่อธุรกิจของคุณ <span class="optional">(ไม่บังคับ)</span></label>
+              <input id="t-name" name="business" type="text" placeholder="เพื่อให้คุณรู้ว่าต้องมองหาชื่อไหน" autocomplete="organization">
+            </div>
+            <button class="btn btn-marker btn-wide" type="submit">แสดงคำถาม</button>
+            <p class="tester-error" id="tester-error" role="alert"></p>
+          </form>
+
+          <div class="tester-results" id="tester-results" hidden>
+            <div class="results-head">
+              <p class="results-title">ลองถามแบบที่ลูกค้าของคุณถาม</p>
+              <button class="link-btn" type="button" id="tester-reset">แก้ไขข้อมูล</button>
+            </div>
+            <ol class="questions" id="questions"></ol>
+            <p class="results-hint" id="results-hint"></p>
+
+            <div class="verdict">
+              <p class="verdict-q">AI พูดถึงคุณไหม</p>
+              <div class="verdict-options" role="group" aria-label="AI พูดถึงคุณไหม">
+                <button type="button" class="chip" data-verdict="first" aria-pressed="false">ใช่ เป็นชื่อแรก</button>
+                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">ใช่ แต่ไม่ใช่ชื่อแรก</button>
+                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">ไม่เลย</button>
+              </div>
+              <div class="verdict-result" id="verdict-result" hidden>
+                <p id="verdict-text"></p>
+                <a class="btn btn-marker" href="#contact">รับสแนปช็อตฟรีของฉัน</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="check" aria-labelledby="check-title">
       <div class="wrap check-grid">
@@ -524,7 +574,7 @@
       </div>
       <div class="footer-legal">
       <p class="fine"><img class="lion" src="/img/lion-head.png" alt="สัญลักษณ์หัวสิงโตของสิงคโปร์" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy เป็นหน่วยธุรกิจของ GeoWin LLP</p>
-      <p class="fine">คำขอสแนปช็อตส่งถึงกล่องจดหมายของเราผ่านบริการอีเมล FormSubmit เราใช้ข้อมูลที่คุณส่งมาเพื่อจัดทำสแนปช็อตและตอบกลับคุณเท่านั้น</p>
+      <p class="fine">แบบทดสอบทำงานในเบราว์เซอร์ของคุณและไม่เก็บข้อมูลใด ๆ คำขอสแนปช็อตส่งถึงกล่องจดหมายของเราผ่านบริการอีเมล FormSubmit เราใช้ข้อมูลที่คุณส่งมาเพื่อจัดทำสแนปช็อตและตอบกลับคุณเท่านั้น</p>
       </div>
     </div>
   </footer>

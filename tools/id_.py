@@ -169,6 +169,6 @@ TR = {
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO vs SEO (Inggris)</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">Agensi GEO di Singapura (Inggris)</a></li>',
  "fine1": '<p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy adalah divisi bisnis GeoWin LLP.</p>',
- "fine2": '<p class="fine">Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>',
+ "fine2": '<p class="fine">Uji mandiri berjalan di browser Anda dan tidak menyimpan apa pun. Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">Dapatkan snapshot AI gratis</a>',
 }

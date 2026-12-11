@@ -38,6 +38,7 @@
 
 - Website: https://geowin.vercel.app/
 - Email: geowinsg@gmail.com
+- Free AI self-test: https://geowin.vercel.app/#test
 - Free snapshot request: https://geowin.vercel.app/#contact
 
 ## Languages
