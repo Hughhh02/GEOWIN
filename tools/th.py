@@ -169,6 +169,6 @@ TR = {
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO กับ SEO (อังกฤษ)</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">เอเจนซี GEO ในสิงคโปร์ (อังกฤษ)</a></li>',
  "fine1": '<p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy เป็นหน่วยธุรกิจของ GeoWin LLP</p>',
- "fine2": '<p class="fine">คำขอสแนปช็อตส่งถึงกล่องจดหมายของเราผ่านบริการอีเมล FormSubmit เราใช้ข้อมูลที่คุณส่งมาเพื่อจัดทำสแนปช็อตและตอบกลับคุณเท่านั้น</p>',
+ "fine2": '<p class="fine">แบบทดสอบทำงานในเบราว์เซอร์ของคุณและไม่เก็บข้อมูลใด ๆ คำขอสแนปช็อตส่งถึงกล่องจดหมายของเราผ่านบริการอีเมล FormSubmit เราใช้ข้อมูลที่คุณส่งมาเพื่อจัดทำสแนปช็อตและตอบกลับคุณเท่านั้น</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">รับสแนปช็อต AI ฟรี</a>',
 }
