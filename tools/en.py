@@ -2,7 +2,7 @@
 EN = {
  "skip": '<a class="skip" href="#main">Skip to content</a>',
  "navlabel": 'aria-label="Main"',
- "nav_test": '<li><a href="#test">Test yourself</a></li>',
+ "nav_test": '<li><a href="#test">Free AI snapshot</a></li>',
  "nav_guide": '<li><a href="/geo-guide">GEO guide</a></li>',
  "nav_how": '<li><a href="#how">How it works</a></li>',
  "nav_pricing": '<li><a href="#pricing">Pricing</a></li>',
@@ -121,6 +121,6 @@ EN = {
  "fl2": '<li><a href="/geo-vs-seo">GEO vs SEO</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore">GEO agency in Singapore</a></li>',
  "fine1": '<p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy is a business division of GeoWin LLP.</p>',
- "fine2": '<p class="fine">The self-test runs in your browser and stores nothing. Snapshot requests reach our inbox through the FormSubmit email service. We use the details you send only to prepare your snapshot and reply to you.</p>',
+ "fine2": '<p class="fine">Snapshot requests reach our inbox through the FormSubmit email service. We use the details you send only to prepare your snapshot and reply to you.</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">Get a free AI snapshot</a>',
 }

@@ -6,33 +6,13 @@ OG_LOCALE = "zh_TW"
 FONT = "https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700;800&display=swap"
 META = {
  "title": "GeoWin Consultancy｜客戶問 AI 該找誰時，會提到你嗎？",
- "description": "兩分鐘測出 ChatGPT、Perplexity 與 Google AI 會不會推薦你的公司。GeoWin Consultancy 提供 GEO 與 SEO 服務，讓 AI 工具和搜尋引擎主動推薦你。免費 AI 能見度快照。",
+ "description": "GeoWin Consultancy 提供 GEO 與 SEO 服務，讓 AI 工具和搜尋引擎主動推薦你。免費 AI 能見度快照：兩個 AI 平台上的五個客戶問題，兩個工作天內附截圖摘要的一頁報告。",
  "og_title": "GeoWin Consultancy｜AI 的答案裡有你嗎？",
- "og_description": "自己測一次：取得客戶真正會問的問題，一鍵送到 ChatGPT、Perplexity 和 Google AI 模式。",
+ "og_description": "把你的網站寄給我們，取得免費 AI 能見度快照：兩個 AI 平台上的五個客戶問題，附截圖與來源，兩個工作天內完成。",
  "lang_aria": "語言：繁體中文",
 }
 REPLY_NOTE = "我們可以用中文或英文回覆。"
 T = r"""{
-  askChatGPT: "問 ChatGPT",
-  askPerplexity: "問 Perplexity",
-  askGoogle: "問 Google AI 模式",
-  questions: (s, l) => [
-    "在" + l + "，哪一家" + s + "最好？",
-    "你會推薦" + l + "哪些適合小型企業的" + s + "公司？",
-    "在" + l + "，" + s + "大概要多少錢？",
-    l + "最值得信賴的" + s + "業者有哪些？為什麼？",
-    "我在" + l + "需要" + s + "，應該把哪幾家列入考慮？"
-  ],
-  copy: "複製",
-  copied: "已複製",
-  testerError: "請填寫你提供的服務，以及客戶所在的地區。",
-  hintWithName: ["在每個答案裡找找「", "」，並留意排在你前面的是誰。每個連結都會在新分頁開啟。"],
-  hintNoName: "在每個答案裡找找你的公司，並留意排在你前面的是誰。每個連結都會在新分頁開啟。",
-  verdict: {
-    first: "很好的開始。接下來要看的是：每次、每個平台、每一個客戶會問的問題，你是否都排在第一。AI 的答案每次都可能不同，我們的快照會告訴你，你的位置到底有多穩定。",
-    listed: "你在名單上，但第一通電話打給了別人。我們的免費快照會告訴你誰排在你前面，以及 AI 信任的是哪些來源，而不是你的。",
-    missing: "這正是我們要補上的缺口。問 AI 的客戶正被導向你的競爭對手。我們的免費快照會告訴你被推薦的是誰，以及應該先修正什麼。"
-  },
   scoreLow: "AI 工具能參考的資訊很少。好消息是，這些都是最快能修正的項目。",
   scoreLowCta: "取得免費快照",
   scoreMid: "客戶找得到你，但你可能不是第一個被推薦的。沒有勾選的項目，通常就是競爭對手排在你前面的原因。",
@@ -50,7 +30,7 @@ T = r"""{
 TR = {
  "skip": '<a class="skip" href="#main">跳到主要內容</a>',
  "navlabel": 'aria-label="主選單"',
- "nav_test": '<li><a href="#test">自我測試</a></li>',
+ "nav_test": '<li><a href="#test">免費 AI 快照</a></li>',
  "nav_guide": '<li><a href="/geo-guide" hreflang="en">GEO 指南</a></li>',
  "nav_how": '<li><a href="#how">服務流程</a></li>',
  "nav_pricing": '<li><a href="#pricing">價格</a></li>',
@@ -169,6 +149,6 @@ TR = {
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO 與 SEO 的差別（英文）</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">新加坡 GEO 顧問（英文）</a></li>',
  "fine1": '<p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy 為 GeoWin LLP 旗下的業務部門。</p>',
- "fine2": '<p class="fine">自我測試只在你的瀏覽器中執行，不會儲存任何資料。快照申請透過 FormSubmit 電子郵件服務送達我們的信箱。你提供的資料只會用於製作快照和回覆你。</p>',
+ "fine2": '<p class="fine">快照申請透過 FormSubmit 電子郵件服務送達我們的信箱。你提供的資料只會用於製作快照和回覆你。</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">取得免費 AI 快照</a>',
 }

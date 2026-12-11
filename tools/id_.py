@@ -6,33 +6,13 @@ OG_LOCALE = "id_ID"
 FONT = None
 META = {
  "title": "GeoWin Consultancy | Saat pelanggan bertanya ke AI, apakah nama Anda disebut?",
- "description": "Cek dalam dua menit apakah ChatGPT, Perplexity, dan AI Google merekomendasikan bisnis Anda. GeoWin Consultancy mengerjakan GEO dan SEO agar alat AI dan mesin pencari merekomendasikan Anda. Snapshot visibilitas AI gratis.",
+ "description": "GeoWin Consultancy mengerjakan GEO dan SEO agar alat AI dan mesin pencari merekomendasikan Anda. Snapshot visibilitas AI gratis: lima pertanyaan pembeli di dua platform AI, dengan ringkasan tangkapan layar satu halaman dalam dua hari kerja.",
  "og_title": "GeoWin Consultancy | Apakah bisnis Anda ada di jawaban AI?",
- "og_description": "Uji sendiri: dapatkan pertanyaan yang benar-benar diajukan pelanggan Anda, dengan tautan sekali klik ke ChatGPT, Perplexity, dan Google AI Mode.",
+ "og_description": "Kirimkan situs web Anda untuk mendapatkan snapshot visibilitas AI gratis: lima pertanyaan pembeli di dua platform AI, dengan tangkapan layar dan sumber, dalam dua hari kerja.",
  "lang_aria": "Bahasa: Indonesia",
 }
 REPLY_NOTE = "Kami bisa membalas dalam bahasa Inggris atau Mandarin."
 T = r"""{
-  askChatGPT: "Tanya ChatGPT",
-  askPerplexity: "Tanya Perplexity",
-  askGoogle: "Tanya Google AI Mode",
-  questions: (s, l) => [
-    "Siapa penyedia " + s + " terbaik di " + l + "?",
-    "Perusahaan " + s + " mana di " + l + " yang Anda rekomendasikan untuk usaha kecil?",
-    "Berapa biaya " + s + " di " + l + "?",
-    "Siapa penyedia " + s + " paling tepercaya di " + l + ", dan mengapa?",
-    "Saya butuh " + s + " di " + l + ". Siapa saja yang sebaiknya saya pertimbangkan?"
-  ],
-  copy: "Salin",
-  copied: "Tersalin",
-  testerError: "Isi apa yang Anda jual dan di mana pelanggan Anda berada.",
-  hintWithName: ["Cari ", " di setiap jawaban, dan perhatikan siapa yang disebut sebelum Anda. Setiap tautan terbuka di tab baru."],
-  hintNoName: "Cari bisnis Anda di setiap jawaban, dan perhatikan siapa yang disebut sebelum Anda. Setiap tautan terbuka di tab baru.",
-  verdict: {
-    first: "Awal yang bagus. Pertanyaan berikutnya: apakah Anda selalu disebut pertama, di setiap platform dan untuk setiap pertanyaan pelanggan? Jawaban AI berubah dari satu percobaan ke percobaan berikutnya. Snapshot kami menunjukkan seberapa konsisten posisi Anda.",
-    listed: "Anda masuk daftar, tetapi orang lain yang dihubungi lebih dulu. Snapshot gratis kami menunjukkan siapa yang ada di depan Anda dan sumber mana yang dipercaya AI, bukan sumber Anda.",
-    missing: "Inilah celah yang kami tutup. Pelanggan yang bertanya ke AI sedang diarahkan ke pesaing Anda. Snapshot gratis kami menunjukkan siapa yang disebut sebagai ganti Anda, dan apa yang perlu diperbaiki lebih dulu."
-  },
   scoreLow: "Alat AI hampir tidak punya informasi tentang Anda. Kabar baiknya, hal-hal ini termasuk yang paling cepat diperbaiki.",
   scoreLowCta: "Dapatkan snapshot gratis",
   scoreMid: "Anda bisa ditemukan, tetapi mungkin bukan yang pertama. Poin yang belum dicentang biasanya alasan pesaing disebut lebih dulu.",
@@ -50,7 +30,7 @@ T = r"""{
 TR = {
  "skip": '<a class="skip" href="#main">Langsung ke konten</a>',
  "navlabel": 'aria-label="Menu utama"',
- "nav_test": '<li><a href="#test">Uji sendiri</a></li>',
+ "nav_test": '<li><a href="#test">Snapshot AI gratis</a></li>',
  "nav_guide": '<li><a href="/geo-guide" hreflang="en">Panduan GEO</a></li>',
  "nav_how": '<li><a href="#how">Cara kerja</a></li>',
  "nav_pricing": '<li><a href="#pricing">Harga</a></li>',
@@ -169,6 +149,6 @@ TR = {
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO vs SEO (Inggris)</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">Agensi GEO di Singapura (Inggris)</a></li>',
  "fine1": '<p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy adalah divisi bisnis GeoWin LLP.</p>',
- "fine2": '<p class="fine">Uji mandiri berjalan di browser Anda dan tidak menyimpan apa pun. Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>',
+ "fine2": '<p class="fine">Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">Dapatkan snapshot AI gratis</a>',
 }

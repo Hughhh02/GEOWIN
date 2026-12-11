@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoWin Consultancy｜客戶問 AI 該找誰時，會提到你嗎？</title>
-  <meta name="description" content="兩分鐘測出 ChatGPT、Perplexity 與 Google AI 會不會推薦你的公司。GeoWin Consultancy 提供 GEO 與 SEO 服務，讓 AI 工具和搜尋引擎主動推薦你。免費 AI 能見度快照。">
+  <meta name="description" content="GeoWin Consultancy 提供 GEO 與 SEO 服務，讓 AI 工具和搜尋引擎主動推薦你。免費 AI 能見度快照：兩個 AI 平台上的五個客戶問題，兩個工作天內附截圖摘要的一頁報告。">
   <meta name="google-site-verification" content="1ODGFG09dS43JZF868_a1KJHNHxjozU5-fbf0Z6PdOA">
   <link rel="canonical" href="https://geowin.vercel.app/zh">
   <link rel="alternate" hreflang="en" href="https://geowin.vercel.app/">
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GeoWin Consultancy｜AI 的答案裡有你嗎？">
-  <meta property="og:description" content="自己測一次：取得客戶真正會問的問題，一鍵送到 ChatGPT、Perplexity 和 Google AI 模式。">
+  <meta property="og:description" content="把你的網站寄給我們，取得免費 AI 能見度快照：兩個 AI 平台上的五個客戶問題，附截圖與來源，兩個工作天內完成。">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:url" content="https://geowin.vercel.app/zh">
   <meta property="og:image" content="https://geowin.vercel.app/og-image.png">
@@ -107,7 +107,7 @@
       </div>
       <nav id="main-nav" aria-label="主選單">
         <ul class="nav">
-          <li><a href="#test">自我測試</a></li>
+          <li><a href="#test">免費 AI 快照</a></li>
           <li><a href="/geo-guide" hreflang="en">GEO 指南</a></li>
           <li><a href="#how">服務流程</a></li>
           <li><a href="#pricing">價格</a></li>
@@ -182,52 +182,47 @@
       </div>
     </section>
 
-    <section class="tester-section" id="test" aria-labelledby="tester-title">
-      <div class="wrap tester-grid">
-        <div class="tester-copy">
-          <h2 id="tester-title">兩分鐘測試你的 AI 曝光</h2>
-          <p>輸入你賣什麼、在哪裡賣。我們會寫出客戶會問的問題，並附上一鍵連結，讓你自己拿去問 ChatGPT、Perplexity 和 Google AI 模式。</p>
-          <p class="tester-note">只需兩分鐘。免註冊，不儲存任何資料。</p>
+    <section class="managed-snapshot" id="test" aria-labelledby="managed-snapshot-title">
+      <div class="wrap managed-snapshot-card">
+        <div class="managed-snapshot-copy">
+          <p class="managed-snapshot-eyebrow">免費 AI 能見度快照</p>
+          <h2 id="managed-snapshot-title">競爭對手被推薦，而不是你嗎？</h2>
+          <p class="managed-snapshot-lead">把你的網站寄給我們。我們會檢查當買家問 AI 該找誰時，你的企業如何出現 &mdash; 並向你展示證據。</p>
+          <p class="managed-snapshot-cta"><a class="btn btn-marker managed-snapshot-btn" href="#contact">取得我的免費 AI 快照</a></p>
+          <p class="managed-snapshot-note">免費 &bull; 沒有任何義務 &bull; 兩個工作天內</p>
         </div>
-        <div class="tester" aria-live="polite">
-          <form class="tester-form" id="tester-form" novalidate>
-            <div class="field">
-              <label for="t-service">你提供什麼服務或產品？</label>
-              <input id="t-service" name="service" type="text" placeholder="例如：會計記帳、室內設計、IT 支援" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-location">你的客戶在哪裡？</label>
-              <input id="t-location" name="location" type="text" placeholder="例如：台北、香港、新加坡" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-name">公司名稱 <span class="optional">（選填）</span></label>
-              <input id="t-name" name="business" type="text" placeholder="方便你在答案裡找到自己" autocomplete="organization">
-            </div>
-            <button class="btn btn-marker btn-wide" type="submit">列出問題</button>
-            <p class="tester-error" id="tester-error" role="alert"></p>
-          </form>
-
-          <div class="tester-results" id="tester-results" hidden>
-            <div class="results-head">
-              <p class="results-title">用客戶的口吻問問看</p>
-              <button class="link-btn" type="button" id="tester-reset">修改資料</button>
-            </div>
-            <ol class="questions" id="questions"></ol>
-            <p class="results-hint" id="results-hint"></p>
-
-            <div class="verdict">
-              <p class="verdict-q">AI 有提到你嗎？</p>
-              <div class="verdict-options" role="group" aria-label="AI 有提到你嗎？">
-                <button type="button" class="chip" data-verdict="first" aria-pressed="false">有，而且排第一</button>
-                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">有，但不是第一</button>
-                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">完全沒有</button>
-              </div>
-              <div class="verdict-result" id="verdict-result" hidden>
-                <p id="verdict-text"></p>
-                <a class="btn btn-marker" href="#contact">取得我的免費快照</a>
-              </div>
-            </div>
+        <div class="snapshot-explorer" data-snapshot-explorer>
+          <p class="snapshot-explorer-label">我們為你檢查的內容</p>
+          <div class="snapshot-explorer-tabs" role="tablist" aria-label="快照階段">
+            <button type="button" role="tab" id="snapshot-tab-discover" aria-selected="true" aria-controls="snapshot-panel-discover">01 探索</button>
+            <button type="button" role="tab" id="snapshot-tab-analyse" aria-selected="false" tabindex="-1" aria-controls="snapshot-panel-analyse">02 分析</button>
+            <button type="button" role="tab" id="snapshot-tab-report" aria-selected="false" tabindex="-1" aria-controls="snapshot-panel-report">03 報告</button>
           </div>
+          <div role="tabpanel" id="snapshot-panel-discover" aria-labelledby="snapshot-tab-discover" tabindex="0">
+            <h3>你的客戶正在問什麼？</h3>
+            <div class="snapshot-stage-preview">
+              <p class="snapshot-stage-eyebrow">客戶問題範例</p>
+              <p class="snapshot-stage-text">哪家新加坡會計師事務所可以協助中小企業處理 GST？</p>
+            </div>
+            <p class="snapshot-stage-support">我們會挑選五個與你的企業相關的問題。</p>
+          </div>
+          <div role="tabpanel" id="snapshot-panel-analyse" aria-labelledby="snapshot-tab-analyse" tabindex="0">
+            <h3>AI 實際上說了什麼？</h3>
+            <div class="snapshot-stage-preview">
+              <p class="snapshot-stage-eyebrow">我們收集的證據</p>
+              <p class="snapshot-stage-text">品牌提及 &middot; 被提名的競爭對手 &middot; 引用的來源</p>
+            </div>
+            <p class="snapshot-stage-support">我們會檢查兩個 AI 平台，並記錄實際的回答。</p>
+          </div>
+          <div role="tabpanel" id="snapshot-panel-report" aria-labelledby="snapshot-tab-report" tabindex="0">
+            <h3>你的快照會顯示什麼？</h3>
+            <div class="snapshot-stage-preview">
+              <p class="snapshot-stage-eyebrow">你的交付成果</p>
+              <p class="snapshot-stage-text">一頁摘要 &middot; 截圖 &middot; 實用的下一步</p>
+            </div>
+            <p class="snapshot-stage-support">可選的 15 分鐘說明。不保證排名。</p>
+          </div>
+          <p class="snapshot-explorer-note">示意流程預覽 &mdash; 並非即時測試或客戶結果。</p>
         </div>
       </div>
     </section>
@@ -574,7 +569,7 @@
       </div>
       <div class="footer-legal">
       <p class="fine"><img class="lion" src="/img/lion-head.png" alt="新加坡獅頭標誌" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy 為 GeoWin LLP 旗下的業務部門。</p>
-      <p class="fine">自我測試只在你的瀏覽器中執行，不會儲存任何資料。快照申請透過 FormSubmit 電子郵件服務送達我們的信箱。你提供的資料只會用於製作快照和回覆你。</p>
+      <p class="fine">快照申請透過 FormSubmit 電子郵件服務送達我們的信箱。你提供的資料只會用於製作快照和回覆你。</p>
       </div>
     </div>
   </footer>
@@ -584,26 +579,6 @@
   </div>
 
   <script>window.GEOWIN_T = {
-  askChatGPT: "問 ChatGPT",
-  askPerplexity: "問 Perplexity",
-  askGoogle: "問 Google AI 模式",
-  questions: (s, l) => [
-    "在" + l + "，哪一家" + s + "最好？",
-    "你會推薦" + l + "哪些適合小型企業的" + s + "公司？",
-    "在" + l + "，" + s + "大概要多少錢？",
-    l + "最值得信賴的" + s + "業者有哪些？為什麼？",
-    "我在" + l + "需要" + s + "，應該把哪幾家列入考慮？"
-  ],
-  copy: "複製",
-  copied: "已複製",
-  testerError: "請填寫你提供的服務，以及客戶所在的地區。",
-  hintWithName: ["在每個答案裡找找「", "」，並留意排在你前面的是誰。每個連結都會在新分頁開啟。"],
-  hintNoName: "在每個答案裡找找你的公司，並留意排在你前面的是誰。每個連結都會在新分頁開啟。",
-  verdict: {
-    first: "很好的開始。接下來要看的是：每次、每個平台、每一個客戶會問的問題，你是否都排在第一。AI 的答案每次都可能不同，我們的快照會告訴你，你的位置到底有多穩定。",
-    listed: "你在名單上，但第一通電話打給了別人。我們的免費快照會告訴你誰排在你前面，以及 AI 信任的是哪些來源，而不是你的。",
-    missing: "這正是我們要補上的缺口。問 AI 的客戶正被導向你的競爭對手。我們的免費快照會告訴你被推薦的是誰，以及應該先修正什麼。"
-  },
   scoreLow: "AI 工具能參考的資訊很少。好消息是，這些都是最快能修正的項目。",
   scoreLowCta: "取得免費快照",
   scoreMid: "客戶找得到你，但你可能不是第一個被推薦的。沒有勾選的項目，通常就是競爭對手排在你前面的原因。",
