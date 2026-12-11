@@ -6,33 +6,13 @@ OG_LOCALE = "vi_VN"
 FONT = None
 META = {
  "title": "GeoWin Consultancy | Khi khách hỏi AI nên thuê ai, AI có nhắc đến bạn?",
- "description": "Kiểm tra trong hai phút xem ChatGPT, Perplexity và AI của Google có giới thiệu doanh nghiệp của bạn không. GeoWin Consultancy làm GEO và SEO để công cụ AI và công cụ tìm kiếm giới thiệu bạn. Ảnh chụp mức độ hiển thị trên AI miễn phí.",
+ "description": "GeoWin Consultancy làm GEO và SEO để công cụ AI và công cụ tìm kiếm giới thiệu bạn. Ảnh chụp mức độ hiển thị trên AI miễn phí: năm câu hỏi của khách hàng trên hai nền tảng AI, với bản tóm tắt ảnh chụp màn hình một trang trong vòng hai ngày làm việc.",
  "og_title": "GeoWin Consultancy | Câu trả lời của AI có tên bạn không?",
- "og_description": "Tự kiểm tra: nhận những câu hỏi khách hàng thật sự đặt ra, kèm liên kết một chạm tới ChatGPT, Perplexity và Google AI Mode.",
+ "og_description": "Gửi website của bạn để nhận ảnh chụp mức độ hiển thị trên AI miễn phí: năm câu hỏi của khách hàng trên hai nền tảng AI, kèm ảnh chụp màn hình và nguồn, trong vòng hai ngày làm việc.",
  "lang_aria": "Ngôn ngữ: Tiếng Việt",
 }
 REPLY_NOTE = "Chúng tôi có thể phản hồi bằng tiếng Anh hoặc tiếng Trung."
 T = r"""{
-  askChatGPT: "Hỏi ChatGPT",
-  askPerplexity: "Hỏi Perplexity",
-  askGoogle: "Hỏi Google AI Mode",
-  questions: (s, l) => [
-    "Đơn vị " + s + " nào tốt nhất ở " + l + "?",
-    "Bạn gợi ý những công ty " + s + " nào ở " + l + " phù hợp với doanh nghiệp nhỏ?",
-    "Chi phí " + s + " ở " + l + " khoảng bao nhiêu?",
-    "Những đơn vị " + s + " uy tín nhất ở " + l + " là ai, và vì sao?",
-    "Tôi cần " + s + " ở " + l + ". Nên cân nhắc những đơn vị nào?"
-  ],
-  copy: "Sao chép",
-  copied: "Đã sao chép",
-  testerError: "Hãy điền bạn bán gì và khách hàng của bạn ở đâu.",
-  hintWithName: ["Tìm ", " trong từng câu trả lời, và để ý ai được nhắc trước bạn. Mỗi liên kết mở trong thẻ mới."],
-  hintNoName: "Tìm doanh nghiệp của bạn trong từng câu trả lời, và để ý ai được nhắc trước bạn. Mỗi liên kết mở trong thẻ mới.",
-  verdict: {
-    first: "Khởi đầu tốt. Câu hỏi tiếp theo là bạn có luôn được nhắc đầu tiên không, trên mọi nền tảng và với mọi câu hỏi khách hàng đặt ra. Câu trả lời của AI thay đổi qua mỗi lần hỏi. Ảnh chụp của chúng tôi cho thấy vị trí của bạn ổn định đến đâu.",
-    listed: "Bạn có trong danh sách, nhưng người khác được gọi trước. Ảnh chụp miễn phí của chúng tôi cho thấy ai đứng trước bạn và AI đang tin những nguồn nào thay vì nguồn của bạn.",
-    missing: "Đó chính là khoảng trống chúng tôi lấp đầy. Khách hàng hỏi AI đang được dẫn tới đối thủ của bạn. Ảnh chụp miễn phí của chúng tôi cho thấy ai được nhắc thay bạn, và nên sửa gì trước."
-  },
   scoreLow: "Công cụ AI gần như không có thông tin về bạn. Tin tốt là đây là những điểm sửa nhanh nhất.",
   scoreLowCta: "Nhận ảnh chụp miễn phí",
   scoreMid: "Khách hàng tìm thấy bạn, nhưng có lẽ bạn chưa đứng đầu. Những mục chưa đánh dấu thường là lý do đối thủ được nhắc trước bạn.",
@@ -50,7 +30,7 @@ T = r"""{
 TR = {
  "skip": '<a class="skip" href="#main">Chuyển đến nội dung</a>',
  "navlabel": 'aria-label="Menu chính"',
- "nav_test": '<li><a href="#test">Tự kiểm tra</a></li>',
+ "nav_test": '<li><a href="#test">Ảnh chụp AI miễn phí</a></li>',
  "nav_guide": '<li><a href="/geo-guide" hreflang="en">Hướng dẫn GEO</a></li>',
  "nav_how": '<li><a href="#how">Quy trình</a></li>',
  "nav_pricing": '<li><a href="#pricing">Bảng giá</a></li>',
@@ -169,6 +149,6 @@ TR = {
  "fl2": '<li><a href="/geo-vs-seo" hreflang="en">GEO và SEO (tiếng Anh)</a></li>',
  "fl3": '<li><a href="/geo-agency-singapore" hreflang="en">Đơn vị GEO tại Singapore (tiếng Anh)</a></li>',
  "fine1": '<p class="fine"><img class="lion" src="/img/lion-head.png" alt="Singapore lion head symbol" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy là bộ phận kinh doanh của GeoWin LLP.</p>',
- "fine2": '<p class="fine">Bài tự kiểm tra chạy trong trình duyệt của bạn và không lưu gì. Yêu cầu ảnh chụp được gửi tới hộp thư của chúng tôi qua dịch vụ email FormSubmit. Chúng tôi chỉ dùng thông tin bạn gửi để chuẩn bị ảnh chụp và phản hồi bạn.</p>',
+ "fine2": '<p class="fine">Yêu cầu ảnh chụp được gửi tới hộp thư của chúng tôi qua dịch vụ email FormSubmit. Chúng tôi chỉ dùng thông tin bạn gửi để chuẩn bị ảnh chụp và phản hồi bạn.</p>',
  "sticky": '<a class="btn btn-marker btn-wide" href="#contact">Nhận ảnh chụp AI miễn phí</a>',
 }

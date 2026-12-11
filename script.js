@@ -6,26 +6,6 @@ const REQUEST_TIMEOUT_MS = 15000;
 
 // On-page text. Language pages override these through window.GEOWIN_T (see /th/, /vi/ etc.).
 const T = Object.assign({
-  askChatGPT: "Ask ChatGPT",
-  askPerplexity: "Ask Perplexity",
-  askGoogle: "Ask Google AI Mode",
-  questions: (s, l) => [
-    "Who offers the best " + s + " in " + l + "?",
-    "Which " + s + " companies in " + l + " would you recommend for a small business?",
-    "How much does " + s + " cost in " + l + "?",
-    "Who are the most trusted " + s + " providers in " + l + ", and why?",
-    "I need " + s + " in " + l + ". Who should I shortlist?"
-  ],
-  copy: "Copy",
-  copied: "Copied",
-  testerError: "Fill in what you sell and where your customers are.",
-  hintWithName: ["Look for ", " in each answer, and note who's named before you. Each link opens in a new tab."],
-  hintNoName: "Look for your business in each answer, and note who's named before you. Each link opens in a new tab.",
-  verdict: {
-    first: "Good start. The next question is whether you're named first every time, on every platform and for every question your buyers ask. Answers change from one run to the next. Our snapshot shows how consistent your position really is.",
-    listed: "You're on the list, but someone else is getting the first call. Our free snapshot shows who's ahead of you and which sources the AI is trusting instead of yours.",
-    missing: "That's the gap we close. Buyers who ask AI are being sent to your competitors. Our free snapshot shows who gets named instead of you, and what to fix first."
-  },
   scoreLow: "AI tools have very little to go on. The upside: these are some of the fastest things to fix.",
   scoreLowCta: "Get a free snapshot",
   scoreMid: "You're findable, but probably not first. The gaps you left unticked are usually why a competitor gets named ahead of you.",
@@ -45,7 +25,6 @@ const T = Object.assign({
 }, window.GEOWIN_T || {});
 
 // Lead emails to us stay in English whatever the page language.
-const VERDICT_EN = { first: "Yes, first", listed: "Yes, but not first", missing: "No, not at all" };
 const PAGE_LANG = document.documentElement.lang || "en";
 
 // Success, failure and uncertain copy is resolved explicitly by page
@@ -114,105 +93,45 @@ const uiCopy = resolveUiCopy();
 
 (function () {
   const $ = (sel) => document.querySelector(sel);
-  const state = { service: "", location: "", business: "", verdict: "" };
 
   // Footer contact link follows CONTACT_EMAIL.
   const contact = $("#contact-link");
   if (contact) { contact.href = "mailto:" + CONTACT_EMAIL; contact.textContent = CONTACT_EMAIL; }
 
-  /* ---------- Self-test: write the buyer questions ---------- */
-  const testerForm = $("#tester-form");
-  const results = $("#tester-results");
-  const list = $("#questions");
-  const hint = $("#results-hint");
-  const err = $("#tester-error");
-
-  const engines = [
-    { name: T.askChatGPT, url: (q) => "https://chatgpt.com/?q=" + encodeURIComponent(q) },
-    { name: T.askPerplexity, url: (q) => "https://www.perplexity.ai/search?q=" + encodeURIComponent(q) },
-    { name: T.askGoogle, url: (q) => "https://www.google.com/search?udm=50&q=" + encodeURIComponent(q) }
-  ];
-
-  function buildQuestions(s, l) { return T.questions(s, l); }
-
-  function el(tag, attrs, text) {
-    const node = document.createElement(tag);
-    Object.keys(attrs || {}).forEach((k) => node.setAttribute(k, attrs[k]));
-    if (text) node.textContent = text;
-    return node;
-  }
-
-  if (testerForm) {
-    testerForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const s = testerForm.elements.service.value.trim();
-      const l = testerForm.elements.location.value.trim();
-      testerForm.elements.service.setAttribute("aria-invalid", s ? "false" : "true");
-      testerForm.elements.location.setAttribute("aria-invalid", l ? "false" : "true");
-      if (!s || !l) {
-        err.textContent = T.testerError;
-        (s ? testerForm.elements.location : testerForm.elements.service).focus();
-        return;
-      }
-      err.textContent = "";
-      state.service = s;
-      state.location = l;
-      state.business = testerForm.elements.business.value.trim();
-
-      list.innerHTML = "";
-      buildQuestions(s, l).forEach((q, i) => {
-        const li = el("li");
-        li.style.setProperty("--i", i);
-        li.appendChild(el("p", { class: "q-text" }, q));
-        const actions = el("div", { class: "q-actions" });
-        engines.forEach((e) => actions.appendChild(el("a", { href: e.url(q), target: "_blank", rel: "noopener" }, e.name)));
-        const copy = el("button", { type: "button" }, T.copy);
-        copy.addEventListener("click", () => {
-          if (navigator.clipboard) {
-            navigator.clipboard.writeText(q).then(() => { copy.textContent = T.copied; setTimeout(() => { copy.textContent = T.copy; }, 1500); });
-          }
+  /* ---------- Snapshot explorer: user-controlled stage tabs ----------
+     Progressive enhancement: without JS every stage panel stays readable.
+     With JS only the selected stage is shown; arrow keys move between
+     tabs (automatic activation), Home/End jump to the ends. */
+  const explorer = $("[data-snapshot-explorer]");
+  if (explorer) {
+    const tabs = Array.from(explorer.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+    if (tabs.length && panels.every(Boolean)) {
+      explorer.classList.add("is-enhanced");
+      const selectTab = (index, focus) => {
+        tabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          panels[i].hidden = !selected;
         });
-        actions.appendChild(copy);
-        li.appendChild(actions);
-        list.appendChild(li);
+        if (focus) tabs[index].focus();
+      };
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => selectTab(i, false));
+        tab.addEventListener("keydown", (event) => {
+          let next = null;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i + 1) % tabs.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i - 1 + tabs.length) % tabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = tabs.length - 1;
+          if (next !== null) { event.preventDefault(); selectTab(next, true); }
+        });
       });
-      list.classList.remove("is-new"); void list.offsetWidth; list.classList.add("is-new");
-
-      hint.innerHTML = "";
-      if (state.business) {
-        hint.append(T.hintWithName[0]);
-        hint.appendChild(el("mark", {}, state.business));
-        hint.append(T.hintWithName[1]);
-      } else {
-        hint.textContent = T.hintNoName;
-      }
-
-      testerForm.hidden = true;
-      results.hidden = false;
-      prefillContact();
-      const first = list.querySelector("a");
-      if (first) first.focus({ preventScroll: true });
-    });
-
-    $("#tester-reset").addEventListener("click", () => {
-      results.hidden = true;
-      testerForm.hidden = false;
-      testerForm.elements.service.focus();
-    });
+      const initial = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+      selectTab(initial >= 0 ? initial : 0, false);
+    }
   }
-
-  /* ---------- Verdict: did the AI name you? ---------- */
-  const verdictCopy = T.verdict;
-  document.querySelectorAll(".chip[data-verdict]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll(".chip[data-verdict]").forEach((c) => c.setAttribute("aria-pressed", "false"));
-      chip.setAttribute("aria-pressed", "true");
-      state.verdict = VERDICT_EN[chip.dataset.verdict] || chip.textContent;
-      $("#verdict-text").textContent = verdictCopy[chip.dataset.verdict];
-      $("#verdict-result").hidden = false;
-      prefillContact();
-    });
-  });
 
   /* ---------- Six quick checks ---------- */
   const checks = Array.from(document.querySelectorAll("#checks input"));
@@ -275,13 +194,6 @@ const uiCopy = resolveUiCopy();
     return /^xn--[a-z0-9-]+$/i.test(tld) || /^[a-z]{2,}$/i.test(tld);
   }
 
-  function prefillContact() {
-    if (!form) return;
-    if (state.service && !form.elements.service.value) form.elements.service.value = state.service;
-    if (state.location && !form.elements.market.value) form.elements.market.value = state.location;
-    if (state.service || state.verdict) $("#more-fields").open = true;
-  }
-
   if (form) {
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -310,8 +222,6 @@ const uiCopy = resolveUiCopy();
         "What we sell: " + (v("service") || "Not given"),
         "Main market: " + (v("market") || "Not given")
       ];
-      if (state.business) lines.push("Business name used in self-test: " + state.business);
-      if (state.verdict) lines.push("Self-test result: " + state.verdict);
       const done = checks.filter((c) => c.dataset.touched).length ? checks.filter((c) => c.checked).length + " of 6" : "";
       if (done) lines.push("Quick checks: " + done);
       if (v("notes")) lines.push("Notes: " + v("notes"));
@@ -325,7 +235,7 @@ const uiCopy = resolveUiCopy();
       // request: it asks whether the previous enquiry arrived and says not
       // to treat it as a new request unless that enquiry did not arrive.
       // The entered details are included only so the previous enquiry can
-      // be identified. Lead emails stay in English (see VERDICT_EN above).
+      // be identified. Lead emails stay in English whatever the page language.
       const followUpSubject = (PAGE_LANG !== "en" ? "[" + PAGE_LANG.toUpperCase() + "] " : "") + "Follow-up: did my previous enquiry arrive? " + v("website");
       const followUpMailtoHref = "mailto:" + CONTACT_EMAIL +
         "?subject=" + encodeURIComponent(followUpSubject) +
@@ -575,9 +485,9 @@ const uiCopy = resolveUiCopy();
 
   /* ---------- Sticky CTA on phones: after the hero, not over the form ---------- */
   const sticky = $("#sticky-cta");
-  const hero = $("#test");
+  const hero = $(".hero");
   const contactSection = $("#contact");
-  if (sticky && "IntersectionObserver" in window) {
+  if (sticky && hero && contactSection && "IntersectionObserver" in window) {
     let pastHero = false, atContact = false;
     const update = () => sticky.classList.toggle("is-visible", pastHero && !atContact);
     new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; update(); }).observe(hero);

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GeoWin Consultancy | Saat pelanggan bertanya ke AI, apakah nama Anda disebut?</title>
-  <meta name="description" content="Cek dalam dua menit apakah ChatGPT, Perplexity, dan AI Google merekomendasikan bisnis Anda. GeoWin Consultancy mengerjakan GEO dan SEO agar alat AI dan mesin pencari merekomendasikan Anda. Snapshot visibilitas AI gratis.">
+  <meta name="description" content="GeoWin Consultancy mengerjakan GEO dan SEO agar alat AI dan mesin pencari merekomendasikan Anda. Snapshot visibilitas AI gratis: lima pertanyaan pembeli di dua platform AI, dengan ringkasan tangkapan layar satu halaman dalam dua hari kerja.">
   <meta name="google-site-verification" content="1ODGFG09dS43JZF868_a1KJHNHxjozU5-fbf0Z6PdOA">
   <link rel="canonical" href="https://geowin.vercel.app/id">
   <link rel="alternate" hreflang="en" href="https://geowin.vercel.app/">
@@ -15,7 +15,7 @@
   <link rel="alternate" hreflang="x-default" href="https://geowin.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="GeoWin Consultancy | Apakah bisnis Anda ada di jawaban AI?">
-  <meta property="og:description" content="Uji sendiri: dapatkan pertanyaan yang benar-benar diajukan pelanggan Anda, dengan tautan sekali klik ke ChatGPT, Perplexity, dan Google AI Mode.">
+  <meta property="og:description" content="Kirimkan situs web Anda untuk mendapatkan snapshot visibilitas AI gratis: lima pertanyaan pembeli di dua platform AI, dengan tangkapan layar dan sumber, dalam dua hari kerja.">
   <meta property="og:locale" content="id_ID">
   <meta property="og:url" content="https://geowin.vercel.app/id">
   <meta property="og:image" content="https://geowin.vercel.app/og-image.png">
@@ -106,7 +106,7 @@
       </div>
       <nav id="main-nav" aria-label="Menu utama">
         <ul class="nav">
-          <li><a href="#test">Uji sendiri</a></li>
+          <li><a href="#test">Snapshot AI gratis</a></li>
           <li><a href="/geo-guide" hreflang="en">Panduan GEO</a></li>
           <li><a href="#how">Cara kerja</a></li>
           <li><a href="#pricing">Harga</a></li>
@@ -181,52 +181,47 @@
       </div>
     </section>
 
-    <section class="tester-section" id="test" aria-labelledby="tester-title">
-      <div class="wrap tester-grid">
-        <div class="tester-copy">
-          <h2 id="tester-title">Uji visibilitas AI Anda dalam dua menit</h2>
-          <p>Ketik apa yang Anda jual dan di mana. Kami akan menulis pertanyaan yang diajukan pembeli Anda, dengan tautan sekali klik untuk menanyakannya sendiri ke ChatGPT, Perplexity, dan Google AI Mode.</p>
-          <p class="tester-note">Hanya dua menit. Tanpa daftar, tidak ada data yang disimpan.</p>
+    <section class="managed-snapshot" id="test" aria-labelledby="managed-snapshot-title">
+      <div class="wrap managed-snapshot-card">
+        <div class="managed-snapshot-copy">
+          <p class="managed-snapshot-eyebrow">SNAPSHOT VISIBILITAS AI GRATIS</p>
+          <h2 id="managed-snapshot-title">Apakah pesaing Anda direkomendasikan sebagai gantinya?</h2>
+          <p class="managed-snapshot-lead">Kirimkan situs web Anda kepada kami. Kami akan memeriksa bagaimana bisnis Anda muncul saat pembeli bertanya kepada AI siapa yang sebaiknya dipilih &mdash; dan menunjukkan buktinya kepada Anda.</p>
+          <p class="managed-snapshot-cta"><a class="btn btn-marker managed-snapshot-btn" href="#contact">Dapatkan snapshot AI gratis saya</a></p>
+          <p class="managed-snapshot-note">Gratis &bull; Tanpa kewajiban &bull; Dalam dua hari kerja</p>
         </div>
-        <div class="tester" aria-live="polite">
-          <form class="tester-form" id="tester-form" novalidate>
-            <div class="field">
-              <label for="t-service">Apa yang Anda jual?</label>
-              <input id="t-service" name="service" type="text" placeholder="mis. jasa pembukuan, desain interior, dukungan IT" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-location">Di mana pelanggan Anda?</label>
-              <input id="t-location" name="location" type="text" placeholder="mis. Jakarta, Surabaya, Singapura" autocomplete="off" required>
-            </div>
-            <div class="field">
-              <label for="t-name">Nama bisnis Anda <span class="optional">(opsional)</span></label>
-              <input id="t-name" name="business" type="text" placeholder="Agar Anda tahu nama mana yang dicari" autocomplete="organization">
-            </div>
-            <button class="btn btn-marker btn-wide" type="submit">Tampilkan pertanyaannya</button>
-            <p class="tester-error" id="tester-error" role="alert"></p>
-          </form>
-
-          <div class="tester-results" id="tester-results" hidden>
-            <div class="results-head">
-              <p class="results-title">Tanyakan seperti pelanggan Anda bertanya</p>
-              <button class="link-btn" type="button" id="tester-reset">Ubah detail</button>
-            </div>
-            <ol class="questions" id="questions"></ol>
-            <p class="results-hint" id="results-hint"></p>
-
-            <div class="verdict">
-              <p class="verdict-q">Apakah AI menyebut nama Anda?</p>
-              <div class="verdict-options" role="group" aria-label="Apakah AI menyebut nama Anda?">
-                <button type="button" class="chip" data-verdict="first" aria-pressed="false">Ya, paling atas</button>
-                <button type="button" class="chip" data-verdict="listed" aria-pressed="false">Ya, tapi bukan yang pertama</button>
-                <button type="button" class="chip" data-verdict="missing" aria-pressed="false">Tidak sama sekali</button>
-              </div>
-              <div class="verdict-result" id="verdict-result" hidden>
-                <p id="verdict-text"></p>
-                <a class="btn btn-marker" href="#contact">Dapatkan snapshot gratis saya</a>
-              </div>
-            </div>
+        <div class="snapshot-explorer" data-snapshot-explorer>
+          <p class="snapshot-explorer-label">YANG KAMI PERIKSA UNTUK ANDA</p>
+          <div class="snapshot-explorer-tabs" role="tablist" aria-label="Tahapan snapshot">
+            <button type="button" role="tab" id="snapshot-tab-discover" aria-selected="true" aria-controls="snapshot-panel-discover">01 Temukan</button>
+            <button type="button" role="tab" id="snapshot-tab-analyse" aria-selected="false" tabindex="-1" aria-controls="snapshot-panel-analyse">02 Analisis</button>
+            <button type="button" role="tab" id="snapshot-tab-report" aria-selected="false" tabindex="-1" aria-controls="snapshot-panel-report">03 Laporan</button>
           </div>
+          <div role="tabpanel" id="snapshot-panel-discover" aria-labelledby="snapshot-tab-discover" tabindex="0">
+            <h3>Apa yang ditanyakan pembeli Anda?</h3>
+            <div class="snapshot-stage-preview">
+              <p class="snapshot-stage-eyebrow">CONTOH PERTANYAAN PEMBELI</p>
+              <p class="snapshot-stage-text">Firma akuntansi mana di Singapura yang dapat membantu UKM dengan GST?</p>
+            </div>
+            <p class="snapshot-stage-support">Kami memilih lima pertanyaan yang relevan dengan bisnis Anda.</p>
+          </div>
+          <div role="tabpanel" id="snapshot-panel-analyse" aria-labelledby="snapshot-tab-analyse" tabindex="0">
+            <h3>Apa yang sebenarnya dikatakan AI?</h3>
+            <div class="snapshot-stage-preview">
+              <p class="snapshot-stage-eyebrow">BUKTI YANG KAMI KUMPULKAN</p>
+              <p class="snapshot-stage-text">Penyebutan merek &middot; pesaing yang disebutkan &middot; sumber yang dikutip</p>
+            </div>
+            <p class="snapshot-stage-support">Kami memeriksa dua platform AI dan mencatat jawaban yang sebenarnya.</p>
+          </div>
+          <div role="tabpanel" id="snapshot-panel-report" aria-labelledby="snapshot-tab-report" tabindex="0">
+            <h3>Apa yang ditunjukkan snapshot Anda?</h3>
+            <div class="snapshot-stage-preview">
+              <p class="snapshot-stage-eyebrow">HASIL UNTUK ANDA</p>
+              <p class="snapshot-stage-text">Ringkasan satu halaman &middot; tangkapan layar &middot; langkah praktis berikutnya</p>
+            </div>
+            <p class="snapshot-stage-support">Walkthrough opsional 15 menit. Tanpa jaminan peringkat.</p>
+          </div>
+          <p class="snapshot-explorer-note">Pratinjau proses ilustratif &mdash; bukan tes langsung atau hasil klien.</p>
         </div>
       </div>
     </section>
@@ -573,7 +568,7 @@
       </div>
       <div class="footer-legal">
       <p class="fine"><img class="lion" src="/img/lion-head.png" alt="Simbol kepala singa Singapura" width="28" height="28">© 2026 GeoWin LLP.<br>GeoWin Consultancy adalah divisi bisnis GeoWin LLP.</p>
-      <p class="fine">Uji mandiri berjalan di browser Anda dan tidak menyimpan apa pun. Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>
+      <p class="fine">Permintaan snapshot sampai ke kotak masuk kami melalui layanan email FormSubmit. Kami hanya memakai data yang Anda kirim untuk menyiapkan snapshot dan membalas Anda.</p>
       </div>
     </div>
   </footer>
@@ -583,26 +578,6 @@
   </div>
 
   <script>window.GEOWIN_T = {
-  askChatGPT: "Tanya ChatGPT",
-  askPerplexity: "Tanya Perplexity",
-  askGoogle: "Tanya Google AI Mode",
-  questions: (s, l) => [
-    "Siapa penyedia " + s + " terbaik di " + l + "?",
-    "Perusahaan " + s + " mana di " + l + " yang Anda rekomendasikan untuk usaha kecil?",
-    "Berapa biaya " + s + " di " + l + "?",
-    "Siapa penyedia " + s + " paling tepercaya di " + l + ", dan mengapa?",
-    "Saya butuh " + s + " di " + l + ". Siapa saja yang sebaiknya saya pertimbangkan?"
-  ],
-  copy: "Salin",
-  copied: "Tersalin",
-  testerError: "Isi apa yang Anda jual dan di mana pelanggan Anda berada.",
-  hintWithName: ["Cari ", " di setiap jawaban, dan perhatikan siapa yang disebut sebelum Anda. Setiap tautan terbuka di tab baru."],
-  hintNoName: "Cari bisnis Anda di setiap jawaban, dan perhatikan siapa yang disebut sebelum Anda. Setiap tautan terbuka di tab baru.",
-  verdict: {
-    first: "Awal yang bagus. Pertanyaan berikutnya: apakah Anda selalu disebut pertama, di setiap platform dan untuk setiap pertanyaan pelanggan? Jawaban AI berubah dari satu percobaan ke percobaan berikutnya. Snapshot kami menunjukkan seberapa konsisten posisi Anda.",
-    listed: "Anda masuk daftar, tetapi orang lain yang dihubungi lebih dulu. Snapshot gratis kami menunjukkan siapa yang ada di depan Anda dan sumber mana yang dipercaya AI, bukan sumber Anda.",
-    missing: "Inilah celah yang kami tutup. Pelanggan yang bertanya ke AI sedang diarahkan ke pesaing Anda. Snapshot gratis kami menunjukkan siapa yang disebut sebagai ganti Anda, dan apa yang perlu diperbaiki lebih dulu."
-  },
   scoreLow: "Alat AI hampir tidak punya informasi tentang Anda. Kabar baiknya, hal-hal ini termasuk yang paling cepat diperbaiki.",
   scoreLowCta: "Dapatkan snapshot gratis",
   scoreMid: "Anda bisa ditemukan, tetapi mungkin bukan yang pertama. Poin yang belum dicentang biasanya alasan pesaing disebut lebih dulu.",
