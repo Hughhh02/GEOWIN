@@ -389,14 +389,16 @@ const uiCopy = resolveUiCopy();
     markClosed("nav");
     if (restoreFocus) menuToggle.focus();
   }
+  // Move focus to a same-page anchor target after the native scroll has
+  // landed, mirroring the main-nav behaviour below.
+  const focusAnchorTarget = (href) => {
+    if (!href || !href.startsWith("#")) return;
+    const target = document.querySelector(href);
+    if (!target) return;
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    setTimeout(() => target.focus({ preventScroll: true }), 0);
+  };
   if (menuToggle && mainNav) {
-    const focusAnchorTarget = (href) => {
-      if (!href || !href.startsWith("#")) return;
-      const target = document.querySelector(href);
-      if (!target) return;
-      if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
-      setTimeout(() => target.focus({ preventScroll: true }), 0);
-    };
     menuToggle.addEventListener("click", () => {
       const open = mainNav.classList.toggle("is-open");
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
@@ -407,12 +409,6 @@ const uiCopy = resolveUiCopy();
       if (!link) return;
       closeNav(false);
       focusAnchorTarget(link.getAttribute("href"));
-    });
-    const headerCta = $(".header-cta");
-    if (headerCta) headerCta.addEventListener("click", () => {
-      const wasOpen = navIsOpen();
-      closeNav(false);
-      if (wasOpen) focusAnchorTarget(headerCta.getAttribute("href"));
     });
     let lastHeaderTarget = null;
     document.addEventListener("focusin", (e) => {
@@ -458,6 +454,21 @@ const uiCopy = resolveUiCopy();
         .observe(mainNav, { attributes: true, attributeFilter: ["class"] });
     }
   }
+  /* Same-page contact CTAs: header, hero, the snapshot offer beside the
+     Snapshot Explorer, score, preview, industry and sticky links. Landing
+     focus on #contact mirrors the main-nav links above, while the native
+     anchor scroll is left alone (no preventDefault), so CSS reduced-motion
+     handling still applies. Modifier/middle clicks keep their default
+     new-tab behaviour, main-nav links keep their delegated handling above,
+     and links other than #contact are never given focus here. */
+  document.querySelectorAll('a[href="#contact"]').forEach((link) => {
+    if (mainNav && mainNav.contains(link)) return;
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      closeNav(false);
+      focusAnchorTarget(link.getAttribute("href"));
+    });
+  });
   if (langMenu) {
     langMenu.addEventListener("toggle", () => {
       if (langMenu.open) topLayer = "lang"; else markClosed("lang");
