@@ -38,3 +38,7 @@ vercel --prod   # publishes to production
 
 - Add the site to Google Search Console and Bing Webmaster Tools and submit `/sitemap.xml`. Bing's index feeds Copilot and ChatGPT search.
 - Check `https://<your-domain>/robots.txt` and `/llms.txt` load as plain text.
+
+## Asset transport — issue #62 handoff only (unmerged; never merge as production)
+
+No hero or insights base64 payload is present in this section, intentionally. In this environment all four listed Unsplash photo pages and `https://unsplash.com/license` returned HTTP 401 (Anubis bot-verification redirect), the permitted download endpoint returned 401, and no image bytes could be obtained or validated (see the issue #62 entry in `CHANGELOG.md` for the exact attempts and statuses). Emitting an empty or fabricated payload would be wrong, so none was emitted. When a human with normal browser access has obtained the originals and re-verified author and free commercial-use license at source, Central Command should replace this section with the real delimited base64 code blocks (76-character wrapping) for the validated, cropped and EXIF-stripped assets, recording author, photo page, license URL, download URL, filename, dimensions, MIME type, byte count and SHA-256 in `CHANGELOG.md`.
