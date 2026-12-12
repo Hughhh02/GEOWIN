@@ -1202,3 +1202,17 @@ html.en-home .insight-card p { color: var(--slate); font-size: 15px; margin: 8px
 @media (prefers-reduced-motion: reduce) {
   html.en-home .reveal-init { opacity: 1; transform: none; }
 }
+
+/* V3.1 self-hosted editorial photography; decorative, not office or client evidence. */
+html.en-home .hero-visual { grid-column: 7 / -1; min-width: 0; align-self: center; }
+html.en-home .hero-photo, html.en-home .insights-photo { display: block; width: 100%; height: auto; object-fit: cover; background: var(--paper); }
+html.en-home .hero-photo { aspect-ratio: 4 / 3; }
+html.en-home .hero-example { border-bottom: 1px solid var(--rule); margin-top: 12px; }
+html.en-home .hero-example summary { min-height: 44px; cursor: pointer; color: var(--green); padding: 12px 0; font-size: 13px; font-weight: 600; }
+html.en-home .hero-example .hero-panel { margin: 0 0 12px; }
+html.en-home .hero-example .hero-panel-label { display: none; }
+html.en-home .insights-editorial { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 56px); }
+html.en-home .insights-editorial .insights-grid { grid-template-columns: 1fr; }
+html.en-home .insights-photo { aspect-ratio: 3 / 2; }
+@media (min-width: 981px) { html.en-home .hero-visual { grid-column: auto; } }
+@media (max-width: 980px) { html.en-home .hero-visual { grid-column: 1 / -1; } html.en-home .insights-editorial { grid-template-columns: 1fr; } }

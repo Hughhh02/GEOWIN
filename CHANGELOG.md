@@ -4,6 +4,8 @@ Notable changes to the GeoWin Consultancy website are recorded here. Use dated e
 
 ## [Unreleased]
 
+- V3.1 photography integration candidate: two verified CC0 self-hosted editorial images, optional native disclosure for the existing illustrative hero answer, image-led insights layout; original founders retained. Binary dimensions, byte counts and SHA256 independently verified against PR #65 evidence. General Contact navigation intentionally retains the user's selected intent; explicit CTAs select their respective intents. Final browser, locale generator and visual checks pending; no release claimed.
+
 ### Added
 - Established this changelog to track website and documentation changes.
 - Added AGENTS.md with OpenCode task handoff, review and testing conventions; the read-only local bridge smoke test passed in issue #1 and the documentation AutoPR smoke test passed in issue #4. This does not claim deployment or full functional verification.

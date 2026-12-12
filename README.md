@@ -11,14 +11,14 @@ Static site (HTML, CSS, a little JavaScript). No build step. Ready for Vercel.
 - `llms.txt` – plain-text summary of GeoWin Consultancy for AI tools
 - `sitemap.xml`, `404.html`, `favicon.svg`, `vercel.json`
 
-## V3.1 imagery slots (pending)
+## V3.1 editorial photography
 
-The V3.1 homepage reserves designed fallback panels for photography that must come through the separate licensed/owned asset workflow before final release. No placeholder, hotlinked or generated image is shipped as evidence, and founder portraits remain the existing `/img/hugh-chow.jpg` and `/img/hugo-chow.jpg`.
+Self-hosted decorative photographs, not GeoWin office/client evidence. The original founder portraits remain unchanged.
 
-- **Hero:** editorial architectural/urban photograph, approx. 1200×900, right-hand desktop column (stacked on mobile). Must not imply a GeoWin office or client site.
-- **Insights:** editorial supporting image, approx. 1200×800, used with the guides section. Must not imply clients, offices or results.
+- Hero: [Modern Skyscrapers (or Buildings)made with glass](https://commons.wikimedia.org/wiki/File:Modern_Skyscrapers_(or_Buildings)made_with_glass.jpg), Michael Gaida, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), 1200×900 JPEG, 135724 bytes, SHA256 595b086dba12c9ecde7f638aea909799b79d452c169b55ba2bc24cb0641b60cf.
+- Insights: [Coffee-desk-laptop-notebook](https://commons.wikimedia.org/wiki/File:Coffee-desk-laptop-notebook_(24244320481).jpg), Pixel.la Free Stock Photos, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), 1200×800 JPEG, 78307 bytes, SHA256 aa5d61941fe1310fa53b1ffbdb4a7636bbea6c90c458028c3bbc543afc07db6a.
 
-Until approved assets are supplied at tracked paths, keep the designed fallback panels and do not claim full image-led fidelity.
+Optimized files recovered via #64 / PR #65; exact hashes and dimensions independently validated before creating binary blobs. Both images are decorative (empty alt); no client or location claim. The hero example remains available in an optional native disclosure. Final integration QA is required before deployment.
 
 ## Before going live
 
