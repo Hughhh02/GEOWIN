@@ -5,17 +5,18 @@
 ## Services
 
 - Free AI snapshot: 5 buyer questions on 2 AI platforms, one page of screenshots.
-- Visibility audit (S$1,500 one-off): 30 to 50 buyer questions on 4 AI platforms, 3 runs each, 3 competitors, SEO and AI-crawler checks, a 90-day fix list and a walkthrough call.
-- Monitoring (S$300 per month): monthly tracking and a short report.
-- Growth retainer (S$2,400 per month, six-month minimum): 50 tracked questions, 4 pages a month, outreach for mentions, technical SEO, monthly report.
-- Scale retainer (from S$4,000 per month): 100+ questions across several markets and languages.
+- Tailored solutions: AI search visibility, search optimisation, competitive intelligence and continuous growth, scoped and quoted for each business.
+- Visibility audit: 30 to 50 buyer questions on 4 AI platforms, 3 runs each, 3 competitors, SEO and AI-crawler checks, a 90-day fix list and a walkthrough call.
+- Monitoring and growth support: tracking, reporting, content, outreach for mentions and technical SEO, tailored to the agreed scope.
 
 ## How GeoWin Consultancy works
 
-1. Free snapshot of who AI tools name for your buyers' questions.
-2. Visibility audit with a 90-day fix list.
-3. Fixes: answer-first pages, comparison and FAQ pages, mentions on sites AI tools cite, technical SEO.
-4. Monthly tracking of share of answers, citations, rankings and AI referral traffic.
+Research first. Decisions second.
+
+1. Discover: free snapshot of who AI tools name for your buyers' questions.
+2. Diagnose: visibility audit with a 90-day fix list.
+3. Improve: answer-first pages, comparison and FAQ pages, mentions on sites AI tools cite, technical SEO.
+4. Measure: monthly tracking of share of answers, citations, rankings and AI referral traffic.
 
 ## Principles
 
@@ -40,6 +41,7 @@
 - Email: geowinsg@gmail.com
 - Free AI visibility snapshot: https://geowin.vercel.app/#test
 - Free snapshot request: https://geowin.vercel.app/#contact
+- Tailored solutions quote request: https://geowin.vercel.app/#contact
 
 ## Languages
 
