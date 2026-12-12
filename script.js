@@ -91,6 +91,131 @@ function resolveUiCopy() {
 }
 const uiCopy = resolveUiCopy();
 
+/* ---------- Privacy-first analytics foundation (disabled by default) ----------
+   No provider, transport, loader, identifier storage or automatic collection
+   lives in this repository yet. A test may inject a sink before this script
+   runs:
+
+     window.__GEOWIN_ANALYTICS_TEST__ = { enabled: true, sink: (event) => {} };
+
+   There is no global queue and nothing is buffered while disabled. The sink
+   receives only frozen, allowlisted payloads; it never sees a referrer URL or
+   host, query/hash, title, input value, email, website/domain, free text, IP
+   or session/user ID. Sink calls are synchronous and isolated: an absent,
+   disabled, throwing or rejecting sink cannot affect the page, and there is
+   no await, retry or synthetic live data. The intended provider (Umami Cloud
+   free tier) and the real loader/config/privacy disclosure are deferred to a
+   separate activation issue. */
+const analytics = (function () {
+  const HOMEPAGES = Object.freeze({
+    "/": Object.freeze({ path: "/", locale: "en" }),
+    "/zh": Object.freeze({ path: "/zh", locale: "zh-Hant" }),
+    "/th": Object.freeze({ path: "/th", locale: "th" }),
+    "/id": Object.freeze({ path: "/id", locale: "id" }),
+    "/vi": Object.freeze({ path: "/vi", locale: "vi" })
+  });
+  const CTA_CATEGORIES = Object.freeze([
+    "header", "hero", "snapshot_offer", "score", "preview", "industry", "sticky", "other"
+  ]);
+  const SITE_HOST = "geowin.vercel.app";
+  // Exact or dot-boundary hostname matching only; substring matches are never
+  // accepted, so google.com.evil.example and notgoogle.com stay "referral".
+  const REFERRER_GROUPS = Object.freeze({
+    ai: Object.freeze([
+      "chatgpt.com", "chat.openai.com", "openai.com", "perplexity.ai",
+      "claude.ai", "anthropic.com", "gemini.google.com", "copilot.microsoft.com",
+      "deepseek.com", "chat.deepseek.com", "grok.com", "x.ai", "you.com",
+      "poe.com", "meta.ai", "mistral.ai"
+    ]),
+    search: Object.freeze([
+      "google.com", "google.com.sg", "google.co.uk", "google.com.au", "google.ca",
+      "google.de", "google.fr", "google.co.in", "google.co.jp", "google.com.hk",
+      "google.com.tw", "google.co.th", "google.co.id", "google.com.vn",
+      "google.com.my", "bing.com", "duckduckgo.com", "yahoo.com", "baidu.com",
+      "yandex.com", "yandex.ru", "ecosia.org", "startpage.com", "search.brave.com"
+    ]),
+    social: Object.freeze([
+      "linkedin.com", "lnkd.in", "facebook.com", "fb.com", "instagram.com",
+      "x.com", "twitter.com", "t.co", "reddit.com", "youtube.com", "youtu.be",
+      "tiktok.com", "threads.net", "telegram.org", "t.me", "whatsapp.com",
+      "pinterest.com", "medium.com", "quora.com"
+    ])
+  });
+
+  const hostMatches = (host, domain) => host === domain || host.endsWith("." + domain);
+
+  function classifyReferrer(raw) {
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (!value) return "direct";
+    let url;
+    try {
+      url = new URL(value);
+    } catch (error) {
+      return "unknown";
+    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "unknown";
+    let host = (url.hostname || "").toLowerCase();
+    if (host.endsWith(".")) host = host.slice(0, -1);
+    if (!host || host.startsWith("[")) return "unknown";
+    if (hostMatches(host, SITE_HOST)) return "internal";
+    const groups = ["ai", "search", "social"];
+    for (let i = 0; i < groups.length; i += 1) {
+      const name = groups[i];
+      if (REFERRER_GROUPS[name].some((domain) => hostMatches(host, domain))) return name;
+    }
+    return "referral";
+  }
+
+  function ctaCategory(link) {
+    if (!link || typeof link.closest !== "function") return null;
+    if (link.id === "score-cta" || link.closest("#score-cta")) return "score";
+    if (link.closest("#sticky-cta")) return "sticky";
+    if (link.closest(".site-header")) return "header";
+    if (link.closest(".hero")) return "hero";
+    if (link.closest(".managed-snapshot-cta")) return "snapshot_offer";
+    if (link.closest(".snapshot-preview-cta")) return "preview";
+    if (link.closest(".industry-cta")) return "industry";
+    return "other";
+  }
+
+  const config = window.__GEOWIN_ANALYTICS_TEST__;
+  const page = Object.prototype.hasOwnProperty.call(HOMEPAGES, window.location.pathname)
+    ? HOMEPAGES[window.location.pathname] : null;
+  const sink = page && config && config.enabled === true && typeof config.sink === "function"
+    ? config.sink : null;
+  const referrer = sink ? classifyReferrer(document.referrer) : "direct";
+  let pageViewSent = false;
+
+  function deliver(payload) {
+    if (!sink) return;
+    try {
+      const result = sink(Object.freeze(payload));
+      if (result && typeof result.then === "function") result.then(undefined, () => {});
+    } catch (error) {
+      // A broken sink must never affect the form, navigation, language or a11y.
+    }
+  }
+
+  return Object.freeze({
+    pageView() {
+      if (!sink || pageViewSent) return;
+      pageViewSent = true;
+      deliver({ event: "page_view", path: page.path, locale: page.locale, referrer });
+    },
+    ctaClick(link) {
+      if (!sink) return;
+      const category = ctaCategory(link);
+      if (!category || !CTA_CATEGORIES.includes(category)) return;
+      deliver({ event: "snapshot_cta_click", path: page.path, locale: page.locale, cta: category });
+    },
+    requestAccepted() {
+      if (!sink) return;
+      deliver({ event: "snapshot_request_accepted", path: page.path, locale: page.locale });
+    }
+  });
+})();
+analytics.pageView();
+
 (function () {
   const $ = (sel) => document.querySelector(sel);
 
@@ -350,6 +475,7 @@ const uiCopy = resolveUiCopy();
           showFailure("failedUncertain");
         } else if (res.ok && (data.success === true || data.success === "true")) {
           form.reset();
+          analytics.requestAccepted();
           status.textContent = uiCopy.sent(payload.email);
         } else if (data.success === false || data.success === "false") {
           showFailure("failed");
@@ -467,6 +593,7 @@ const uiCopy = resolveUiCopy();
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       closeNav(false);
       focusAnchorTarget(link.getAttribute("href"));
+      analytics.ctaClick(link);
     });
   });
   if (langMenu) {
