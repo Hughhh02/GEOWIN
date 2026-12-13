@@ -19,6 +19,11 @@ const T = Object.assign({
   autoresponse: (site) => "Thanks for requesting a free AI snapshot of " + site +
     ". We'll run your buyer questions on the main AI tools and send your one-page snapshot within two working days. " +
     "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
+  quoteAutoresponse: (site) => "Thanks for requesting a tailored solutions quote for " + site +
+    ". We'll reply to arrange a short conversation about your visibility strategy. " +
+    "If you have anything to add, just reply to this email. Hugh and Hugo, GeoWin Consultancy",
+  submitSnapshot: "Request my free snapshot",
+  submitQuote: "Request my quote",
   sent: (email) => "Request accepted. We'll email your snapshot to " + email + " within two working days.",
   failed: (email) => "We couldn't send that request from the page. Your details are still in the form, or you can email us at " + email + ".",
   failedUncertain: (email) => "We couldn't confirm whether that request reached us, so nothing was resent automatically and your details are still in the form. You can email us to ask whether that previous enquiry arrived, rather than sending a new request, at " + email + ":"
@@ -45,6 +50,9 @@ const PAGE_LANG = document.documentElement.lang || "en";
 const UI_COPY = {
   en: {
     sent: (email) => "Request accepted. We'll email your snapshot to " + email + " within two working days.",
+    sentQuote: (email) => "Quote request accepted. We'll reply to " + email + " about your tailored solutions quote.",
+    submitSnapshot: "Request my free snapshot",
+    submitQuote: "Request my quote",
     failed: (email) => "We couldn't send that request from the page. Your details are still in the form. You can email us at " + email + " instead:",
     failedUncertain: (email) => "We couldn't confirm whether that request reached us, so nothing was resent automatically and your details are still in the form. You can email us to ask whether that previous enquiry arrived, rather than sending a new request, at " + email + ":",
     emailAction: "Email this request to us instead",
@@ -52,6 +60,9 @@ const UI_COPY = {
   },
   "zh-Hant": {
     sent: (email) => "我們已接受你的申請。我們會在兩個工作天內把快照寄到 " + email + "。",
+    sentQuote: (email) => "我們已接受你的報價申請。我們會寄到 " + email + "，與你討論專屬的可見度策略。",
+    submitSnapshot: "申請免費快照",
+    submitQuote: "申請專屬報價",
     failed: (email) => "我們無法從網頁送出這份申請。你的資料仍保留在表格中。你可以改為寄信到 " + email + " 給我們：",
     failedUncertain: (email) => "我們無法確認這份申請是否已送達，因此沒有自動重新送出，你的資料仍保留在表格中。你可以寄信到 " + email + " 詢問先前的申請是否已送達，而不是再送出一份新申請：",
     emailAction: "改用電子郵件寄出這份申請",
@@ -59,6 +70,9 @@ const UI_COPY = {
   },
   th: {
     sent: (email) => "เราได้รับคำขอของคุณเรียบร้อยแล้ว เราจะส่งสแนปช็อตไปที่ " + email + " ภายในสองวันทำการ",
+    sentQuote: (email) => "ได้รับคำขอใบเสนอราคาแล้ว เราจะตอบกลับไปที่ " + email + " เพื่อพูดคุยเรื่องกลยุทธ์การมองเห็นสำหรับธุรกิจของคุณ",
+    submitSnapshot: "ขอรับสแนปช็อตฟรี",
+    submitQuote: "ขอรับใบเสนอราคา",
     failed: (email) => "เราไม่สามารถส่งคำขอนี้จากหน้าเว็บได้ ข้อมูลของคุณยังอยู่ในแบบฟอร์ม คุณสามารถอีเมลหาเราที่ " + email + " แทนได้:",
     failedUncertain: (email) => "เราไม่สามารถยืนยันได้ว่าคำขอนี้ส่งมาถึงเราหรือไม่ จึงไม่ได้ส่งซ้ำโดยอัตโนมัติ และข้อมูลของคุณยังอยู่ในแบบฟอร์ม คุณสามารถอีเมลหาเราที่ " + email + " เพื่อถามว่าคำขอก่อนหน้านี้มาถึงเราหรือไม่ แทนที่จะส่งคำขอใหม่:",
     emailAction: "อีเมลคำขอนี้ถึงเราแทน",
@@ -66,6 +80,9 @@ const UI_COPY = {
   },
   id: {
     sent: (email) => "Permintaan telah diterima. Kami akan mengirim snapshot ke " + email + " dalam dua hari kerja.",
+    sentQuote: (email) => "Permintaan penawaran telah diterima. Kami akan membalas ke " + email + " untuk membahas strategi visibilitas untuk bisnis Anda.",
+    submitSnapshot: "Minta snapshot gratis",
+    submitQuote: "Minta penawaran",
     failed: (email) => "Kami tidak dapat mengirim permintaan tersebut dari halaman ini. Detail Anda masih ada di formulir. Anda dapat mengirim email kepada kami di " + email + " sebagai gantinya:",
     failedUncertain: (email) => "Kami tidak dapat memastikan apakah permintaan tersebut sudah sampai kepada kami, jadi permintaan tersebut tidak dikirim ulang secara otomatis dan detail Anda masih ada di formulir. Anda dapat mengirim email kepada kami di " + email + " untuk menanyakan apakah permintaan sebelumnya sudah sampai, daripada mengirim permintaan baru:",
     emailAction: "Kirim permintaan ini melalui email kepada kami",
@@ -73,6 +90,9 @@ const UI_COPY = {
   },
   vi: {
     sent: (email) => "Yêu cầu đã được tiếp nhận. Chúng tôi sẽ gửi ảnh chụp tới " + email + " trong vòng hai ngày làm việc.",
+    sentQuote: (email) => "Đã tiếp nhận yêu cầu báo giá. Chúng tôi sẽ phản hồi tới " + email + " để trao đổi về chiến lược hiển thị cho doanh nghiệp của bạn.",
+    submitSnapshot: "Yêu cầu ảnh chụp miễn phí",
+    submitQuote: "Yêu cầu báo giá",
     failed: (email) => "Chúng tôi không thể gửi yêu cầu này từ trang. Thông tin của bạn vẫn còn trong biểu mẫu. Bạn có thể gửi email cho chúng tôi tại " + email + " thay thế:",
     failedUncertain: (email) => "Chúng tôi không thể xác nhận yêu cầu này đã đến với chúng tôi hay chưa, nên yêu cầu đã không được gửi lại tự động và thông tin của bạn vẫn còn trong biểu mẫu. Bạn có thể gửi email cho chúng tôi tại " + email + " để hỏi xem yêu cầu trước đó đã đến chưa, thay vì gửi một yêu cầu mới:",
     emailAction: "Gửi yêu cầu này qua email cho chúng tôi",
@@ -133,6 +153,70 @@ const uiCopy = resolveUiCopy();
     }
   }
 
+  /* ---------- Discovery tabs: illustrative industry examples ----------
+     Same progressive-enhancement pattern as the snapshot explorer above:
+     without JS every panel stays readable; with JS only the selected
+     panel is shown. Arrow keys move between tabs (automatic activation),
+     Home/End jump to the ends. */
+  const discovery = $("[data-discovery-tabs]");
+  if (discovery) {
+    const dtabs = Array.from(discovery.querySelectorAll('[role="tab"]'));
+    const dpanels = dtabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+    if (dtabs.length && dpanels.every(Boolean)) {
+      discovery.classList.add("is-enhanced");
+      const selectDiscovery = (index, focus) => {
+        dtabs.forEach((tab, i) => {
+          const selected = i === index;
+          tab.setAttribute("aria-selected", selected ? "true" : "false");
+          tab.tabIndex = selected ? 0 : -1;
+          dpanels[i].hidden = !selected;
+        });
+        if (focus) dtabs[index].focus();
+      };
+      dtabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => selectDiscovery(i, false));
+        tab.addEventListener("keydown", (event) => {
+          let next = null;
+          if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (i + 1) % dtabs.length;
+          else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (i - 1 + dtabs.length) % dtabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = dtabs.length - 1;
+          if (next !== null) { event.preventDefault(); selectDiscovery(next, true); }
+        });
+      });
+      const dinitial = dtabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
+      selectDiscovery(dinitial >= 0 ? dinitial : 0, false);
+    }
+  }
+
+  /* ---------- Reveal on scroll (progressive enhancement) ----------
+     Content is fully visible without JS, when IntersectionObserver is
+     unavailable, and under reduced motion. With JS, sections below the
+     hero start hidden only after this code adds .reveal-init, then the
+     observer reveals each once; a safety timeout reveals any remainder
+     so essential content can never stay hidden by this enhancement. */
+  const prefersReducedMotion = typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    const revealTargets = Array.from(document.querySelectorAll("main section:not(.hero)"));
+    if (revealTargets.length) {
+      revealTargets.forEach((el) => el.classList.add("reveal-init"));
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -8% 0px" });
+      revealTargets.forEach((el) => revealObserver.observe(el));
+      setTimeout(() => {
+        revealTargets.forEach((el) => el.classList.add("is-revealed"));
+        revealObserver.disconnect();
+      }, 4000);
+    }
+  }
+
   /* ---------- Six quick checks ---------- */
   const checks = Array.from(document.querySelectorAll("#checks input"));
   function updateScore() {
@@ -163,6 +247,34 @@ const uiCopy = resolveUiCopy();
   const form = $("#contact-form");
   const status = $("#form-status");
   let submitting = false;
+
+  // Quote or free snapshot: the visible choice in the form is the single
+  // source of truth. Contact links carry data-intent="quote" when they mean
+  // a quote; every other contact link means the free snapshot. The submit
+  // label follows the selection so the button never promises the other offer.
+  const selectedIntent = () => {
+    if (!form) return "snapshot";
+    const checked = form.querySelector('input[name="intent"]:checked');
+    return checked && checked.value === "quote" ? "quote" : "snapshot";
+  };
+  const submitButton = form ? form.querySelector('button[type="submit"]') : null;
+  const syncIntentLabel = () => {
+    if (!submitButton) return;
+    submitButton.textContent = selectedIntent() === "quote" ? uiCopy.submitQuote : uiCopy.submitSnapshot;
+  };
+  if (form) {
+    form.querySelectorAll('input[name="intent"]').forEach((input) => {
+      input.addEventListener("change", syncIntentLabel);
+    });
+    syncIntentLabel();
+  }
+  const setIntent = (intent) => {
+    if (!form) return;
+    const radio = form.querySelector('input[name="intent"][value="' + (intent === "quote" ? "quote" : "snapshot") + '"]');
+    if (!radio) return;
+    if (!radio.checked) radio.checked = true;
+    syncIntentLabel();
+  };
 
   function isValidWebsite(raw) {
     const value = (raw || "").trim();
@@ -215,7 +327,10 @@ const uiCopy = resolveUiCopy();
       }
 
       const v = (name) => (form.elements[name].value || "").trim();
+      const isQuote = selectedIntent() === "quote";
+      const enquiryLabel = isQuote ? "Tailored solutions quote" : "Free AI snapshot";
       const lines = [
+        "Enquiry type: " + enquiryLabel,
         "Email: " + v("email"),
         "Website: " + v("website"),
         "Name: " + (v("name") || "Not given"),
@@ -227,7 +342,8 @@ const uiCopy = resolveUiCopy();
       if (v("notes")) lines.push("Notes: " + v("notes"));
 
       if (PAGE_LANG !== "en") lines.push("Page language: " + PAGE_LANG);
-      const subject = (PAGE_LANG !== "en" ? "[" + PAGE_LANG.toUpperCase() + "] " : "") + "Free AI snapshot request: " + v("website");
+      const subject = (PAGE_LANG !== "en" ? "[" + PAGE_LANG.toUpperCase() + "] " : "") +
+        (isQuote ? "Tailored solutions quote request: " : "Free AI snapshot request: ") + v("website");
       const mailtoHref = "mailto:" + CONTACT_EMAIL +
         "?subject=" + encodeURIComponent(subject) +
         "&body=" + encodeURIComponent(lines.join("\n"));
@@ -241,7 +357,8 @@ const uiCopy = resolveUiCopy();
         "?subject=" + encodeURIComponent(followUpSubject) +
         "&body=" + encodeURIComponent(
           "Hello,\n\n" +
-          "I recently submitted a request for a free AI snapshot from your website, and I am following up to ask whether that previous enquiry arrived. Please do not treat this as a new request unless my previous enquiry did not arrive.\n\n" +
+          "I recently submitted a " + (isQuote ? "tailored solutions quote request" : "request for a free AI snapshot") +
+          " from your website, and I am following up to ask whether that previous enquiry arrived. Please do not treat this as a new request unless my previous enquiry did not arrive.\n\n" +
           "Details from that enquiry:\n" + lines.join("\n"));
       const button = form.querySelector('button[type="submit"]');
 
@@ -271,13 +388,14 @@ const uiCopy = resolveUiCopy();
         _subject: subject,
         _template: "table",
         _captcha: "false",
-        _autoresponse: T.autoresponse(v("website")),
+        _autoresponse: isQuote ? T.quoteAutoresponse(v("website")) : T.autoresponse(v("website")),
+        "enquiry type": enquiryLabel,
         email: v("email"),
         website: v("website"),
         name: v("name") || "Not given",
         "what they sell": v("service") || "Not given",
         "main market": v("market") || "Not given",
-        details: lines.slice(5).join("\n") || "None"
+        details: lines.slice(6).join("\n") || "None"
       };
 
       // The provider contract assumed here is the one the existing code
@@ -350,7 +468,8 @@ const uiCopy = resolveUiCopy();
           showFailure("failedUncertain");
         } else if (res.ok && (data.success === true || data.success === "true")) {
           form.reset();
-          status.textContent = uiCopy.sent(payload.email);
+          syncIntentLabel();
+          status.textContent = isQuote ? uiCopy.sentQuote(payload.email) : uiCopy.sent(payload.email);
         } else if (data.success === false || data.success === "false") {
           showFailure("failed");
         } else {
@@ -465,6 +584,7 @@ const uiCopy = resolveUiCopy();
     if (mainNav && mainNav.contains(link)) return;
     link.addEventListener("click", (event) => {
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      setIntent(link.getAttribute("data-intent") === "quote" ? "quote" : "snapshot");
       closeNav(false);
       focusAnchorTarget(link.getAttribute("href"));
     });
