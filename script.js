@@ -111,6 +111,238 @@ function resolveUiCopy() {
 }
 const uiCopy = resolveUiCopy();
 
+/* ---------- Privacy-first analytics adapter (disabled by default) ----------
+   Local/testable only: no provider, transport, external loader, cookies,
+   storage, identifiers, global event queue, account config or real
+   collection in this repository. A test may inject a sink before this
+   script runs:
+
+     window.__GEOWIN_ANALYTICS_TEST__ = { enabled: true, sink: (event) => {} };
+
+   Nothing is buffered while disabled/absent, and an absent, disabled,
+   throwing or rejecting sink cannot alter navigation or enquiry behaviour:
+   calls are synchronous, isolated, never awaited and never retried.
+
+   Finite event schema (payloads are frozen and carry only these keys):
+     page_view             { event, path, locale, referrer }
+     snapshot_cta_click    { event, path, locale, cta }
+     quote_cta_click       { event, path, locale, cta }
+     snapshot_request_accepted { event, path, locale }
+     quote_request_accepted    { event, path, locale }
+   path is a fixed canonical homepage path (/, /zh, /th, /id, /vi): the
+   trailing-slash and index.html aliases of those paths normalize to the
+   canonical path, and no raw path, query, hash or referrer is ever sent.
+   locale is the matching allowlisted locale (en, zh-Hant, th, id, vi).
+   referrer is a coarse category only (direct, internal, ai, search,
+   social, referral, unknown), classified locally from the hostname with
+   exact or dot-boundary host matching; the hostname/URL itself is never
+   emitted. cta is an allowlisted DOM-location category (header, hero,
+   snapshot_offer, score, preview, industry, sticky, solutions, other).
+
+   Scope and attribution limits: only genuine explicit contact CTAs emit
+   click events -- quote only when the link carries data-intent="quote",
+   snapshot otherwise -- matching the intent those links already select.
+   General main-nav Contact navigation emits nothing and retains the
+   user's selected intent, and changing the intent radio itself emits
+   nothing. Acceptance events fire once only on the existing
+   provider-confirmed acceptance branch (HTTP ok with success true/"true");
+   "accepted" never means delivered or qualified, and invalid, honeypot,
+   duplicate, rejected, uncertain or timed-out submissions emit nothing.
+   There is no session/user stitching, so counts cannot be attributed to
+   individuals or journeys, and the finite referrer host lists are coarse
+   categories, not an exhaustive source taxonomy. The proposed future
+   provider candidate is Umami's free tier, subject to separate plan,
+   privacy, terms and owner-configuration review with no paid commitment;
+   any loader, config or privacy disclosure is a separately gated issue. */
+const analytics = (function () {
+  const canonical = (path, locale) => Object.freeze({ path, locale });
+  const HOMEPAGES = Object.freeze({
+    "/": canonical("/", "en"),
+    "/index.html": canonical("/", "en"),
+    "/zh": canonical("/zh", "zh-Hant"),
+    "/zh/": canonical("/zh", "zh-Hant"),
+    "/zh/index.html": canonical("/zh", "zh-Hant"),
+    "/th": canonical("/th", "th"),
+    "/th/": canonical("/th", "th"),
+    "/th/index.html": canonical("/th", "th"),
+    "/id": canonical("/id", "id"),
+    "/id/": canonical("/id", "id"),
+    "/id/index.html": canonical("/id", "id"),
+    "/vi": canonical("/vi", "vi"),
+    "/vi/": canonical("/vi", "vi"),
+    "/vi/index.html": canonical("/vi", "vi")
+  });
+  const CTA_CATEGORIES = Object.freeze([
+    "header", "hero", "snapshot_offer", "score", "preview", "industry", "sticky", "solutions", "other"
+  ]);
+  const SITE_HOST = "geowin.vercel.app";
+  const stripDot = (host) => (host.endsWith(".") ? host.slice(0, -1) : host);
+  let currentHost = "";
+  try {
+    currentHost = stripDot((window.location.hostname || "").toLowerCase());
+  } catch (error) {
+    currentHost = "";
+  }
+  // Exact or dot-boundary hostname matching only; substring matches are
+  // never accepted, so google.com.evil.example and notgoogle.com stay
+  // "referral" rather than becoming "search".
+  const REFERRER_GROUPS = Object.freeze({
+    ai: Object.freeze([
+      "chatgpt.com", "chat.openai.com", "openai.com", "perplexity.ai",
+      "claude.ai", "anthropic.com", "gemini.google.com", "copilot.microsoft.com",
+      "deepseek.com", "chat.deepseek.com", "grok.com", "x.ai", "you.com",
+      "poe.com", "meta.ai", "mistral.ai"
+    ]),
+    search: Object.freeze([
+      "google.com", "google.com.sg", "google.co.uk", "google.com.au", "google.ca",
+      "google.de", "google.fr", "google.co.in", "google.co.jp", "google.com.hk",
+      "google.com.tw", "google.co.th", "google.co.id", "google.com.vn",
+      "google.com.my", "bing.com", "duckduckgo.com", "yahoo.com", "baidu.com",
+      "yandex.com", "yandex.ru", "ecosia.org", "startpage.com", "search.brave.com"
+    ]),
+    social: Object.freeze([
+      "linkedin.com", "lnkd.in", "facebook.com", "fb.com", "instagram.com",
+      "x.com", "twitter.com", "t.co", "reddit.com", "youtube.com", "youtu.be",
+      "tiktok.com", "threads.net", "telegram.org", "t.me", "whatsapp.com",
+      "pinterest.com", "medium.com", "quora.com"
+    ])
+  });
+
+  const hostMatches = (host, domain) => host === domain || host.endsWith("." + domain);
+
+  function classifyReferrer(raw) {
+    const value = typeof raw === "string" ? raw.trim() : "";
+    if (!value) return "direct";
+    let url;
+    try {
+      url = new URL(value);
+    } catch (error) {
+      return "unknown";
+    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "unknown";
+    let host = (url.hostname || "").toLowerCase();
+    if (host.endsWith(".")) host = host.slice(0, -1);
+    if (!host || host.startsWith("[")) return "unknown";
+    if (hostMatches(host, SITE_HOST)) return "internal";
+    if (currentHost && host === currentHost) return "internal";
+    const groups = ["ai", "search", "social"];
+    for (let i = 0; i < groups.length; i += 1) {
+      const name = groups[i];
+      if (REFERRER_GROUPS[name].some((domain) => hostMatches(host, domain))) return name;
+    }
+    return "referral";
+  }
+
+  function ctaCategory(link) {
+    if (!link || typeof link.closest !== "function") return null;
+    if (link.id === "score-cta" || link.closest("#score-cta")) return "score";
+    if (link.closest("#sticky-cta")) return "sticky";
+    if (link.closest(".solutions-cta")) return "solutions";
+    if (link.closest(".site-header")) return "header";
+    if (link.closest(".hero")) return "hero";
+    if (link.closest(".managed-snapshot-cta")) return "snapshot_offer";
+    if (link.closest(".snapshot-preview-cta")) return "preview";
+    if (link.closest(".industry-cta")) return "industry";
+    return "other";
+  }
+
+  // A hidden control (e.g. the score CTA before any check is ticked) is not
+  // a user-reachable activation, so a programmatic dispatch on it emits
+  // nothing.
+  function isUserVisible(link) {
+    try {
+      if (!link || link.hidden) return false;
+      let el = link;
+      while (el && el.nodeType === 1) {
+        if (el.hidden) return false;
+        el = el.parentElement;
+      }
+      if (typeof link.getClientRects !== "function" || !link.getClientRects().length) return false;
+      if (typeof getComputedStyle === "function") {
+        const style = getComputedStyle(link);
+        if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
+      }
+      return true;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  let page = null;
+  let sink = null;
+  try {
+    const pathname = window.location.pathname || "";
+    if (Object.prototype.hasOwnProperty.call(HOMEPAGES, pathname)) page = HOMEPAGES[pathname];
+  } catch (error) {
+    page = null;
+  }
+  if (page) {
+    try {
+      const config = window.__GEOWIN_ANALYTICS_TEST__;
+      if (config && config.enabled === true && typeof config.sink === "function") sink = config.sink;
+    } catch (error) {
+      sink = null;
+    }
+  }
+  let referrer = "direct";
+  if (sink) {
+    try {
+      referrer = classifyReferrer(document.referrer);
+    } catch (error) {
+      referrer = "unknown";
+    }
+  }
+  let pageViewSent = false;
+
+  function deliver(payload) {
+    if (!sink || !page) return;
+    try {
+      const result = sink(Object.freeze(payload));
+      if (result && typeof result.then === "function") {
+        try {
+          result.then(undefined, () => {});
+        } catch (error) {
+          // A broken sink must never affect the form, navigation or focus.
+        }
+      }
+    } catch (error) {
+      // A broken sink must never affect the form, navigation or focus.
+    }
+  }
+
+  return Object.freeze({
+    pageView() {
+      if (!sink || !page || pageViewSent) return;
+      pageViewSent = true;
+      deliver({ event: "page_view", path: page.path, locale: page.locale, referrer });
+    },
+    ctaClick(link) {
+      if (!sink || !page) return;
+      const category = ctaCategory(link);
+      if (!category || CTA_CATEGORIES.indexOf(category) === -1) return;
+      if (!isUserVisible(link)) return;
+      let intent = "snapshot";
+      try {
+        intent = link.getAttribute("data-intent") === "quote" ? "quote" : "snapshot";
+      } catch (error) {
+        intent = "snapshot";
+      }
+      deliver({
+        event: intent === "quote" ? "quote_cta_click" : "snapshot_cta_click",
+        path: page.path, locale: page.locale, cta: category
+      });
+    },
+    requestAccepted(intent) {
+      if (!sink || !page) return;
+      deliver({
+        event: intent === "quote" ? "quote_request_accepted" : "snapshot_request_accepted",
+        path: page.path, locale: page.locale
+      });
+    }
+  });
+})();
+analytics.pageView();
+
 (function () {
   const $ = (sel) => document.querySelector(sel);
 
@@ -469,6 +701,7 @@ const uiCopy = resolveUiCopy();
         } else if (res.ok && (data.success === true || data.success === "true")) {
           form.reset();
           syncIntentLabel();
+          analytics.requestAccepted(isQuote ? "quote" : "snapshot");
           status.textContent = isQuote ? uiCopy.sentQuote(payload.email) : uiCopy.sent(payload.email);
         } else if (data.success === false || data.success === "false") {
           showFailure("failed");
@@ -587,6 +820,7 @@ const uiCopy = resolveUiCopy();
       setIntent(link.getAttribute("data-intent") === "quote" ? "quote" : "snapshot");
       closeNav(false);
       focusAnchorTarget(link.getAttribute("href"));
+      analytics.ctaClick(link);
     });
   });
   if (langMenu) {
