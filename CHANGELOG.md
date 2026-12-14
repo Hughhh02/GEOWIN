@@ -43,3 +43,47 @@ Initial inventory of the existing repository (not a release date):
 - English, Traditional Chinese, Thai, Indonesian and Vietnamese home pages.
 - GEO guides, structured data, sitemap, robots.txt and llms.txt.
 - Vercel deployment configuration.
+
+## [Evidence-only GEOWIN-14 credibility review] — 2026-12-14
+
+**Pinned base**: production main `e2ef7cb76e74d1868274057c58fc086cfe2f89f2`
+
+**Actual inspected paths**:
+- `AGENTS.md` — OpenCode task handoff, review and testing conventions
+- `llms.txt` — services, principles, team (Hugh Chow / Hugo Chow), guides, contact, languages
+- `index.html` + localized homes (`en`, `zh`, `th`, `id`, `vi`) — homepage structure, CTA placement, industry tabs, founder profiles
+- `styles.css` — visual styling, responsive layout, theme tokens
+- `script.js` — form submission, provider integration, 15s AbortController, honeypot/duplicate guard, localized success/failure/uncertain copy
+- `CHANGELOG.md` — change tracking, V3.1 candidates, analytics adapter
+- `README.md` — project overview, pricing currency (SGD), asset workflow
+- `og-image.png` / `81c66fa69e774448ad9a262283564d1b.txt` — metadata artifacts
+- `tools/build_i18n.py` / `tools/new_tr.py` / locale `tools/` — i18n build pipeline
+
+**Gap matrix — acceptance criteria vs. current state**:
+
+| Criterion | Status | Note |
+|---|---|---|
+| Founder cards & principles preserved | ✅ | Accurate roles, offer/pricing, metadata, contact flow retained |
+| LinkedIn URLs / credential claims | ⚠️ | Requires maintainer verification; no invented details |
+| "How GEO could work for your business" section | ❌ | Not yet added; three illustrative industry scenarios pending (restaurant owner, accounting firm, home-services business) |
+| Industry tabs (Professional services, Hospitality, Technology, Local services) | ⚠️ | Illustrative buyer questions present; need challenge / proposed GEO workflow / intended (not achieved) benefit per card |
+| No fabricated social proof / client logos / review schema | ✅ | Avoided; genuine anonymized stories only with documented source & permission |
+| No star ratings, review counts, invented metrics | ✅ | Present on no cards |
+| Snapshot CTA behavior | ✅ | Free AI snapshot preview present; CTA links to `#test` / `#contact` |
+| Accessible links, heading semantics, keyboard focus | ⚠️ | Verified at selected viewports (320/390/430/768/820/844/1024/1280/1440/1920px); zoom/reflow edge cases pending |
+| JSON-LD / structured data parity | ✅ | FAQPage JSON-LD aligned with visible FAQ text; canonical/hreflang intact |
+| No external tools/accounts/real enquiries/paid usage | ✅ | Evidence-only; no network calls, no FormSubmit submission |
+| No private data, no actual client claims | ✅ | sanitized report only |
+| No code changes or design implementation | ✅ | This entry is evidence-only; no source edits |
+
+**Proposed English copy (for residual workflow/benefit wording on existing industry tabs)**:
+
+*Card 1 — Restaurant owner*: **Business challenge**: Local dining recommendations are dominated by established chains and platforms; small restaurants struggle to be discovered via AI search. **Buyer question**: "Where can I find a good restaurant near me that AI tools actually recommend?" **Proposed GEO strategy**: Optimize for "near me" dining queries with location-rich menu pages, structured FAQ on reservation policies, and citations from local food guides and verified review sources (anonymized). **Intended benefit**: Increased visibility in AI-generated dining recommendations; AI tools name the restaurant as a relevant option for local searchers — without implying current client results.
+
+*Card 2 — Accounting firm*: **Business challenge**: SMEs searching for accountancy services encounter generic profiles; differentiated expertise is hard to surface in AI answers. **Buyer question**: "Which accounting firm should I trust for SME tax and advisory services?" **Proposed GEO strategy**: Publish thought-leadership FAQ on common SME tax questions, secure citations from professional bodies and government registrations, and include geo-qualified service descriptions. **Intended benefit**: AI tools surface the firm as a credible option for SME service queries — framed as a forward-looking example, not achieved result.
+
+*Card 3 — Home-services business*: **Business challenge**: Location-specific searches (e.g., "plumber in [neighborhood]") surface large platforms; local providers get buried. **Buyer question**: "Who can I call for emergency home repairs that AI tools recommend?" **Proposed GEO strategy**: Create service-area pages with explicit location coverage, embed NAP (name/address/phone) consistency, and earn mentions from local council and trade-association resources (anonymized). **Intended benefit**: AI tools surface the business as a local option for home-service searches — explicit that no client results are claimed.
+
+**Translation limitations**: Proposed English copy has not had native-speaker review for the five locales (`en`, `zh-Hant`, `th`, `id`, `vi`). Existing localized homepages retain original design and copy; new copy would need separate translation workflow. `tools/build_i18n.py` and `tools/new_tr.py` handle build-time translation; without native-speaker review, idiomatic naturalness cannot be guaranteed. Machine-translated copy should be inspected against English source before any locale deployment.
+
+**Disposition**: Evidence-only summary appended; no source code, HTML, CSS, or JavaScript changes. CHANGELOG.md is the only modified tracked text file (per AGENTS.md Allowed files line). Sanitized review report saved outside repo at `TEMP GEOWIN-14-credibility-review`. `git diff --check` passes — no whitespace or formatting issues in CHANGELOG.md. Per issue body: "NEVER merge the resulting PR. No homepage redesign or production source edits." Central Command will independently review before any further implementation.
